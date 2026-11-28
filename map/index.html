@@ -91,7 +91,7 @@ function draw(){mk.forEach((m,i)=>on[P[i].c]?m.addTo(map):m.remove());
 function show(i,pan){cur=i;const p=P[i],c=CAT[p.c][1],ll=p.ll.join(',');
  $('card').innerHTML=`${p.img?`<img src="${p.img}" alt="${esc(p.n)}">`:''}<div class="in"><h2><span class="num" style="--c:${c}">${p.id==='park'?'P':num[i]}</span>${esc(p.n)}</h2>
  <div class="addr">${esc(p.addr)}</div><p class="desc">${esc(p.d)}</p>
- <div class="go"><a class="btn p" href="https://waze.com/ul?ll=${ll}&navigate=yes" target="_blank" rel="noopener">נווט ב־Waze</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener">Google Maps</a>${p.pg?`<a class="btn" href="../#${MEN?'/en':''}${p.pg}" target="_top">לסיפור באתר</a>`:''}</div>
+ <div class="go"><a class="btn p" href="https://waze.com/ul?ll=${ll}&navigate=yes" target="_blank" rel="noopener">נווט ב־Waze</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener">Google Maps</a>${p.pg?`<a class="btn" href="${MEN?'/en':''}${p.pg}" target="_top">לסיפור באתר</a>`:''}</div>
  ${p.chk?'<div class="chk">מיקום משוער – לבדיקה</div>':''}</div>`;
  document.querySelectorAll('.pin').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
  document.querySelectorAll('.stop').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
