@@ -38,15 +38,15 @@ V.zramim=()=>`<div class="wrap page ez" style="max-width:1180px"><p class="ez-k"
 <rect x="20" y="20" width="120" height="52" rx="8" fill="#b8893b"/><text x="80" y="42" fill="#fff" font-size="15">צה"ל</text><text x="80" y="62" fill="#fff" font-size="12">26–31.5.1948</text>
 </g>
 <g fill="none" stroke-width="3"><path d="M720 46 H690" stroke="#6b5b3a"/><path d="M520 46 H140" stroke="#8b1e1e" stroke-dasharray="6 4"/><path d="M560 72 V136 H500" stroke="#8b1e1e"/><path d="M330 136 H80 V72" stroke="#001845" stroke-dasharray="6 4"/><path d="M370 162 V216 H300" stroke="#001845"/><path d="M130 216 H100 V72" stroke="#3d3d6b" stroke-dasharray="6 4"/><path d="M450 110 Q520 90 560 72" stroke="#001845" stroke-dasharray="2 4"/></g>
-<text x="520" y="100" font-size="11" fill="#54595f" style="direction:rtl">1937: כמחצית חוזרים להגנה</text>
-<text x="450" y="245" font-size="11" fill="#8a9099" style="direction:rtl">קו מלא: פילוג · קו מקווקו: השתלבות בצה"ל ב־1948</text>
+<text x="700" y="100" font-size="12" fill="#54595f" text-anchor="end">1937: כמחצית חוזרים להגנה</text>
+<text x="880" y="240" font-size="12" fill="#8a9099" text-anchor="end">קו מלא: פילוג · קו מקווקו: השתלבות בצה"ל ב־1948</text>
 </svg></div>
 <div class="ctx" style="margin-top:14px">
 <div style="--c:#8b1e1e"><b>ההגנה · דרך ההגנה (הגבול הצפוני)</b><p><i>נולדה מתוך תנועת העבודה.</i> אחרי מאורעות אפריל 1920 החליטה ועידת "אחדות העבודה" בחוות כנרת, ביוני 1920, לקבל על עצמה את ענייני ההגנה, וארגון "השומר" התפרק לטובת הארגון החדש. בדצמבר 1920 קיבלה ההסתדרות את האחריות לשמירה ולהגנה. ב־1930–1931 עברה ההגנה ממרות ההסתדרות למרות המוסדות הלאומיים. במאי 1948 הייתה לבסיס של צה"ל.</p></div>
 <div style="--c:#001845"><b>האצ"ל · רחוב האצ"ל (הרחוב המרכזי)</b><p><i>נולד כפילוג בהגנה, וקיבל את זהותו הפוליטית מהרוויזיוניסטים.</i> ב־1931 פרשו מההגנה מפקדים בראשות אברהם תהומי, מפקד ירושלים, בדרישה לפעולה נחרצת יותר אחרי מאורעות תרפ"ט. מ־1933 פיקח עליו ועד של המפלגות הציוניות הלא־פועליות. אחרי הפילוג באפריל 1937 נשארו בו בעיקר תומכי ז'בוטינסקי, שהיה "המפקד העליון" עד מותו ב־1940. מ־1943 עמד בראשו מנחם בגין. אחרי אלטלנה פורק, ובאופן רשמי ב־12.1.1949.</p></div>
 <div style="--c:#3d3d6b"><b>לח"י · דרך לח"י (הגבול הדרומי)</b><p><i>נולד כפילוג באצ"ל.</i> באוגוסט 1940, כשהאצ"ל השעה את המאבק בבריטים במלחמת העולם השנייה, פרש אברהם ("יאיר") שטרן כדי להמשיך במאבק. בתחילה נקרא הארגון "הארגון הצבאי הלאומי בישראל", וכעבור חודש שונה שמו ל"לוחמי חירות ישראל". שטרן נהרג בידי בלשים בריטים ב־12.2.1942. ב־1945 הצטרף לח"י לתנועת המרי העברי, ובסוף מאי 1948 התפרק וחבריו התגייסו לצה"ל.</p></div>
 </div>
-<style>.zt{background:#fff;border:1px solid var(--line);padding:10px;margin:14px 0;overflow-x:auto}.zt svg{width:100%;min-width:640px;height:auto;display:block}</style>
+<style>.ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:16px 0 10px}.ctx>div{border-right:4px solid var(--c);background:var(--soft);padding:12px 16px}.ctx b{color:var(--c);font-size:18px}.ctx p{margin:4px 0 0;font-size:17px}.zt{background:#fff;border:1px solid var(--line);padding:10px;margin:14px 0;overflow-x:auto}.zt svg{width:100%;min-width:640px;height:auto;display:block}</style>
 <p class="ez-src">מקורות: המכלול (ברית הציונים הרוויזיוניסטים, ברית הבריונים, ארגון צבאי לאומי); ויקיפדיה (אחדות העבודה, מפא"י, הצה"ר, רצח ארלוזורוב); קובי דביר, "הסכמי לונדון", אוניברסיטת בן־גוריון; משרד החוץ (דוד בן־גוריון); מעריב; "חרות", 8.12.1948; ארכיון שכונת התקווה; Jewish Virtual Library (ההגנה, לח"י); מדריך הרחובות של עיריית תל אביב־יפו; תוכניות עיריית תל אביב לשכונת התקווה. העמוד מציג עובדות ותאריכים, ואינו מכריע בפרשנויות השנויות במחלוקת.</p>
 </div>
 <style>
