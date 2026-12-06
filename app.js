@@ -1651,19 +1651,24 @@ function setLang(l){const ch=l!==LANG;LANG=l;const h=document.documentElement;h.
  if(ch&&l==='he')unTr();
  if(l==='en'){trTree(document.querySelector('header.top'));trTree(document.querySelector('footer'));trTree(document.getElementById('lbx'));mo.observe(document.body,{childList:true,subtree:true,characterData:true})}else mo.disconnect();
  document.title=l==='en'?'Hatikva Neighborhood – A Heritage Story':'שכונת התקווה – סיפור המורשת'}
+let FNBACK=null;
+function fnPost(s){
+ if(s[0]!=='doc'){FNBACK=null;let n=0;app.querySelectorAll('a[href^="/doc/"]').forEach(a=>{if(!/מסמך/.test(a.textContent))return;n++;a.className='fnm';a.id='fn'+n;a.textContent=n;a.title='למסמך במקור';const sp=document.createElement('sup');sp.className='fns';a.replaceWith(sp);sp.appendChild(a)})}
+ else if(FNBACK){const f=FNBACK,b=document.createElement('button');b.type='button';b.className='fnback';b.textContent='↩ חזרה למקום בטקסט';b.onclick=()=>{go(f.p);setTimeout(()=>{const el=document.getElementById(f.id);if(el){el.scrollIntoView({block:'center'});el.classList.add('fnhi');setTimeout(()=>el.classList.remove('fnhi'),2600)}else window.scrollTo(0,f.y)},80)};app.appendChild(b)}}
 function go(path,push){const ps=(path||'/').split('/').filter(Boolean);
  if(ps[0]==='en'){if(!EN){loadEN().then(()=>go(path,push));return}ps.shift();if(LANG!=='en')setLang('en')}else if(LANG!=='he')setLang('he');
  render('/'+ps.join('/'),push)}
 const fullPath=()=>(LANG==='en'?'/en':'')+(cur==='/'?'':cur)||'/';
 function render(path,push){cur=path||'/';const s=cur.split('/').filter(Boolean);
  let h;switch(s[0]){case 'ch':h=V.ch(s[1]);break;case 'chapters':h=V.chapters();break;case 'about':h=V.about(s[1]);break;case 'ilan':h=V.ilan();break;case 'timeline':h=s[1]==='eretz'?V.eretz():V.timeline();break;case 'eretz':h=s[1]==='zramim'?V.zramim():V.eretz();break;case 'booklet':h=V.booklet(s[1]);break;case 'archive':h=V.archive(s[1]);break;case 'doc':h=V.doc(s[1],s[2]);break;case 'avdar':h=V.avdar(s[1]);break;case 'adina':h=V.adina();break;case 'dmuyot':h=V.dmuyot(s[1]);break;case 'asakim':h=V.asakim(s[1]);break;case 'visit':h=V.visit();break;case 'kirot':h=V.kirot();break;case 'videos':h=V.videos();break;case 'taarukhot':h=V.taarukhot();break;case 'batei':h=V.batei(s[1]);break;case 'projects':h=V.projects();break;case 'legal':h=V.legal(s[1]);break;default:h=V.home()}
- app.innerHTML=h;document.querySelectorAll('#tabs a').forEach(t=>t.classList.toggle('on',t.dataset.t===({dmuyot:'dmuyot',avdar:'dmuyot',adina:'dmuyot',asakim:'asakim',kirot:'kirot',videos:'videos',taarukhot:'taarukhot',archive:'archive',doc:'archive',timeline:'timeline',eretz:'eretz',booklet:'booklet',ch:'booklet',chapters:'booklet',visit:'visit',batei:'batei',projects:'projects',about:(s[1]==='artist'||s[1]==='wholeness')?'artist':''}[s[0]]||(s[0]==='about'?'':'home'))));{const on=document.querySelector('#tabs a.on');if(on&&innerWidth<820)on.scrollIntoView({inline:'center',block:'nearest'});}menu.classList.remove('open');document.getElementById('mb').setAttribute('aria-expanded','false');
+ app.innerHTML=h;fnPost(s);document.querySelectorAll('#tabs a').forEach(t=>t.classList.toggle('on',t.dataset.t===({dmuyot:'dmuyot',avdar:'dmuyot',adina:'dmuyot',asakim:'asakim',kirot:'kirot',videos:'videos',taarukhot:'taarukhot',archive:'archive',doc:'archive',timeline:'timeline',eretz:'eretz',booklet:'booklet',ch:'booklet',chapters:'booklet',visit:'visit',batei:'batei',projects:'projects',about:(s[1]==='artist'||s[1]==='wholeness')?'artist':''}[s[0]]||(s[0]==='about'?'':'home'))));{const on=document.querySelector('#tabs a.on');if(on&&innerWidth<820)on.scrollIntoView({inline:'center',block:'nearest'});}menu.classList.remove('open');document.getElementById('mb').setAttribute('aria-expanded','false');
  if(s[0]==='booklet')flip(0);
  window.scrollTo(0,0);
  if(LANG==='en'){trTree(app);app.querySelectorAll('a[href^="/"]').forEach(a=>{const h=a.getAttribute('href');if(!/^\/(en|map|img|lang)(\/|$)/.test(h)&&!h.startsWith('//'))a.setAttribute('href','/en'+(h==='/'?'':h))})}
  {const fp=fullPath(),u=fp==='/'||fp.endsWith('/')?fp:fp+'/';try{if(push!==false)history.pushState(null,'',u);else if(location.hash||location.pathname!==u)history.replaceState(null,'',u)}catch(e){}}
  gaPV()}
 document.addEventListener('click',e=>{
+ {const fm=e.target.closest('a.fnm');if(fm)FNBACK={p:fullPath(),id:fm.id,y:scrollY}}
  const a=e.target.closest('[data-go]');if(a){e.preventDefault();go((LANG==='en'?'/en':'')+a.dataset.go);return}
  const z=e.target.closest('[data-zoom]');if(z){const lb=document.getElementById('lb');const im=lb.firstElementChild,fu=z.dataset.full||z.currentSrc||z.src;lb.dataset.cur=fu;im.removeAttribute('src');im.src=z.currentSrc||z.src;if(fu!==im.src){const pre=new Image();pre.onload=()=>{if(lb.dataset.cur===fu)im.src=fu};pre.src=fu}lb.classList.toggle('full',z.dataset.zoom==='full');lb.classList.add('on');lb.scrollTop=0;try{history.pushState({lb:1},'',location.href)}catch(e){}return}
  if(e.target.closest('#lb,#lbx')){lbClose();return}
