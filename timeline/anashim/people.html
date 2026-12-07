@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אנשי שכונת התקווה 1934–1948</title>
+<meta name="claude:search" content="ציר זמן מחקרי של האנשים והגופים שפעלו בשכונת התקווה בתל אביב מ־1935 עד 1948. שורה לכל אדם או חברה, נקודה לכל מסמך מתוארך, וקווים שמראים מי מסר רובה למי ומי המליץ על מי לפי רישיונות הנשק הבריטיים. כל נקודה נפתחת עם המקור, ומקורות משניים והשערות מסומנים בנפרד.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: מחקר ארכיוני, ענייני ושקט – כל עובדה עם מקור, השערות בנפרד.
+   IDEA: תיק מנדטורי – "Minute sheet" של משרדי מחוז המושבות, עם חותמות ושורות רישום.
+   PICTURE: לוח מסלולים – שורה לכל אדם על ציר 1935–1948, קווי "מסר רובה" ו"המליץ".
+   COLOUR and TYPE: נייר לבן, דיו כחול־שחור, חותמת אדומה לקשרים, ירוק־זית לעיתונות; Frank Ruhl Libre + Assistant.
+   LAYOUT: כותרת, מקרא, הלוח הגדול, כרטיס פרטים לידו, השערה ושאלות, ורשימה כרונולוגית. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16202c,#e7e9ec);--mut:light-dark(#5c6673,#9aa3ad);--line:light-dark(#dfe3e8,#2a3038);--doc:light-dark(#1d3a6b,#8fb0ec);--press:light-dark(#5b6b1e,#b9c96a);--sec:light-dark(#8a8f96,#8a8f96);--stamp:light-dark(#b3261e,#ff7a70);--card:light-dark(#f4f6f9,#1a1e23);--hyp:light-dark(#7a4b00,#f0b45a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Assistant",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Frank Ruhl Libre",serif;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:var(--doc)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line);padding-bottom:18px}
+.top h1{font-size:clamp(30px,4.4vw,48px)}
+.lead{max-width:70ch;color:var(--mut);margin:12px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:14px;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.d-doc{background:var(--doc)}.d-press{background:var(--press)}.d-sec{border:2px solid var(--sec)}.d-hyp{border:2px dashed var(--hyp)}
+.ln{width:26px;height:0;border-top:2px solid var(--stamp);display:inline-block}.ln.c{border-top-style:dashed;border-color:var(--doc)}
+</style>
+<header class="band top"><div class="wrap">
+<h1>מי היה בשכונת התקווה, ומתי: 1934–1948</h1>
+<p class="lead">שורה לכל אדם, חברה או גוף, ונקודה לכל מסמך מתוארך בארכיון המחקר. הלוח מראה מי מופיע במסמכים של שנות ההקמה, מי מופיע רק אחרי 1939, ומי מסר רובה למי לפי רישיונות הנשק הבריטיים. לחיצה על נקודה פותחת את המקור.</p>
+<div class="legend">
+<span><i class="dot d-doc"></i>מסמך מהתקופה (גנזך, מכתב, רישיון)</span>
+<span><i class="dot d-press"></i>עיתון מהתקופה</span>
+<span><i class="dot d-sec"></i>מקור מאוחר או משני</span>
+<span><i class="dot d-hyp"></i>השערה או נגזרת</span>
+<span><i class="ln"></i>מסר רובה</span>
+<span><i class="ln c"></i>המליץ / אישר</span>
+</div>
+</div></header>
+
+<style>
+.board{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+@media(max-width:980px){.board{grid-template-columns:minmax(0,1fr)}}
+.lane{border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.lane .scroll{padding:6px 0}
+#chart{display:block;direction:ltr}
+#chart text{font-family:"Assistant",sans-serif}
+.pt{cursor:pointer}
+.pt:focus{outline:none}.pt:focus circle,.pt:hover circle{stroke:var(--stamp);stroke-width:3}
+.card{position:sticky;top:16px;background:var(--card);border-radius:6px;padding:18px 18px 20px;border-top:4px solid var(--doc)}
+.card .k{font-size:13px;color:var(--mut)}
+.card h3{font-size:22px;margin:6px 0 8px}
+.card p{margin:8px 0}
+.card .src{font-size:14px;border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.card .warn{font-size:13px;color:var(--hyp)}
+.note{font-size:13px;color:var(--mut);margin:10px 4px 0}
+</style>
+<section class="band" style="padding-top:22px"><div class="wrap board">
+<div>
+<div class="lane"><div class="scroll"><svg id="chart" role="img" aria-label="ציר זמן של אנשי שכונת התקווה 1934–1948"></svg></div></div>
+<p class="note">הטקסט נלקח מזיהוי תווים אוטומטי של סריקות. שמות, מספרי רובים ותאריכים שמסומנים "לאמת" צריכים בדיקה מול הסריקה לפני ציטוט.</p>
+</div>
+<aside class="card" id="card" aria-live="polite"></aside>
+</div></section>
+
+<style>
+.hyp{background:var(--card);border-inline-start:5px solid var(--hyp)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:18px}
+.hyp h2,.list h2{font-size:clamp(24px,3vw,32px)}
+.phase{margin:0;padding:0;list-style:none}
+.phase li{padding:10px 0;border-bottom:1px solid var(--line)}
+.phase b{display:block}
+.qs li{margin:6px 0}
+</style>
+<section class="band hyp"><div class="wrap">
+<h2>השערת מחקר: שלושה שלבים</h2>
+<p class="lead" style="color:var(--ink)">זו השערה של אמיר חודורוב, לא עובדה מוכחת. היא נשענת על המסמכים בלוח, ומוצגת כאן כשאלה פתוחה לחוקרים.</p>
+<div class="cols">
+<ul class="phase">
+<li><b>1935–1938: ליכטר, "המישב" וסטנדרד בנק</b>מגרשים בחכירה ובתשלומים, מודעות ב"הירדן", ועד שכונה כבר ב־1935. סטנדרד בנק רשום כבעל הקרקע, מנהלו גר בשכונה, והשומרים מקבלים רישיונות בהמלצת שמעון רודי.</li>
+<li><b>1939–1940: המימון נגמר והמוכר מתחלף</b>לפי ההשערה ליכטר איבד את יכולת המימון. שמעון מלאחי, שפרסם ממשרדו בכרם התימנים, נכנס לתמונה, וב־16.5.1940 נרשמת "שמשון חברה ליסוד שכונות בע"מ".</li>
+<li><b>1941–1948: ואקום שלטוני</b>אין מוכתר, הוועד מפולג, מכירות ותביעות על אותן חלקות. ב־1943 "דבר" מכנה את מלאחי "סרסור קרקעות ידוע", וב־1944 חברת המים מתוארת כשייכת ל"שמשון" ול"סטנדרד".</li>
+</ul>
+<div>
+<h3 style="font-size:20px">שאלות פתוחות</h3>
+<ul class="qs">
+<li>מה בדיוק היה התפקיד של ליכטר בסטנדרד בנק? טופס מ־1937 קורא לו Bank Manager, וגם לד"ר דב רוזנברג. צריך לבדוק בסריקה.</li>
+<li>מתי ואיך עברה הקרקע מסטנדרד בנק לחברת שמשון? הקשר ביניהן מופיע ב"דבר" 1944.</li>
+<li>האם יש מסמך מ־1935–1939 שבו מופיעים מלאחי, שץ או ברזילי? בחומר שנבדק עד עכשיו אין.</li>
+<li>מה התאריך של מודעת מלאחי מכרם התימנים?</li>
+<li>הטענה שקבוצת "שמשון" קנתה את האדמה ב־1935 מופיעה רק במקורות מאוחרים (1983, 2018), וסותרת את תאריך ההתאגדות.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<style>
+.road h2{font-size:clamp(24px,3vw,32px)}
+.road table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+.road th,.road td{text-align:start;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.road th{font-size:13px;color:var(--mut);font-weight:600}
+.road td:first-child{font-weight:700;white-space:nowrap}
+.st{font-size:12px;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.st-ok{background:var(--doc);color:var(--bg)}.st-open{border:1px solid var(--hyp);color:var(--hyp)}.st-no{border:1px dashed var(--sec);color:var(--mut)}
+</style>
+<section class="band road"><div class="wrap">
+<h2>מפת דרכים: הוכחת ה"אין"</h2>
+<p class="lead">לכל שם בודקים איפה הוא מופיע לראשונה, ואיפה חיפשנו קודם לכן ולא מצאנו. רק אחרי שכל המקורות בעמודה "חיפוש הבא" נבדקו, ההופעה הראשונה הופכת ממסקנה זמנית להשערה מבוססת. החיפוש בארכיון המחקר נעשה על טקסט שזוהה אוטומטית, ולכן "לא נמצא" שם הוא סימן ולא הוכחה.</p>
+<div class="scroll"><table class="stack" id="road"><thead><tr><th>שם</th><th>הופעה ראשונה שנמצאה</th><th>חיפשנו ולא נמצא לפני כן</th><th>חיפוש הבא</th><th>מצב</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<style>
+.list table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+.list th,.list td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.list th{font-size:13px;color:var(--mut);font-weight:600}
+.list td.dt{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{font-size:12px;padding:1px 7px;border-radius:10px;white-space:nowrap;border:1px solid currentColor}
+.t-doc{color:var(--doc)}.t-press{color:var(--press)}.t-sec{color:var(--sec)}.t-hyp{color:var(--hyp)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.filters button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<section class="band list"><div class="wrap">
+<h2>כל הרישומים לפי סדר</h2>
+<div class="filters" id="filters"></div>
+<table class="stack"><thead><tr><th>תאריך</th><th>מי</th><th>מה כתוב</th><th>סוג</th><th>מקור</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note">המסמכים שמורים בארכיון המחקר של אמיר חודורוב. "המכלול" והלוחות מ־2018 הם מקורות משניים בלבד.</p>
+</div></section>
+
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const G=id=>'';
+const S={
+ lic:['רישיון נשק – יהושע ליכטר (גנזך)',G('1YenffFEnrnxMvHfFFFuexFaxyTNGwV-R')],
+ push:['רישיון נשק – אריה פושצ׳יק (גנזך)',G('1oC2duXk69nfikSQ1UCja-QuwR1Y4rIjS')],
+ mish:['רישיון נשק – ראובן מישקין (גנזך)',G('1Xm8wr865CGkOjN6j2X0WvuzhN_M4o5ZP')],
+ deu:['רישיון נשק – פנחס דויטש (גנזך)',G('1K-3KYRwf8BhdpxqB97AeH5rITQbtz-nw')],
+ ros:['רישיון נשק – ד"ר דב רוזנברג (גנזך)',G('1L4bLIB1s6NkzCVRWPsPhDEfZE3HjGz5e')],
+ rudi:['רישיון נשק – שמעון רודי (גנזך)',G('19AGtxIZHGvejDRaaaCqvvSuw6dKgxx16')],
+ yam:['רישיון נשק – אהרן ימפולסקי (גנזך)',G('1BAZ39HPJLtVN5S67dj2BQ8LYKK7zqL41')],
+ dush:['רישיון נשק – צבי דושניק (גנזך)',G('1X_vvHzanw-yvGdj6wj7px5FHELfky3vs')],
+ pel:['רישיון נשק – יוסף פלצרמן (גנזך)',G('1QfjrN1h6pRQP1AOwthQSRim8XCNUdgvQ')],
+ ad35:['מודעות "שכונת התקוה", "הירדן" 23.8.1935 ו־3.10.1935',G('1l8SnG6dT-FB32TyBO2iiDWYfJZIGlnga')],
+ mort:['"דבר", יולי 1936 – קריאה לחתום על המשכנתאות',G('1ofZWJhRmluIZ50zZmGhLcuMhG6uyN5YG')],
+ malad:['מודעת שמעון מלאחי, משרד ברח׳ רבי מאיר 29',G('1rnoQKM6VPgjxENeJfQP2up91N1s7Y1gK')],
+ shim:['תעודת התאגדות "שמשון חברה ליסוד שכונות בע"מ"',G('1n3w-J4Qz9G27mZGcqFM3ewcrc8pVNbNz')],
+ dav43:['"דבר", 10.2.1943 – "ברשת סרסורי קרקעות"',G('1W37PoygCOTn79YICa4KlRKi-Pqk5t_Fd')],
+ wat44:['"דבר", 4.7.1944 – "התנתן אספקת מים קבועה"',G('1D_ppnyLK5_Q0aLcNTZXzOKSMyAJSIbue')],
+ fight:['כתבה: "תגרת דמים בשכ׳ התקווה" (חברת שמשון והמים)',G('1FmaWev6aYBDtATSF8Q1PxuOk3w1pSdg6')],
+ l46:['מכתב נגד המוכתר שמעון מלאכי, 14.11.1946 (גנזך)',G('1NmkTVLMXfVyPv3NjVN1YC8jbzib9oBZu')],
+ rudi37:['כתבה על שמעון רודי, 12.11.1937',G('1IQv4rRgcNzyWpSh22kfIdjmzw89O4p-A')],
+ dush41:['מכתב הוצאת "מצפה" על צבי דושניק, 8.12.1941',G('1XBw4B2_HJ-YVLX8bzOFtUUtDIRUa3o2b')],
+ shu:['מכתב יחזקאל שושני, 21.12.1943 (גנזך)',G('1U0SNBB8zJ6-T3aAWvxyU9ZL-sk0PVlCs')],
+ v41:['מכתב ועד שכונת התקוה ועזרה, 13.11.1941',G('1Yp6R7dgPDd8Og8esHX-Tm9qSnJq7mrpu')],
+ do41:['מכתב קצין מחוז המושבות, דצמבר 1941',G('1CexhIJV3B0-NJdQiMdheY4eMF7d12gY5')],
+ ezra:['"צעקת תושבי שכ׳ עזרה ב׳", 12.5.1941',G('1DTnhbMPSIniHz3qU9NVSZAsqMxJ8deIv')],
+ v43:['ועד שכונת התקוה ועזרה, הזמנה לאסיפה, 21.7.1943',G('1kCkcX4HVXU0BJnS1DGH__VbbAovErpBz')],
+ m44:['תלונת תושבים נגד המוכתר, 16.7.1944',G('1lFjn2DN1zfHPLJS_Pt8x5gThY0jSQLKf')],
+ c46:['תיק תלונות שכונת התקווה 1946–1947 (גנזך)',G('1vcu20ioOKcn7vqQ9VjJePCsTLl4RX_2B')],
+ b18a:['לוח "מייסדי שכונת התקווה" 2018 (על פי "סעי יונה", 1983)',G('1wEGl_TH7F3SxaDtw6A5hbY7RZ0ww64zm')],
+ b18b:['לוח "חברת שמשון" 2018',G('1SLcB0ISmxhZr71_IlrinJvOf9FbLWmEN')],
+ lic34:['"הון הסמרטוטים" (קובץ: "הון הסמרטוטים ליכטר")',G('14aF1Sk8uQ5ZcfWpR0HhxbjgIpUZgLVwM')],
+ mich:['ערך "שכונת התקווה", המכלול','https://www.hamichlol.org.il/%D7%A9%D7%9B%D7%95%D7%A0%D7%AA_%D7%94%D7%AA%D7%A7%D7%95%D7%95%D7%94']
+};
+const P=[
+ {g:'גופים',id:'mishav',n:'חברת "המישב"'},
+ {g:'גופים',id:'standard',n:'סטנדרד בנק לא"י'},
+ {g:'גופים',id:'vaad',n:'ועד השכונה'},
+ {g:'גופים',id:'shimshon',n:'חברת "שמשון"'},
+ {g:'שנות ההקמה',id:'lichter',n:'יהושע ליכטר'},
+ {g:'שנות ההקמה',id:'rosenberg',n:'ד"ר דב רוזנברג'},
+ {g:'שנות ההקמה',id:'rudi',n:'שמעון רודי'},
+ {g:'שנות ההקמה',id:'yampolsky',n:'אהרן ימפולסקי'},
+ {g:'שנות ההקמה',id:'peltzerman',n:'יוסף פלצרמן'},
+ {g:'שנות ההקמה',id:'pushtchik',n:'אריה פושצ׳יק'},
+ {g:'שנות ההקמה',id:'dushnik',n:'צבי דושניק'},
+ {g:'שנות ההקמה',id:'mishkin',n:'ראובן מישקין'},
+ {g:'שנות ההקמה',id:'deutsch',n:'פנחס דויטש'},
+ {g:'שנות ההקמה',id:'shushani',n:'יחזקאל שושני'},
+ {g:'מ־1939 והלאה',id:'melachi',n:'שמעון מלאחי'},
+ {g:'מ־1939 והלאה',id:'schatz',n:'גרשון שץ'},
+ {g:'מ־1939 והלאה',id:'barzilai',n:'מעודד ברזילי'},
+ {g:'מ־1939 והלאה',id:'ezra',n:'תושבי עזרה ב׳'},
+ {g:'מ־1939 והלאה',id:'israel',n:'ישעיה ישראל'}
+];
+const E=[
+ {p:'lichter',d:'1934-04-15',t:'press',h:'מאמר רוויזיוניסטי, 1934',x:'"הון הסמרטוטים" מאת "יהושע": מאמר בעיתון רוויזיוניסטי (צה"ר ובית"ר) נגד ויצמן, בזכות "בעל ההון הקטן" שבונה את הארץ בפרוטותיו. בארכיון המחקר הקובץ נקרא "הון הסמרטוטים ליכטר", ותיק נוסף נקרא "חזית העם 1934 אפריל ליכטר". הייחוס לליכטר והתאריך המדויק צריכים אימות.',s:'lic34',v:1},
+ {p:'mishav',d:'1935-08-23',t:'press',h:'"מגרשים להשכיר ל־9 שנים"',x:'מודעת "שכונת התקוה" ב"הירדן": המגרשים אחרי מגרש מכבי בדרך סלמה מוחכרים ל־9 שנים. ועד השכונה מזמין את חוכרי המגרשים לפגישה "על כוס בירה" בשבת 24.8 בשטח השכונה. הפנייה: משרד "המישב", יפו–ת"א 35.',s:'ad35'},
+ {p:'vaad',d:'1935-08-24',t:'press',h:'ועד השכונה כבר פועל',x:'לפי אותה מודעה, ועד השכונה מארגן את פגישת החוכרים בשטח, עוד לפני שעמד בו בית.',s:'ad35'},
+ {p:'mishav',d:'1935-10-03',t:'press',h:'"מגרשים למכירה" בתשלומים',x:'מודעה שנייה ב"הירדן": מגרשים למכירה ליד שכונת התקוה, 40 גרוש לאמה, כביש ומפעל מים על חשבון המוכרים, תשלומים לשנתיים. הפנייה שוב ל"המישב".',s:'ad35'},
+ {p:'lichter',d:'1935-09-15',t:'sec',h:'המייסד, לפי מקור משני',x:'לפי "המכלול": השכונה נוסדה ב־1935 על ידי יהושע ליכטר וחברת "המושב", שותפתו של בנק "פרס פלשתינאי (א"י) בע"מ", שלימים שינה את שמו לבנק "סטנדרד". הערך לא מביא מקור.',s:'mich'},
+ {p:'shushani',d:'1935-12-01',t:'hyp',h:'60 משפחות בשנה הראשונה',x:'נגזר ממכתבו מ־1943: הוא עובד ניקיון בשכונה "לפני 8 שנים, בזמן שהיו בשכונה 60 משפחות", כלומר בערך 1935.',s:'shu'},
+ {p:'shimshon',d:'1935-06-01',t:'sec',h:'"קבוצת שמשון" קנתה ב־1935?',x:'לפי לוח מ־2018, על פי מאמר בספר "סעי יונה" (1983): קבוצת "שמשון" (ברזילי, מלחי, שץ) קנתה ב־1935 את אדמת השכונה. הטענה סותרת את תעודת ההתאגדות מ־1940, ואין לה מסמך מהתקופה.',s:'b18a',w:1},
+ {p:'mishav',d:'1936-07-19',t:'press',h:'"המושב עזרה" – לחתום על המשכנתאות',x:'מודעה ב"דבר": 27 קונים נקראים לבוא בין 19 ל־21 ביולי לחתום על המשכנתאות "לפקודת סטנדרד בנק לא"י" ולקבל את העברת החלקות בטאבו. החתום: "המושב עזרה", רח׳ יפו ת"א 35, קומה ב׳. זו אותה כתובת של "המישב".',s:'mort'},
+ {p:'standard',d:'1936-07-19',t:'press',h:'משכנתאות לפקודת הבנק',x:'הקונים חותמים על משכנתאות לטובת סטנדרד בנק לא"י, יחד עם העברת החלקות על שמם בטאבו.',s:'mort'},
+ {p:'rudi',d:'1936-08-10',t:'doc',h:'ממליץ על ליכטר',x:'שמעון רודי מ"התקוה" חותם על אישור היושר לבקשת הנשק של ליכטר.',s:'lic'},
+ {p:'lichter',d:'1936-08-18',t:'doc',h:'רישיון נשק זמני',x:'Jeshua Lichter, Hatikva Settlement. מבקש רובה ציד דו־קני (מס׳ 26645, שנקנה מ־S. Rahmani בחיפה) לשמירה, ומגדיר את עצמו watchman. רישיון זמני ניתן ב־18.8.1936.',s:'lic'},
+ {p:'rosenberg',d:'1936-08-26',t:'doc',h:'מנהל סטנדרד בנק, גר בשכונה',x:'Dr. Dov Rosenberg, "Manager Standard Bank", כתובתו "שכונת התקוה". מבקש רובה לשמירה על אדמות "התקוה ועזרה". רישיון זמני ניתן ב־21.8.1936.',s:'ros'},
+ {p:'vaad',d:'1936-08-27',t:'doc',h:'חותמת הוועד',x:'על בקשת רוזנברג מופיעה חותמת "ועד שכונת התקוה" כגורם המאשר.',s:'ros',v:1},
+ {p:'yampolsky',d:'1936-09-03',t:'doc',h:'רישיון נשק זמני',x:'Aharon Yampolsky, Hatiqva Quarter. רובה ציד (מס׳ 40595, נקנה מ־S. Rahmani) לצורך הגנה. רישיון זמני ניתן בספטמבר 1936.',s:'yam'},
+ {p:'rudi',d:'1937-01-17',t:'doc',h:'מקבל רובה מרוזנברג',x:'הצהרה מ־17.1.1937 מעבירה לשמעון רודי, תושב שכ׳ התקוה, רובה ציד. בבקשה נכתב שהרובה מתקבל מד"ר רוזנברג. בשדה בעל הקרקע מופיע בנק (בטקסט המזוהה "Houdant bank"; כנראה Standard Bank, לאמת). רודי מוגדר "קבלן". רישיון ניתן ב־22.2.1937.',s:'rudi',v:1},
+ {p:'peltzerman',d:'1937-02-22',t:'doc',h:'שומר, רובה מימפולסקי',x:'Joseph Peltzerman: רובה מס׳ 40595 מתקבל מאהרן ימפולסקי (הצהרה מ־17.1.1937), לשמירה. בשדה בעל הקרקע: בנק (לאמת). ממליץ: שמעון רודי. רישיון ניתן ב־22.2.1937.',s:'pel'},
+ {p:'pushtchik',d:'1937-02-19',t:'doc',h:'הרובה של ליכטר',x:'Arye Pushtchik, "26 Shkhunat Hatiqva", שומר. הרובה מס׳ 26645, אותו מספר של הרובה של ליכטר מ־1936, מתקבל לפי הטופס מ־"Mr Lichter, Bank Manager, Standard Bank". רודי חותם כ"Mukhtar of Shkhunat Hatikva". רישיון ניתן ב־31.3.1937.',s:'push',v:1},
+ {p:'lichter',d:'1937-02-19',t:'doc',h:'"Bank Manager, Standard Bank"?',x:'בבקשת הנשק של פושצ׳יק כתוב שהרובה מתקבל מ־Mr Lichter, Bank Manager, Standard Bank. אם הקריאה נכונה, ליכטר קשור בעצמו לסטנדרד בנק. הנתון מהטקסט המזוהה וצריך בדיקה בסריקה.',s:'push',v:1},
+ {p:'rudi',d:'1937-02-20',t:'doc',h:'חותם כמוכתר',x:'בטופס של פושצ׳יק מ־19.2.1937 רודי חותם כ־"Mukhtar of Shkhunat Hatikva".',s:'push'},
+ {p:'dushnik',d:'1937-03-12',t:'doc',h:'רובה משמעון רודי',x:'Zvi Dushnik, Hatiqva. רובה ציד מס׳ 40672 מתקבל משמעון רודי. רישיון ניתן ב־15.3.1937.',s:'dush'},
+ {p:'mishkin',d:'1937-05-20',t:'doc',h:'שומר; בעל הקרקע: Standard Bank',x:'Reuben Mishkin, Hatiqva Colony, שומר. בשדה בעל הקרקע כתוב "Standard Bank Tel-Aviv". הרובה מתקבל מ"צבי ...ניק" (לאמת). ממליץ: שמעון רודי.',s:'mish',v:1},
+ {p:'standard',d:'1937-05-20',t:'doc',h:'הבעלים הרשום של הקרקע',x:'בבקשת הנשק של ראובן מישקין, בשדה שם בעל הקרקע: "Standard Bank Tel-Aviv". זו העדות הברורה ביותר בתיקים שבנק סטנדרד היה בעל הקרקע ב־1937.',s:'mish'},
+ {p:'rudi',d:'1937-11-12',t:'press',h:'"הגבור משכונת התקוה"',x:'כתבה מ־12.11.1937 על הופעה בבית העם: "ראש השומרים משכונת התקוה – שמעון רודי", כופף פסי ברזל. הכתבה מזכירה את גבורת השכונה "במאורעות של אשתקד" (1936).',s:'rudi37'},
+ {p:'peltzerman',d:'1938-01-12',t:'doc',h:'רובה דרך רוזנברג',x:'בבקשה מ־1938 (קבלן, שומר "במושבה התקוה") כתוב שהרובה מתקבל מ־Rosenberg (Standard Bank Ltd). הרישיון נמסר חזרה במשטרת התקוה ב־8.7.1938.',s:'pel'},
+ {p:'rosenberg',d:'1938-01-12',t:'doc',h:'עדיין מוזכר עם הבנק',x:'בבקשת פלצרמן מ־1938 רוזנברג מוזכר יחד עם Standard Bank Ltd.',s:'pel'},
+ {p:'deutsch',d:'1938-03-15',t:'doc',h:'רישיון נשק',x:'Pinchas Deutsh, Hatiqva Quarter, פועל חקלאי, לשמירה. רישיון מ־15.3.1938.',s:'deu'},
+ {p:'deutsch',d:'1939-01-24',t:'doc',h:'"ועדת השמירה והביטחון"',x:'בחידוש מ־1939 ההמלצה נחתמת בידי "Watch & Security Committee" של שכונת התקוה. רישיון ניתן ב־9.2.1939.',s:'deu'},
+ {p:'melachi',d:'1939-06-01',t:'doc',h:'המודעה מכרם התימנים (לא מתוארכת)',x:'"הזדמנות יוצאת מהכלל" למי "שאין ביכולתם לשלם שכר דירה": מגרש של 350 אמה ב"שכונת עזרא" שליד שכונת שפירא, ב־100 לא"י, תשלומים לשבע שנים בלי ריבית. המשרד: רח׳ רבי מאיר 29 פינת הכרמל, בכרם התימנים. אין תאריך; המיקום בלוח משוער.',s:'malad',w:1},
+ {p:'shimshon',d:'1940-05-16',t:'doc',h:'החברה נרשמת',x:'תעודת התאגדות של ממשלת פלשתינה: "Shimshon Hevra Leyisod Shchunot Ltd." נרשמה כחברה בע"מ ב־16 במאי 1940.',s:'shim'},
+ {p:'schatz',d:'1940-05-16',t:'sec',h:'ממייסדי שמשון, לפי מקור משני',x:'לפי לוח מ־2018: גרשון שץ היה ב־1940 בין מקימי "חברת שמשון – חברה ליסוד שכונות". בחומר שנבדק לא נמצא מסמך מהתקופה שמזכיר אותו.',s:'b18b'},
+ {p:'barzilai',d:'1940-05-16',t:'sec',h:'ממייסדי שמשון, לפי מקור משני',x:'לפי הלוחות מ־2018, מעודד ברזילי היה שותף בחברת שמשון. אין עדיין מסמך מהתקופה.',s:'b18b'},
+ {p:'ezra',d:'1941-05-12',t:'doc',h:'"נפלנו ביד בנק שקיבל כספנו"',x:'"צעקת תושבי שכ׳ עזרה ב׳" לקצין המחוז: נפלו בידי בנק שקיבל את כספם, ארבעה חודשים בלי מים. שם הבנק לא נקוב.',s:'ezra'},
+ {p:'vaad',d:'1941-11-13',t:'doc',h:'"אין לנו מוכתר"',x:'ועד שכונת התקוה ועזרה כותב לקצין המחוז שאין בשכונה מוכתר, שבונים בלי רישיונות, ושיש סכסוכים בין חברי הוועד. מבקש למנות מוכתר.',s:'v41'},
+ {p:'vaad',d:'1941-12-10',t:'doc',h:'הממשל ממנה מוכתר',x:'קצין מחוז המושבות כותב שכל מאמציו להפעיל את הוועד לא הועילו, ולכן החליט למנות מוכתר.',s:'do41'},
+ {p:'dushnik',d:'1941-12-08',t:'doc',h:'גר בצריף בשכונה',x:'הוצאת "מצפה" מאשרת שדושניק עובד אצלה שנים, ושמאז התחתן הוא גר בצריף בשכונת "התקוה". שם הקובץ בארכיון המחקר: "רוצה להיות מוכתר".',s:'dush41'},
+ {p:'melachi',d:'1943-02-10',t:'press',h:'"סרסור קרקעות ידוע"',x:'"דבר" 10.2.1943, "ברשת סרסורי קרקעות": שמעון מלאכי, "סרסור קרקעות ידוע", מכר חלקות בשכונת התקוה "בשמו ובשם חברת שמשון". מתיישבים צפויים לנישול בתביעות.',s:'dav43'},
+ {p:'shimshon',d:'1943-02-10',t:'press',h:'מכירות בשם החברה',x:'לפי "דבר", החלקות נמכרו בשם מלאכי ובשם חברת שמשון.',s:'dav43'},
+ {p:'israel',d:'1943-07-21',t:'doc',h:'מוכתר וחבר הנהלת הוועד',x:'הזמנת הוועד לאסיפה כללית (האסיפה ב־2.8.1943) נערכת "בביתן של מוכתר השכונה וחבר הנהלת הועד מר ישעיה ישראל".',s:'v43'},
+ {p:'shushani',d:'1943-12-21',t:'doc',h:'מכתב עובד הניקיון',x:'יחזקאל שושני, עובד ניקיון בשכונה מימי 60 המשפחות, מתלונן על המוכתר והוועד: אין ספרדים בוועד, וכספי הניקיון לא מגיעים אליו.',s:'shu'},
+ {p:'shimshon',d:'1944-07-04',t:'press',h:'חברת המים של "שמשון" ו"סטנדרד"',x:'"דבר" 4.7.1944: "חברת מפעל המים", "השייכת לחברות שמשון סטנדרד בע"מ", ביקשה את זיכיון המים בשכונה והתחילה לחפור, והחפירות עוררו רוגז רב.',s:'wat44'},
+ {p:'standard',d:'1944-07-04',t:'press',h:'עדיין שותף, יחד עם שמשון',x:'לפי "דבר", חברת המים שייכת ל"שמשון" ול"סטנדרד" יחד.',s:'wat44'},
+ {p:'shimshon',d:'1944-08-01',t:'press',h:'תגרה בין תומכים למתנגדים',x:'כתבה על "תגרת דמים בשכ׳ התקווה": קטטה בגלל המריבה בין אוהדי חברת "שמשון" למתנגדיה על אספקת המים. תאריך מדויק לא זוהה (כנראה 1944).',s:'fight',v:1},
+ {p:'israel',d:'1944-07-16',t:'doc',h:'מואשם בגיוס בריונים',x:'תושבים כותבים לקצין המחוז שהמוכתר "ה׳ ישעיהו" מזמין ערב ערב אנשים שמכים ופוצעים, ושמונה אנשים בבית החולים "הדסה".',s:'m44'},
+ {p:'israel',d:'1946-06-06',t:'doc',h:'"ארבעה שולטים בשכונה"',x:'תלונה למזכיר הראשי: ישעיה ישראל, שלום יפת, יהודה מדר ויצחק איזון "שולטים בשכונה" כבר ארבע שנים. אחד בעל קרקעות, אחד מתווך, אחד סוחר חומרי בניין. הממשל ענה שהמתלונן אנונימי.',s:'c46'},
+ {p:'melachi',d:'1946-11-14',t:'doc',h:'מוכתר ומנהל בשמשון',x:'מכתב תושבים תימנים נגד המוכתר "שמעון מלאחי": "אחד ממנהלי חברת שמשון", מנצל את התושבים שמשלמים על מגרשים בלי דרכים ובלי שירותים.',s:'l46'}
+];
+const L=[
+ {a:'rudi',b:'lichter',d:'1936-08-10',k:'c',h:'רודי ממליץ על ליכטר'},
+ {a:'vaad',b:'rosenberg',d:'1936-08-27',k:'c',h:'הוועד מאשר את רוזנברג'},
+ {a:'rosenberg',b:'rudi',d:'1937-01-17',k:'g',h:'רוזנברג מוסר רובה לרודי'},
+ {a:'yampolsky',b:'peltzerman',d:'1937-01-20',k:'g',h:'ימפולסקי מוסר רובה 40595 לפלצרמן'},
+ {a:'lichter',b:'pushtchik',d:'1937-02-19',k:'g',h:'ליכטר מוסר רובה 26645 לפושצ׳יק'},
+ {a:'rudi',b:'dushnik',d:'1937-03-12',k:'g',h:'רודי מוסר רובה 40672 לדושניק'},
+ {a:'rudi',b:'mishkin',d:'1937-05-20',k:'c',h:'רודי ממליץ על מישקין'},
+ {a:'rosenberg',b:'peltzerman',d:'1938-01-12',k:'g',h:'רובה דרך רוזנברג לפלצרמן'}
+];
+const TN={doc:'מסמך מהתקופה',press:'עיתון מהתקופה',sec:'מקור משני',hyp:'השערה / נגזרת'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pn=id=>P.find(x=>x.id===id).n;
+const fd=d=>{const [y,m,dd]=d.split('-');return +dd+'.'+(+m)+'.'+y};
+const card=document.getElementById('card');
+function show(e){
+ const s=S[e.s];
+ card.style.borderTopColor=`var(--${e.t})`;
+ card.innerHTML=`<div class="k">${esc(pn(e.p))} · ${e.w?'לא מתוארך':esc(fd(e.d))} · ${TN[e.t]}</div><h3>${esc(e.h)}</h3><p>${esc(e.x)}</p>${e.v?'<p class="warn">פרט מהטקסט המזוהה – לאמת מול הסריקה.</p>':''}<div class="src">מקור: <a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></div>`;
+}
+const svg=document.getElementById('chart');
+const Y0=1934,Y1=1949;
+let sel=null;
+function draw(){
+ const W=Math.max(900,svg.parentElement.clientWidth), lw=150, rh=30, top=34;
+ let rows=[],y=top,lastG='';
+ P.forEach(p=>{if(p.g!==lastG){y+=lastG?18:0;rows.push({hdr:p.g,y});y+=30;lastG=p.g}rows.push({p,y});y+=rh});
+ const H=y+10;svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const x0=W-lw-10, x1=24; // RTL: earlier on the right
+ const X=d=>{const t=new Date(d+'T12:00:00');const v=t.getFullYear()+(t.getMonth()+t.getDate()/31)/12;return x0-(v-Y0)/(Y1-Y0)*(x0-x1)};
+ const RY={};rows.forEach(r=>{if(r.p)RY[r.p.id]=r.y});
+ let o='';
+ for(let yr=Y0;yr<=Y1;yr++){const x=X(yr+'-01-01');o+=`<line x1="${x}" x2="${x}" y1="${top-8}" y2="${H}" stroke="var(--line)"/>`;if(yr<Y1)o+=`<text x="${X(yr+'-07-01')}" y="18" text-anchor="middle" font-size="13" fill="var(--mut)">${yr}</text>`}
+ const bx=X('1939-01-01'),ex=X('1940-12-31');
+ o+=`<rect x="${ex}" y="${top-8}" width="${bx-ex}" height="${H-top+8}" fill="var(--hyp)" opacity=".07"/>`;
+ rows.forEach(r=>{
+  if(r.hdr){o+=`<text x="${W-8}" y="${r.y+8}" direction="rtl" text-anchor="start" font-size="12" font-weight="700" fill="var(--mut)">${esc(r.hdr)}</text>`;return}
+  o+=`<line x1="${x1}" x2="${x0}" y1="${r.y}" y2="${r.y}" stroke="var(--line)" stroke-dasharray="2 4"/>`;
+  o+=`<text x="${W-8}" y="${r.y+5}" direction="rtl" text-anchor="start" font-size="14" font-weight="600" fill="var(--ink)">${esc(r.p.n)}</text>`;
+ });
+ L.forEach(l=>{const x=X(l.d),ya=RY[l.a],yb=RY[l.b],c=l.k==='g'?'var(--stamp)':'var(--doc)';const mx=x-Math.min(40,Math.abs(yb-ya)/3);
+  o+=`<path d="M${x} ${ya} Q${mx} ${(ya+yb)/2} ${x} ${yb}" fill="none" stroke="${c}" stroke-width="1.8" ${l.k==='c'?'stroke-dasharray="4 3"':''} opacity=".85"><title>${esc(l.h)}</title></path>`});
+ E.forEach((e,i)=>{const x=X(e.d),y=RY[e.p],c=`var(--${e.t})`;const fill=(e.t==='doc'||e.t==='press')?c:'var(--bg)';
+  o+=`<g class="pt" tabindex="0" role="button" data-i="${i}" aria-label="${esc(pn(e.p)+': '+e.h)}"><circle cx="${x}" cy="${y}" r="${sel===i?9:7}" fill="${fill}" stroke="${c}" stroke-width="2" ${e.t==='hyp'||e.w?'stroke-dasharray="3 2"':''}/></g>`});
+ o+=`<text x="${(bx+ex)/2}" y="${H-4}" direction="rtl" text-anchor="middle" font-size="11" fill="var(--hyp)">1939–1940: השלב המשוער של חילופי המוכר</text>`;
+ svg.innerHTML=o;
+}
+svg.addEventListener('click',ev=>{const g=ev.target.closest('.pt');if(!g)return;sel=+g.dataset.i;show(E[sel]);draw()});
+svg.addEventListener('keydown',ev=>{if(ev.key!=='Enter'&&ev.key!==' ')return;const g=ev.target.closest('.pt');if(!g)return;ev.preventDefault();sel=+g.dataset.i;show(E[sel]);draw();const n=svg.querySelector(`.pt[data-i="${sel}"]`);n&&n.focus()});
+const ro=new ResizeObserver(draw);ro.observe(svg.parentElement);
+sel=E.findIndex(e=>e.p==='lichter'&&e.d==='1936-08-18');show(E[sel]);draw();
+// list
+const sorted=E.map((e,i)=>({...e,i})).sort((a,b)=>a.d.localeCompare(b.d));
+const fl=document.getElementById('filters'),tb=document.getElementById('rows');
+let cur='all';
+const opts=[['all','הכול'],...P.map(p=>[p.id,p.n])];
+fl.innerHTML=opts.map(([id,n])=>`<button type="button" data-f="${id}" aria-pressed="${id===cur}">${esc(n)}</button>`).join('');
+function rowsDraw(){tb.innerHTML=sorted.filter(e=>cur==='all'||e.p===cur).map(e=>{const s=S[e.s];return `<tr><td class="dt">${e.w?'לא מתוארך':esc(fd(e.d))}</td><td>${esc(pn(e.p))}</td><td><b>${esc(e.h)}</b><br>${esc(e.x)}${e.v?' <span class="t-hyp">(לאמת)</span>':''}</td><td><span class="tag t-${e.t}">${TN[e.t]}</span></td><td>${s[1]?`<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`:esc(s[0])}</td></tr>`}).join('')}
+fl.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;cur=b.dataset.f;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));rowsDraw()});
+rowsDraw();
+const R=[
+ ['יהושע ליכטר','1934: מאמר "הון הסמרטוטים" (לאמת ייחוס). בשכונה: רישיון נשק 18.8.1936','ארכיון המחקר: חיפוש מלא על "ליכטר"/"Lichter" – אין מסמך שכונתי לפני 1936. הספרייה הלאומית: "המישב" + ליכטר, 1934–1940 – אין תוצאות','הספרייה הלאומית: "ליכטר" 1932–1940 ב"חזית העם", "הירדן", "דבר"; תפקידו בסטנדרד בנק; פשיטת רגל 1938–1940','open'],
+ ['חברת "המישב"','23.8.1935, "הירדן"','—','הספרייה הלאומית: "המישב" 1933–1935; רשם החברות','open'],
+ ['סטנדרד בנק','יולי 1936, "דבר"','—','"בנק פרס פלשתינאי"; "סטנדרד בנק" 1933–1945; פירוק או מיזוג','open'],
+ ['ד"ר דב רוזנברג','26.8.1936, רישיון נשק','—','"רוזנברג" + "סטנדרד" בעיתונות 1934–1938','open'],
+ ['שמעון רודי','10.8.1936, ממליץ על ליכטר','ארכיון המחקר: תיקי הנשק 1936–1939','עיתונות 1935–1936; תיק המוכתרים 1940','open'],
+ ['שמעון מלאחי','מודעה לא מתוארכת ממשרד בכרם התימנים; מתוארך: 16.5.1940 (שמשון), 10.2.1943 ("דבר")','ארכיון המחקר: 9 תיקי נשק 1936–1939, מודעות 1935–1936, ועד 1935–1936 – לא מופיע. לא נמצא שום מסמך 1935–1939','הספרייה הלאומית: "מלאחי"/"מלאכי"/"מליחי" + "התקוה"/"עזרא" 1934–1940; תאריך המודעה; החוברת של המשפחה','open'],
+ ['גרשון שץ','רק לוח 2018: ממייסדי שמשון 1940','ארכיון המחקר: אין שום מסמך מהתקופה','רשם החברות (מסמכי ההתאגדות של שמשון); הספרייה הלאומית "שץ" + "שמשון"','no'],
+ ['מעודד ברזילי','רק לוחות 2018','ארכיון המחקר: קבצי "ברזילי 1–2" (2017) לא נקראו עדיין','לקרוא את "ברזילי 1–2"; הספרייה הלאומית','no'],
+ ['חברת "שמשון"','16.5.1940, תעודת התאגדות','ארכיון המחקר: לא מופיעה במסמכי 1935–1939','רשם החברות: הבעלים והמנהלים ב־1940','ok'],
+ ['ישעיה ישראל','21.7.1943, מוכתר וחבר הנהלת הוועד','ארכיון המחקר: לא נמצא לפני 1943','תיק המוכתרים 1940–1947; מינוי המוכתר בסוף 1941','open']
+];
+const ST={ok:['מבוסס','st-ok'],open:['מסקנה זמנית','st-open'],no:['אין מסמך מהתקופה','st-no']};
+document.querySelector('#road tbody').innerHTML=R.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><span class="st ${ST[r[4]][1]}">${ST[r[4]][0]}</span></td></tr>`).join('');
+}
+</script>
+</body>
+</html>
