@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הרצועה הדרומית יפו–לוד · מפה לפי שנים</title>
+<style>
+  :root{--bg:#f6f4ef;--ink:#1f2328;--quiet:#5d6470;--sea:#cfe0ea;--land:#efe9dc;--brit:#b4472e;--jew:#2b5c8a;--line:#9a927f;--arab:#5e8a3a}
+  @media (prefers-color-scheme:dark){:root{--bg:#16181c;--ink:#e8e6e1;--quiet:#a3a8b0;--sea:#1d2c38;--land:#24262b;--brit:#e0745a;--jew:#6fa3d6;--line:#5b5f66;--arab:#9cc46f}}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Assistant","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:20px 24px 8px}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--quiet);font-size:14px;margin:0}
+  .wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;padding:8px 24px 24px}
+  @media (max-width:860px){.wrap{grid-template-columns:1fr}}
+  .mapbox{background:var(--land);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+  svg{display:block;width:100%;height:auto;max-height:calc(100vh - 250px);min-height:320px;margin:0 auto}
+  .ctrl{display:flex;align-items:center;gap:12px;padding:12px 4px}
+  .year{font-size:34px;font-weight:700;min-width:90px;text-align:center}
+  input[type=range]{flex:1;accent-color:var(--brit)}
+  button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+  .panel{background:var(--land);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .panel h2{font-size:16px;margin:0 0 8px}
+  .event{font-size:14px;line-height:1.5;margin:0 0 12px;min-height:42px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--quiet);margin:4px 0 10px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .sq{width:11px;height:11px;display:inline-block;transform:rotate(45deg)}
+  #info{font-size:14px;line-height:1.55;border-top:1px solid var(--line);padding-top:10px}
+  #info a{color:var(--jew)}
+  .views{display:flex;gap:8px;margin-bottom:8px}.views .on{background:var(--ink);color:var(--bg)}
+  .gl h3{font-size:13px;margin:10px 0 4px;color:var(--quiet);font-weight:600}
+  #gloss{max-height:340px;overflow:auto;border-top:1px solid var(--line);padding-top:6px;margin-bottom:10px}
+  .gi{font-size:12.5px;line-height:1.45;padding:3px 0;cursor:pointer;transition:opacity .3s}
+  .gi b{font-weight:600}.gi .y{color:var(--quiet)}.gi.off{opacity:.35}
+  .pt{cursor:pointer;transition:opacity .35s}
+  .yr{fill:var(--quiet);font-weight:400}
+  .lbl{font-size:12px;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3px;pointer-events:none}
+  .note{color:var(--quiet);font-size:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>יפו–תל אביב בתקופת המנדט</h1>
+  <p class="sub">מוסדות השלטון הבריטי, ההתיישבות היהודית והכפרים הערביים לפי שנים · הזיזו את השנה או לחצו על נקודה</p>
+</header>
+<div class="wrap">
+  <div>
+    <div class="views"><button id="vTA" class="on">יפו–תל אביב</button><button id="vAll">כל הרצועה עד לוד</button></div>
+    <div class="mapbox"><svg id="map" viewBox="0 0 900 860" role="img" aria-label="מפת הרצועה יפו–לוד לפי שנים"></svg></div>
+    <div class="ctrl">
+      <button id="play">▶ הפעלה</button>
+      <input id="slider" type="range" min="1870" max="1948" step="1" value="1937" aria-label="שנה">
+      <div class="year" id="yr">1937</div>
+    </div>
+  </div>
+  <aside class="panel">
+    <h2>מה קרה עד השנה הזאת</h2>
+    <p class="event" id="event"></p>
+    <div class="legend">
+      <span><i class="sq" style="background:var(--brit)"></i>מוסד בריטי</span>
+      <span><i class="dot" style="background:var(--jew)"></i>יישוב / שכונה יהודית</span>
+      <span><i class="dot" style="background:var(--arab);border-radius:2px"></i>כפר ערבי</span>
+      <span><i class="dot" style="border:1.5px solid var(--arab);border-radius:2px"></i>כפר שננטש / נכבש ב-1948</span>
+    </div>
+    <div id="gloss"></div>
+    <div id="info">לחצו על נקודה במפה כדי לראות פרטים ומקור.</div>
+    <p class="note">המיקומים משורטטים בקירוב, על בסיס קואורדינטות של היום, ואינם בקנה מידה מדויק. הגבולות המוניציפליים לא שורטטו, כי אין עדיין מפה רשמית מאומתת שלהם.</p>
+  </aside>
+</div>
+<script>
+const P=[
+ {n:'נווה שאנן',t:'j',c:1,sd:'R',dy:-2,lat:32.0565,lon:34.7785,from:1921,d:'שכונת פועלים; השלב הראשון של רכישת הקרקע הושלם בדצמבר 1921.',s:'https://hamichlol.org.il/%D7%A0%D7%95%D7%94_%D7%A9%D7%90%D7%A0%D7%9F_(%D7%AA%D7%9C_%D7%90%D7%91%D7%99%D7%91)',sn:'המכלול – נווה שאנן'},
+ {n:'שפירא',t:'j',c:1,sd:'L',dy:3,lat:32.0508,lon:34.7766,from:1924,d:'נוסדה ב-1924 בפרדסי אבו כביר, בין יפו לתל אביב, על ידי מאיר גצל שפירא.',s:'https://www.hon.co.il/?p=110738',sn:'הון – שכונת שפירא'},
+ {n:'פלורנטין',t:'j',c:1,sd:'R',dy:12,lat:32.056,lon:34.769,from:1927,d:'הוקמה ב-1927 כחלק מיפו; סופחה לתל אביב אחרי כיבוש יפו ב-1948.',s:'https://www.hamichlol.org.il/פלורנטין',sn:'המכלול – פלורנטין'},
+ {n:'שכונת בורוכוב',t:'j',c:1,sd:'R',dy:4,lat:32.067,lon:34.810,from:1922,d:'שכונת פועלים, ראשית גבעתיים.',s:'https://he.wikipedia.org/wiki/%D7%A9%D7%9B%D7%95%D7%A0%D7%AA_%D7%91%D7%95%D7%A8%D7%95%D7%9B%D7%95%D7%91',sn:'ויקיפדיה – שכונת בורוכוב'},
+ {n:'עיר גנים (רמת גן)',t:'j',c:1,sd:'R',dy:4,lat:32.082,lon:34.815,from:1921,d:'נוסדה ב-1921 בשם עיר גנים, ולימים נקראה רמת גן.',s:'https://en.wikipedia.org/wiki/Ramat_Gan',sn:'Ramat Gan'},
+ {n:'סלמה',end:'נכבש באפריל 1948 (22.4 לפי המכלול; 29.4 לפי טבלת מבצע חמץ)',t:'a',c:1,sd:'R',dy:2,lat:32.050,lon:34.807,from:1870,to:1948,d:'כפר ערבי. נכבש ב-22.4.1948 ותושביו נמלטו ליפו; על אדמותיו קמה כפר שלם.',s:'https://www.hamichlol.org.il/%D7%9B%D7%A4%D7%A8_%D7%A9%D7%9C%D7%9D',sn:'המכלול – כפר שלם'},
+ {n:'יאזור',end:'נכבש ב-30.4.1948 (טבלת מבצע חמץ)',t:'a',c:1,sd:'R',dy:4,lat:32.030,lon:34.815,from:1870,to:1948,d:'כפר ערבי עד 1948; היום אזור.',s:'https://en.wikipedia.org/wiki/Yazur',sn:'Yazur'},
+ {n:'סומייל',end:'1948 – תאריך לא מאומת',t:'a',c:1,sd:'R',dy:4,lat:32.082,lon:34.785,from:1870,to:1948,d:'כפר ערבי עד 1948, היום בלב תל אביב.',s:'https://en.wikipedia.org/wiki/Al-Sumayl',sn:'Al-Sumayl'},
+ {n:"ג'מאסין",end:'1948 – תאריך לא מאומת',t:'a',c:1,sd:'R',dy:4,lat:32.089,lon:34.800,from:1870,to:1948,d:'כפר ערבי עד 1948, באזור שכונת בבלי של היום.',s:'https://en.wikipedia.org/wiki/Jammasin_al-Gharbi',sn:'Jammasin al-Gharbi'},
+ {n:'אבו כביר',end:'ננטש ברובו ב-1948 – תאריך לא מאומת',t:'a',c:1,sd:'R',dy:-1,lat:32.047,lon:34.775,from:1870,to:1948,d:'כפר ערבי סמוך ליפו עד 1948.',s:'https://en.wikipedia.org/wiki/Abu_Kabir',sn:'Abu Kabir'},
+ {n:'נמל יפו',c:1,sd:'L',dy:14,t:'b',lat:32.053,lon:34.750,from:1918,to:1948,d:'הנמל הראשי של הארץ. כמעט נסגר לכמה חודשים בשביתה הכללית של 1936.',s:'https://api.parliament.uk/historic-hansard/commons/1938/may/18/palestine-tel-aviv-and-jaffa',sn:'Hansard, 1938'},
+ {n:'הסראיה והקישלה',c:1,sd:'L',dy:-8,t:'b',lat:32.0555,lon:34.7555,from:1918,to:1948,d:'בניין הממשל המרכזי של יפו ותחנת המשטרה והמעצר מול כיכר השעון.',s:'https://archnet.org/sites/3540',sn:'Archnet'},
+ {n:'בית המשפט המחוזי יפו',c:1,sd:'R',dy:42,t:'b',lat:32.0525,lon:34.7585,from:1921,to:1948,d:'אחד מבתי המשפט המחוזיים בארץ. מיקום הבניין המדויק עדיין פתוח.',s:'https://unispal.un.org/pdfs/A87139068505D85C852570280070828E.pdf',sn:'UN, 1948'},
+ {n:'נמל תל אביב',c:1,sd:'R',dy:3,t:'b',lat:32.098,lon:34.773,from:1936,to:1950,d:'הוקם ב-1936 כחלופה לנמל יפו בעקבות השביתה; נפתח רשמית ב-23.2.1938.',s:'https://www.wikipedia.com/wiki/1938_in_Israel',sn:'1938 in Mandatory Palestine'},
+ {n:'מחנה שרונה',c:1,sd:'R',dy:3,t:'b',lat:32.0725,lon:34.7865,from:1939,to:1948,d:'מחנה מעצר לגרמנים במלחמת העולם השנייה, ואחר כך בסיס צבא ומשטרה. סופחה לתל אביב ב-25.11.1943.',s:'https://en.wikipedia.org/wiki/Sarona_(colony)',sn:'Sarona'},
+ {n:'שדה התעופה לוד / RAF לוד',t:'b',lat:32.005,lon:34.886,from:1936,to:1948,d:'נפתח 14.12.1936; תחנת RAF מ-1.3.1943.',s:'https://www.wikipedia.org/wiki/RAF_Lydda',sn:'RAF Lydda'},
+ {n:'מחנה וילהלמה',t:'b',lat:32.026,lon:34.912,from:1939,to:1948,d:'מחנה מעצר לגרמנים ליד שדה התעופה, עד אפריל 1948.',s:'https://en.wikipedia.org/wiki/Wilhelma,_Palestine',sn:'Wilhelma'},
+ {n:'צומת הרכבת לוד',t:'b',lat:31.946,lon:34.876,from:1920,to:1948,d:'הצומת הראשי של הארץ ומטה הגזרה הדרומית של הרכבת.',s:'https://lod.muni.il/en/56/',sn:'עיריית לוד'},
+ {n:'מחנה סרפנד (צריפין)',t:'b',lat:31.962,lon:34.838,from:1917,to:1948,d:'הבסיס הבריטי הגדול במזרח התיכון, ולידו בית כלא. פונה ב-14.5.1948.',s:'https://en.wikipedia.org/wiki/Tzrifin',sn:'Tzrifin'},
+ {n:'מקווה ישראל',c:1,sd:'R',dy:3,t:'j',lat:32.029,lon:34.781,from:1870,d:'בית הספר החקלאי היהודי הראשון.',s:'https://wikipedia.com/wiki/Mikve_Israel',sn:'Mikveh Israel'},
+ {n:'ראשון לציון',t:'j',lat:31.964,lon:34.804,from:1882,d:'נוסדה ב-31.7.1882.',s:'https://www.wikipedia.org/wiki/Rishon_LeZion',sn:'Rishon LeZion'},
+ {n:'נווה צדק',c:1,sd:'R',dy:10,t:'j',lat:32.0615,lon:34.7647,from:1887,d:'שכונה יהודית מחוץ ליפו.',s:'https://en.wikipedia.org/wiki/Neve_Tzedek',sn:'Neve Tzedek'},
+ {n:'נווה שלום',c:1,sd:'L',dy:-6,t:'j',lat:32.0635,lon:34.7615,from:1890,d:'השכונה היהודית הראשונה שנבנתה מחוץ לחומות יפו.',s:'https://en.wikipedia.com/wiki/Neve_Shalom,_Tel_Aviv',sn:'Neve Shalom'},
+ {n:'תל אביב (אחוזת בית)',c:1,sd:'R',dy:-4,t:'j',lat:32.0645,lon:34.7725,from:1909,d:'נוסדה 11.4.1909 כשכונה של יפו; עיירה ב-1921; עירייה עצמאית ב-1934.',s:'https://www.wikipedia.org/wiki/Tel_Aviv',sn:'Tel Aviv'},
+ {n:'בית וגן (בת ים)',c:1,sd:'R',dy:3,t:'j',lat:32.017,lon:34.750,from:1926,d:'מועצה מקומית מדצמבר 1936.',s:'https://www.britannica.com/place/Bat-Yam',sn:'Britannica'},
+ {n:'שכונת התקווה',c:1,sd:'R',dy:15,t:'j',lat:32.050,lon:34.792,from:1935,d:'הוקמה בשטח יפו, מחוץ לתחום תל אביב; סופחה לתל אביב ב-1948.',s:'https://hatikva1935.co.il/ch/hakama/',sn:'אתר התקווה'},
+ {n:'חולון',c:1,sd:'R',dy:3,t:'j',lat:32.012,lon:34.779,from:1935,d:'הוקמה על חולות כ-6 ק״מ מתל אביב.',s:'https://www.wikipedia.com/wiki/Holon',sn:'Holon'},
+];
+const E=[
+ [1870,'מקווה ישראל נוסדה מחוץ ליפו.'],
+ [1887,'מתחילות שכונות יהודיות מחוץ ליפו: נווה צדק (1887), נווה שלום (1890).'],
+ [1909,'תל אביב נוסדה כשכונה של יפו.'],
+ [1917,'הצבא הבריטי כובש את האזור; מחנה סרפנד מוקם.'],
+ [1921,'תל אביב מקבלת מעמד עיירה בתוך עיריית יפו.'],
+ [1934,'12.5.1934: תל אביב עירייה עצמאית. שכונות יהודיות רבות נשארות בתחום יפו.'],
+ [1935,'שכונת התקווה וחולון מוקמות.'],
+ [1936,'המאורעות והשביתה: נמל יפו כמעט נסגר, נמל תל אביב מוקם, שדה התעופה בלוד נפתח (14.12).'],
+ [1937,'7.7.1937 ועדת פיל: יפו למדינה הערבית, ומסדרון יפו–ירושלים יישאר בידי בריטניה.'],
+ [1938,'ועדת וודהד; בריטניה מכריזה שהתוכנית לא ניתנת לביצוע. נמל תל אביב נפתח רשמית (23.2).'],
+ [1939,'1.7.1939 נוצר מחוז לוד. שרונה ווילהלמה הופכות למחנות מעצר.'],
+ [1943,'25.11.1943 שרונה מסופחת לתל אביב. שדה לוד הופך ל-RAF לוד.'],
+ [1947,'29.11.1947 החלטה 181: יפו מובלעת ערבית בתוך המדינה היהודית.'],
+  [1948,'14.5.1948: הבריטים עוזבים – מחנה סרפנד מפונה – ומדינת ישראל מוכרזת. זו תמונת המצב ביום ההכרזה.']
+];
+const NS='http://www.w3.org/2000/svg',svg=document.getElementById('map');
+const X=lon=>(lon-34.715)*3900, Y=lat=>(32.115-lat)*4600;
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const coast=[[32.115,34.778],[32.098,34.770],[32.080,34.765],[32.065,34.758],[32.054,34.748],[32.040,34.746],[32.017,34.742],[31.990,34.733],[31.964,34.722],[31.928,34.708]];
+let d=`M0 0 L${X(coast[0][1])} 0 `+coast.map(([a,o])=>`L${X(o)} ${Y(a)}`).join(' ')+` L${X(coast.at(-1)[1])} 860 L0 860 Z`;
+svg.appendChild(el('path',{d,fill:'var(--sea)'}));
+const sea=el('text',{x:40,y:430,class:'lbl',fill:'var(--quiet)'});sea.textContent='הים התיכון';svg.appendChild(sea);
+const cl=el('g',{class:'pt'});
+const cr=el('rect',{x:110,y:60,width:290,height:440,rx:14,fill:'none',stroke:'var(--quiet)','stroke-dasharray':'6 6'});
+const ct=el('text',{x:255,y:52,class:'lbl','text-anchor':'middle'});ct.textContent='יפו–תל אביב · לחצו להגדלה';
+cl.append(cr,ct);svg.appendChild(cl);
+const nodes=P.map(p=>{
+  const g=el('g',{class:'pt',tabindex:0});
+  const x=X(p.lon),y=Y(p.lat);
+  const m=p.t==='b'?el('rect',{fill:'var(--brit)'}):p.t==='a'?el('rect',{fill:'var(--arab)',rx:1.5}):el('circle',{cx:x,cy:y,fill:'var(--jew)'});
+  m.setAttribute('stroke','var(--land)');
+  const l=el('text',{class:'lbl',direction:'rtl'});l.append(p.n);
+  if(p.t==='j'){const yr=el('tspan',{class:'yr'});yr.textContent=' '+p.from;l.append(yr);}
+  const ln=el('line',{stroke:'var(--quiet)','stroke-width':0.5});
+  g.append(ln,m,l);
+  const show=()=>{document.getElementById('info').innerHTML=`<b>${p.n}</b><br>${p.t==='a'?'כפר ערבי':p.from+(p.to?'–'+p.to:'')}<br>${p.d}${p.end?'<br>'+p.end+'.':''}<br><a href="${p.s}" target="_blank" rel="noopener">מקור: ${p.sn}</a>`};
+  g.addEventListener('click',show);g.addEventListener('keydown',e=>{if(e.key==='Enter')show()});
+  svg.appendChild(g);return {p,g,m,l,ln,x,y};
+});
+let zoom=true;
+function layout(){
+  const k=zoom?0.5:1, fs=zoom?6.2:12, r=zoom?3.8:8, gap=zoom?6:12;
+  svg.setAttribute('viewBox',zoom?'60 40 480 460':'0 0 900 860');
+  sea.setAttribute('font-size',fs);sea.setAttribute('x',zoom?118:150);sea.setAttribute('y',zoom?170:430);
+  cl.style.display=zoom?'none':'';
+  nodes.forEach(({p,m,l,ln,x,y})=>{
+    if(p.t!=='j'){const h=r*0.9;m.setAttribute('x',x-h);m.setAttribute('y',y-h);m.setAttribute('width',2*h);m.setAttribute('height',2*h);if(p.t==='b')m.setAttribute('transform',`rotate(45 ${x} ${y})`)}
+    else m.setAttribute('r',r);
+    m.setAttribute('stroke-width',zoom?1:2);
+    l.setAttribute('font-size',fs);l.style.strokeWidth=zoom?'1.6px':'3px';
+    const side=zoom&&p.c?p.sd:'L', dy=zoom&&p.c?p.dy:4;
+    l.setAttribute('x',side==='L'?x-gap:x+gap);l.setAttribute('y',y+(zoom&&p.c?dy:4)*1);
+    l.setAttribute('text-anchor',side==='L'?'start':'end');
+    l.style.display=(!zoom&&p.c)?'none':'';
+    const far=zoom&&p.c&&Math.abs(p.dy)>14;ln.style.display=far?'':'none';
+    if(far){ln.setAttribute('x1',x);ln.setAttribute('y1',y);ln.setAttribute('x2',side==='L'?x-gap:x+gap);ln.setAttribute('y2',y+p.dy-5);}
+  });
+  document.getElementById('vAll').classList.toggle('on',!zoom);document.getElementById('vTA').classList.toggle('on',zoom);
+}
+document.getElementById('vAll').onclick=()=>{zoom=false;layout()};
+document.getElementById('vTA').onclick=()=>{zoom=true;layout()};
+cl.addEventListener('click',()=>{zoom=true;layout()});
+layout();
+const gloss=document.getElementById('gloss');
+const groups=[['b','מוסדות השלטון הבריטי'],['j','יישובים ושכונות יהודיים'],['a','כפרים ערביים']];
+const gItems=[];
+groups.forEach(([t,title])=>{const sec=document.createElement('div');sec.className='gl';const h=document.createElement('h3');h.textContent=title;sec.append(h);
+  nodes.filter(n=>n.p.t===t).sort((a,b)=>a.p.from-b.p.from).forEach(n=>{const d=document.createElement('div');d.className='gi';
+    const b=document.createElement('b');b.textContent=n.p.n;d.append(b);
+    if(t==='j'){const y=document.createElement('span');y.className='y';y.textContent=' '+n.p.from;d.append(y);}
+    d.append(' – '+n.p.d.split(/;\s|\.\s/)[0].replace(/\.$/,'')+'.');d.onclick=()=>n.g.dispatchEvent(new Event('click'));sec.append(d);gItems.push([n.p,d]);});
+  gloss.append(sec);});
+const slider=document.getElementById('slider');
+function draw(y){
+  document.getElementById('yr').textContent=y;
+  nodes.forEach(({p,g,l,ln})=>{const on=y>=p.from&&(!p.to||y<p.to||(p.t!=='a'&&y===p.to));l.style.visibility=on?'visible':'hidden';ln.style.visibility=on?'visible':'hidden';g.style.opacity=on?1:(y>=p.from?0.25:0);g.style.pointerEvents=y>=p.from?'auto':'none'});
+  nodes.forEach(({p,g,m,l,ln})=>{if(p.t!=='a')return;const gone=y>=p.to;
+    m.setAttribute('fill',gone?'none':'var(--arab)');m.setAttribute('stroke',gone?'var(--arab)':'var(--land)');m.setAttribute('stroke-width',gone?1.4:(zoom?1:2));
+    g.style.opacity=1;l.style.visibility='visible';ln.style.visibility='visible';
+    });
+  gItems.forEach(([p,d])=>d.classList.toggle('off',!(y>=p.from&&(!p.to||y<p.to||(p.t!=='a'&&y===p.to)))));
+  const ev=E.filter(e=>e[0]<=y).at(-1);
+  document.getElementById('event').textContent=ev?`${ev[0]}: ${ev[1]}`:'';
+}
+slider.addEventListener('input',()=>draw(+slider.value));
+let timer=null;const btn=document.getElementById('play');
+btn.addEventListener('click',()=>{
+  if(timer){clearInterval(timer);timer=null;btn.textContent='▶ הפעלה';return}
+  if(+slider.value>=1948)slider.value=1870;
+  btn.textContent='⏸ עצירה';
+  timer=setInterval(()=>{let v=+slider.value+1;if(v>1948){clearInterval(timer);timer=null;btn.textContent='▶ הפעלה';return}slider.value=v;draw(v)},180);
+});
+draw(1937);
+</script>
+</body>
+</html>
