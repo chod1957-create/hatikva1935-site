@@ -216,14 +216,14 @@ const TZ=[
  {a:'d',d:'d115',s:'"התקוה שלנו": תערוכת האמנים הראשונה'},
  {a:'d',y:1981,dt:'27.5.1981',s:'בני יהודה: גביע המדינה השני',t:'גביע המדינה השני של בני יהודה',b:'2:2 וניצחון בפנדלים על הפועל תל אביב, מול כ־28 אלף צופים והנשיא נבון. המאמן: שלמה שרף.',src:'לוח "תקופה שנייה" במועדון; ויקיפדיה',sec:1,go:'/timeline/bnei-yehuda'},
  {a:'d',d:'d80',s:'הנשיא הרצוג: 700 שיפוצי בתים'},
- {a:'d',d:'d84',s:'"מלכי הקאסטות": המוזיקה ממלאת אולמות',x:'/ch/reuveni',xl:'לסיפור המלא של האחים ראובני ←'},
+ {a:'d',d:'d84',s:'"מלכי הקאסטות": המוזיקה ממלאת אולמות – האחים ראובני',x:'/ch/reuveni',xl:'לסיפור המלא של האחים ראובני ←'},
  {a:'d',d:'d103',s:'"המלך ואני" עם תושבי השכונה'},
  {a:'d',y:1990,dt:'1989/90',s:'בני יהודה: אליפות המדינה',t:'האליפות של בני יהודה',b:'האליפות היחידה בתולדות המועדון. המנג\'ר גיורא שפיגל, המאמן רמי לוי, בן השכונה, והיו"ר גד סולמי. אחרי הזכייה נערכו חגיגות בשכונה.',src:'לוח "תקופה שלישית" במועדון',sec:1,go:'/timeline/bnei-yehuda'},
- {a:'d',d:'d101',s:'ערב מחווה למיכאל סינוואני'}
+ {a:'d',y:2023,dt:'1.2023',kind:'דירוג בעיתונות',k:'ofra',s:'עפרה חזה: אחת מ־200 הזמרים הגדולים בכל הזמנים',t:'עפרה חזה ברשימת 200 הזמרים הגדולים של "רולינג סטון"',b:'בינואר 2023 פרסם מגזין "רולינג סטון" את רשימת 200 הזמרות והזמרים הגדולים בכל הזמנים, ועפרה חזה, הילדה שגדלה ברחוב בועז בשכונה וצמחה בסדנת התיאטרון של השכונה, נכללה בה.',src:'"רולינג סטון", "The 200 Greatest Singers of All Time", 1.1.2023; "טיימס אוף ישראל" ו"ישראל היום", 3.1.2023',go:'/dmuyot/ofra',x:'/dmuyot/ofra',xl:'לסיפורה של עפרה חזה ←'}
 ];
 const tzE=e=>{if(!e.d)return e;const k=KD(e.d);return k?Object.assign({},e,{y:Math.floor(k.y),dt:k.date,t:k.title,b:k.sum,src:k.by,kind:k.kind,go:'/doc/'+e.d}):null};
 const tzL=()=>TZ.map(tzE).filter(Boolean).map((e,i)=>Object.assign(e,{i})).sort((x,y)=>x.y-y.y||x.i-y.i);
-const tzK=e=>e.d||e.nli||('by'+e.y);
+const tzK=e=>e.d||e.nli||e.k||('by'+e.y);
 let ZRT=null;
 const tzStrip=a=>{const ev=tzL().filter(e=>e.a===a),n=ev.length,up=a==='u',nm=up?'קשיים ומאבקים':'הישגים והצלחות';let dec=0,ticks='';
  const dots=ev.map((e,j)=>{const p=3+94*j/(n-1),D=Math.floor(e.y/10)*10;if(D!==dec){dec=D;ticks+=`<span class="zrdec" style="right:${Math.max(p-47/(n-1),1.6).toFixed(2)}%">${D}</span>`}
@@ -256,7 +256,7 @@ V.tzirim=()=>{const ev=tzL();if(ZRT){const k=ZRT;ZRT=null;setTimeout(()=>{const 
  const nl=e=>`https://www.nli.org.il/he/newspapers/?a=d&amp;d=${e.nli}`;
  const cards=ev.map(e=>{const up=e.a==='u';return `<article class="zrcard ${up?'up':'dn'}" id="zr-${tzK(e)}"><small>${up?'קשיים ומאבקים':'הישגים והצלחות'} · ${esc(e.dt||e.y)}${e.kind?' · '+esc(e.kind):''}</small><h3>${esc(e.t)}</h3><p>${esc(e.b)}</p>
   <p class="zrsrc"><b>מקור:</b> ${esc(e.src)}${e.nli?` · אוסף העיתונות ההיסטורית, הספרייה הלאומית (${e.nli})`:''}${e.sec?'<br><span class="zrw2">מקור משני. ממתין לאימות מול עיתונות התקופה.</span>':''}${e.self?'<br><span class="zrw2">עדות עצמית של המרואיין. הדברים מובאים בשמו ולא כעובדה מאומתת.</span>':''}</p>
-  <p>${e.nli?`<a class="more" href="${nl(e)}" target="_blank" rel="noopener">לעמוד העיתון בספרייה הלאומית ↗</a>`:L(e.go,e.d?'לקריאת המקור המלא בארכיון השכונה ←':'לציר הזמן של בני יהודה ←','more')}${e.x?' '+L(e.x,esc(e.xl),'more'):''}</p></article>`}).join('');
+  <p>${e.nli?`<a class="more" href="${nl(e)}" target="_blank" rel="noopener">לעמוד העיתון בספרייה הלאומית ↗</a>`:(e.x&&!e.d?'':L(e.go,e.d?'לקריאת המקור המלא בארכיון השכונה ←':'לציר הזמן של בני יהודה ←','more'))}${e.x?' '+L(e.x,esc(e.xl),'more'):''}</p></article>`}).join('');
  return `${tzCSS}<div class="wrap page" style="max-width:900px">${crumb(L('/timeline','ציר הזמן'),'קשיים והישגים')}<a class="zrback" href="/" data-go="/">→ חזרה לדף הבית</a><h1>קשיים והישגים לפי השנים</h1><p class="sub">הנושאים מהפס שמעל הקיר בדף הבית</p>
  <p>כל נקודה בפס מובילה לכאן. בצבע אדום מסומנים הקשיים והמאבקים, ובצבע זהב ההישגים וההצלחות. כל נושא נשען על מסמך מארכיון השכונה או מעיתונות התקופה. נושא שמסומן "מקור משני" ממתין לאימות.</p>
  <div class="zrcards">${cards}</div><a class="zrback zrfix" href="/" data-go="/">→ חזרה לדף הבית</a> ${L('/timeline','לציר הזמן של השכונה','more')}</div>`};
