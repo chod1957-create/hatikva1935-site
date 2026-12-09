@@ -98,8 +98,8 @@ const teasers=()=>{const d=pick(DMORD),bid=pick(BZORD),B=BZ[bid],k=pick(KDOCS.fi
  +tzCard('/asakim/'+bid,bzPic(B),'עסק',B.role,B.name,B.sub,'לדף העסק ←')
  +tzCard('/doc/'+k.id,`<img src="img/k/${k.id}_t.jpg" alt="${esc(k.title)}" loading="lazy">`,'מסמך',k.date,k.title,k.sum,'למסמך ←')};
 V.home=()=>`
-${tzCSS}${tzStrip()}<section class="hero"><img src="img/hero_wall.jpg" alt="קיר המורשת באולם הגלגיליות בבית דני: מעפרה חזה ועד האחים ראובני" data-zoom>
-</section>
+${tzCSS}${tzStrip('u')}<section class="hero"><img src="img/hero_wall.jpg" alt="קיר המורשת באולם הגלגיליות בבית דני: מעפרה חזה ועד האחים ראובני" data-zoom>
+</section>${tzStrip('d')}
 <section class="wrap lead"><h2>יש תקווה בשכונת התקווה</h2>
  <p>${esc(D.guy[0])}</p>
  <p class="sig">גיא זוזות, מנהל בית דני</p>${L('/about/guy','לדברי הפתיחה המלאים','more')}
@@ -225,15 +225,15 @@ const tzE=e=>{if(!e.d)return e;const k=KD(e.d);return k?Object.assign({},e,{y:Ma
 const tzL=()=>TZ.map(tzE).filter(Boolean).map((e,i)=>Object.assign(e,{i})).sort((x,y)=>x.y-y.y||x.i-y.i);
 const tzK=e=>e.d||e.nli||('by'+e.y);
 let ZRT=null;
-const tzStrip=()=>{const ev=tzL(),n=ev.length;let dec=0,ticks='';
- const dots=ev.map((e,j)=>{const p=3+94*j/(n-1),D=Math.floor(e.y/10)*10;if(D!==dec){dec=D;ticks+=`<span class="zrdec" style="right:${(p-47/(n-1)).toFixed(2)}%">${D}</span>`}
-  const up=e.a==='u',al=p<14?' ar':p>86?' al':'',t=String(e.b||'');
-  return `<a class="zrdot ${up?'up':'dn'}${al}" href="/timeline/tzirim" data-go="/timeline/tzirim" data-zr="${tzK(e)}" style="right:${p.toFixed(2)}%;--dl:${(j%7)*.35}s" aria-label="${esc(e.y+' · '+e.s).replace(/"/g,'&quot;')}"><i></i><span class="zrt"><small>${up?'קשיים ומאבקים':'הישגים והצלחות'} · ${esc(e.dt||e.y)}</small><b>${esc(e.s)}</b>${esc(t.length>150?t.slice(0,150).replace(/\s\S*$/,'')+'…':t)}<u>להרחבה ←</u></span></a>`}).join('');
- return `<div class="zrstrip" role="navigation" aria-label="פס הנושאים: קשיים והישגים לפי השנים"><div class="zrin"><span class="zrend r">1935</span><span class="zrend l">היום</span><div class="zrleg"><span class="up">קשיים ומאבקים</span><span class="dn">הישגים והצלחות</span><span>· מעבר עם העכבר מציג טיזר, לחיצה פותחת הרחבה</span></div><div class="zrline"></div>${ticks}${dots}</div></div>`};
-document.addEventListener('click',e=>{const a=e.target.closest('.zrdot');if(!a)return;
+const tzStrip=a=>{const ev=tzL().filter(e=>e.a===a),n=ev.length,up=a==='u',nm=up?'קשיים ומאבקים':'הישגים והצלחות';let dec=0,ticks='';
+ const dots=ev.map((e,j)=>{const p=3+94*j/(n-1),D=Math.floor(e.y/10)*10;if(D!==dec){dec=D;ticks+=`<span class="zrdec" style="right:${Math.max(p-47/(n-1),1.6).toFixed(2)}%">${D}</span>`}
+  const al=p<14?' ar':p>86?' al':'',t=String(e.b||'');
+  return `<a class="zrdot ${a==='u'?'up':'dn'}${al}" href="/timeline/tzirim" data-go="/timeline/tzirim" data-zr="${tzK(e)}" style="right:${p.toFixed(2)}%;--dl:${(j%7)*.35}s" aria-label="${esc(e.y+' · '+e.s).replace(/"/g,'&quot;')}"><i></i><span class="zrt"><small>${nm} · ${esc(e.dt||e.y)}</small><b>${esc(e.s)}</b>${esc(t.length>150?t.slice(0,150).replace(/\s\S*$/,'')+'…':t)}<u>להרחבה ←</u></span></a>`}).join('');
+ return `<div class="zrstrip ${up?'up':'dn'}" role="navigation" aria-label="פס ${nm} לפי השנים"><div class="zrin" style="--n:${n}"><div class="zrleg"><span class="${up?'up':'dn'}">${up?'▲':'▼'} ${nm}</span><span class="zrhelp">· מעבר עם העכבר מציג טיזר, לחיצה פותחת הרחבה</span><span class="zrhelpm">· הקישו על נקודה לטיזר, והקישו שוב להרחבה</span></div><div class="zrline"></div>${ticks}${dots}</div></div>`};
+document.addEventListener('click',e=>{const a=e.target.closest('.zrdot');if(!a){document.querySelectorAll('.zrdot.open').forEach(x=>x.classList.remove('open'));return}
  if(matchMedia('(hover:none)').matches&&!a.classList.contains('open')){e.preventDefault();e.stopPropagation();document.querySelectorAll('.zrdot.open').forEach(x=>x.classList.remove('open'));a.classList.add('open');return}
  ZRT=a.dataset.zr},true);
-const tzCSS=`<style>.zrstrip{position:relative;z-index:30;background:linear-gradient(180deg,#001845,#0b2a5e);color:#fff}
+const tzCSS=`<style>.zrstrip{position:relative;z-index:30;background:linear-gradient(180deg,#001845,#0b2a5e);color:#fff}.zrstrip.up{border-bottom:3px solid #d64545}.zrstrip.dn{z-index:29;border-top:3px solid #e8b04a}.zrhelpm{display:none}
 .zrin{position:relative;height:70px;margin:0 auto}.zrline{position:absolute;right:1.5%;left:1.5%;top:36px;height:2px;background:rgba(255,255,255,.45)}
 .zrend{position:absolute;top:27px;font-size:13px;font-weight:700;opacity:.85}.zrend.r{right:.4%}.zrend.l{left:.4%}
 .zrdec{position:absolute;top:47px;transform:translateX(50%);font-size:12px;opacity:.7}
@@ -246,12 +246,12 @@ const tzCSS=`<style>.zrstrip{position:relative;z-index:30;background:linear-grad
 .zrdot.up .zrt{border-top-color:#d64545}.zrdot.ar .zrt{transform:none;right:-8px}.zrdot.al .zrt{transform:none;right:auto;left:-8px}
 .zrt small{display:block;font-size:13px;color:#777}.zrt b{display:block;color:var(--navy);font-size:17px;margin:2px 0 4px}.zrt u{display:block;text-decoration:none;color:var(--navy);font-weight:700;margin-top:6px}
 .zrdot:hover .zrt,.zrdot:focus .zrt,.zrdot.open .zrt{display:block}.zrdot:hover i,.zrdot:focus i{transform:scale(1.35)}.zrdot:focus{outline:none}.zrdot:focus-visible i{outline:3px solid #fff;outline-offset:3px}
-.zrleg{position:absolute;top:5px;right:0;left:0;display:flex;justify-content:center;gap:18px;font-size:12px;color:#fff;opacity:.9;pointer-events:none}.zrleg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px}.zrleg .up:before{background:#d64545}.zrleg .dn:before{background:#e8b04a}
+.zrleg{position:absolute;top:5px;right:0;left:0;display:flex;justify-content:center;gap:10px;font-size:13px;color:#fff;pointer-events:none}.zrleg span:first-child{font-weight:700}.zrleg .zrhelp,.zrleg .zrhelpm{opacity:.8}.zrleg span.up:before,.zrleg span.dn:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px}.zrleg .up:before{background:#d64545}.zrleg .dn:before{background:#e8b04a}
 .zrfix{position:fixed!important;bottom:18px;left:18px;margin:0!important}.zrback{position:relative;z-index:35;display:inline-block;background:var(--navy);color:#fff!important;text-decoration:none;padding:8px 18px;border-radius:22px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.2);margin:4px 0 14px}
 .zrcards{display:grid;gap:14px;margin:10px 0 24px}.zrcard{border:1px solid var(--line);border-right:6px solid #e8b04a;background:#fff;padding:14px 20px;border-radius:8px;scroll-margin-top:90px;transition:box-shadow .3s,background .3s}.zrcard.up{border-right-color:#d64545}
 .zrcard.hit{background:#fff8e8;box-shadow:0 0 0 3px #e8b04a}.zrcard.up.hit{background:#fff1f1;box-shadow:0 0 0 3px #d64545}
 .zrcard small{color:#777;font-size:14px}.zrcard h3{color:var(--navy);margin:4px 0 8px;font-size:21px}.zrcard p{margin:6px 0;font-size:17px}.zrsrc{background:var(--soft);padding:6px 12px;border-radius:6px;font-size:15px!important}.zrw2{color:#8b1e1e}
-@media(max-width:700px){.zrdec{display:none}.zrt{width:230px}}</style>`;
+@media(max-width:700px),(hover:none){.zrstrip{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}.zrin{min-width:calc(var(--n)*36px)}.zrleg{justify-content:flex-start;padding-inline-start:12px;position:sticky;right:0;width:max-content}.zrhelp{display:none}.zrhelpm{display:inline}.zrdot .zrt,.zrdot.ar .zrt,.zrdot.al .zrt{position:fixed;top:auto;bottom:14px;right:12px;left:12px;width:auto;transform:none;z-index:200}}</style>`;
 V.tzirim=()=>{const ev=tzL();if(ZRT){const k=ZRT;ZRT=null;setTimeout(()=>{const c=document.getElementById('zr-'+k);if(c){const h=document.querySelector('header.top');window.scrollTo({top:c.getBoundingClientRect().top+scrollY-(h?h.offsetHeight:0)-16,behavior:'instant'});c.classList.add('hit')}},60)}
  const nl=e=>`https://www.nli.org.il/he/newspapers/?a=d&amp;d=${e.nli}`;
  const cards=ev.map(e=>{const up=e.a==='u';return `<article class="zrcard ${up?'up':'dn'}" id="zr-${tzK(e)}"><small>${up?'קשיים ומאבקים':'הישגים והצלחות'} · ${esc(e.dt||e.y)}${e.kind?' · '+esc(e.kind):''}</small><h3>${esc(e.t)}</h3><p>${esc(e.b)}</p>
