@@ -1714,6 +1714,7 @@ const NAVQ='מרכז קהילתי בית דני, סמטת כביר 21, תל אב
 V.visit=()=>`<div class="wrap page">${crumb('מדריכים ומבקרים')}<h1>מדריכים ומבקרים</h1>
  <p class="sub">המפה הדינמית, מסלולים מומלצים וניווט דיגיטלי בשכונה</p>
  <p>השכונה היא מוזיאון פתוח: קירות המורשת, בתי הכנסת, השוק, מועדון בני יהודה והעסקים הוותיקים. אפשר לטייל לבד בעזרת המפה והניווט, או להגיע עם מדריך. נקודת המוצא המומלצת היא מרכז המבקרים והמורשת בבית דני. את הרכב משאירים בחניה ליד בריכת בית דני.</p>
+ <a class="ezcard" href="/booklet" data-go="/booklet"><b>חוברת התקווה ←</b><span>לכבוד 90 שנה לשכונת התקווה · 1935–2025</span></a>
  <div class="vbtns"><a class="vbtn" href="${wzP()}" target="_blank" rel="noopener">ניווט לחניית בית דני (ליד הבריכה) ב־Waze ↗</a><a class="vbtn alt" href="${gmP()}" target="_blank" rel="noopener">ניווט ב־Google Maps ↗</a><a class="vbtn alt" href="${MAP}" target="_blank" rel="noopener">המפה במסך מלא ↗</a></div>
  <h2 class="ksec">המפה הדינמית</h2>
  <p class="cap" style="text-align:start">לחצו על נקודה במפה לפרטים ולניווט אליה. כפתור הסיור מוביל מתחנה לתחנה.</p>
@@ -1842,9 +1843,18 @@ function go(path,push){const ps=(path||'/').split('/').filter(Boolean);
 const fullPath=()=>(LANG==='en'?'/en':'')+(cur==='/'?'':cur)||'/';
 function fitP(){const f=document.querySelector('.pframe');if(!f)return;const s=()=>{try{const d=f.contentDocument;if(d&&d.body)f.style.height=d.documentElement.scrollHeight+'px'}catch(e){}};f.addEventListener('load',()=>{s();try{new ResizeObserver(s).observe(f.contentDocument.body)}catch(e){}});s()}
 function fitFrame(){const f=document.querySelector('.mframe');if(!f)return;const h=()=>{f.style.height=Math.max(400,innerHeight-(f.getBoundingClientRect().top+scrollY))+'px'};h();if(!window.__ff){window.__ff=1;addEventListener('resize',()=>{const g=document.querySelector('.mframe');g&&(g.style.height=Math.max(400,innerHeight-(g.getBoundingClientRect().top+scrollY))+'px')})}}
+const MUSCH=['muzika','reuveni','ofra','al-kuwaiti'];
+function tabsOn(s){const k=s[0]==='ch'?(s[1]==='bnei-yehuda'?'bnei':MUSCH.includes(s[1])?'muzika':'home'):s[0]==='timeline'&&s[1]==='bnei-yehuda'?'bnei':({dmuyot:'dmuyot',sofrim:'dmuyot',avdar:'dmuyot',adina:'dmuyot',asakim:'asakim',kirot:'kirot',videos:'videos',taarukhot:'taarukhot',archive:'archive',doc:'archive',timeline:'timeline',eretz:'eretz',mandat:'mandat',booklet:'visit',chapters:'home',visit:'visit',batei:'batei',projects:'projects',about:(s[1]==='artist'||s[1]==='wholeness')?'artist':''}[s[0]]||(s[0]==='about'?'':'home'));
+ const tabs=document.getElementById('tabs');if(!tabs)return;const here='/'+s.join('/');
+ tabs.querySelectorAll('a[data-t]').forEach(t=>t.classList.toggle('on',t.dataset.t===k));
+ tabs.querySelectorAll('.tdd a').forEach(a=>a.classList.toggle('cur',a.dataset.go===here));
+ let sub=document.getElementById('stabs');if(!sub){sub=document.createElement('nav');sub.id='stabs';sub.className='stabs';tabs.after(sub)}
+ const on=tabs.querySelector('a.on'),dd=on&&on.parentNode.classList.contains('tg')&&on.nextElementSibling;
+ sub.setAttribute('aria-label',on?on.textContent:'');sub.innerHTML=dd?dd.innerHTML:'';sub.hidden=!dd;
+ if(dd&&innerWidth<820){const c=sub.querySelector('a.cur');if(c)c.scrollIntoView({inline:'center',block:'nearest'})}}
 function render(path,push){cur=path||'/';const s=cur.split('/').filter(Boolean);
  let h;switch(s[0]){case 'ch':h=V.ch(s[1]);break;case 'chapters':h=V.chapters();break;case 'about':h=V.about(s[1]);break;case 'ilan':h=V.ilan();break;case 'timeline':h=s[1]==='tzirim'?V.tzirim():s[1]==='eretz'?V.eretz():s[1]==='anashim'?V.anashim():s[1]==='bnei-yehuda'?V.bytl():V.timeline();break;case 'eretz':h=s[1]==='zramim'?V.zramim():V.eretz();break;case 'booklet':h=V.booklet(s[1]);break;case 'archive':h=V.archive(s[1]);break;case 'doc':h=V.doc(s[1],s[2]);break;case 'avdar':h=V.avdar(s[1]);break;case 'adina':h=V.adina();break;case 'dmuyot':h=V.dmuyot(s[1]);break;case 'asakim':h=V.asakim(s[1]);break;case 'visit':h=V.visit();break;case 'kirot':h=V.kirot();break;case 'sofrim':h=V.sofrim();break;case 'videos':h=V.videos();break;case 'taarukhot':h=V.taarukhot();break;case 'batei':h=V.batei(s[1]);break;case 'projects':h=V.projects();break;case 'legal':h=V.legal(s[1]);break;case 'mandat':h=V.mandat();break;default:h=V.home()}
- app.innerHTML=h;fnPost(s);document.querySelectorAll('#tabs a').forEach(t=>t.classList.toggle('on',t.dataset.t===({dmuyot:'dmuyot',sofrim:'dmuyot',avdar:'dmuyot',adina:'dmuyot',asakim:'asakim',kirot:'kirot',videos:'videos',taarukhot:'taarukhot',archive:'archive',doc:'archive',timeline:'timeline',eretz:'eretz',mandat:'mandat',booklet:'booklet',ch:'booklet',chapters:'booklet',visit:'visit',batei:'batei',projects:'projects',about:(s[1]==='artist'||s[1]==='wholeness')?'artist':''}[s[0]]||(s[0]==='about'?'':'home'))));{const on=document.querySelector('#tabs a.on');if(on&&innerWidth<820)on.scrollIntoView({inline:'center',block:'nearest'});}menu.classList.remove('open');document.getElementById('mb').setAttribute('aria-expanded','false');
+ app.innerHTML=h;fnPost(s);tabsOn(s);{const on=document.querySelector('#tabs a.on');if(on&&innerWidth<820)on.scrollIntoView({inline:'center',block:'nearest'});}menu.classList.remove('open');document.getElementById('mb').setAttribute('aria-expanded','false');
  if(s[0]==='booklet')flip(0);
  window.scrollTo(0,0);fitFrame();fitP();
  if(LANG==='en'){trTree(app);app.querySelectorAll('a[href^="/"]').forEach(a=>{const h=a.getAttribute('href');if(!/^\/(en|map|img|lang)(\/|$)/.test(h)&&!h.startsWith('//'))a.setAttribute('href','/en'+(h==='/'?'':h))})}
