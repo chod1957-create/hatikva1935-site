@@ -2045,6 +2045,87 @@ setTimeout(function(){let c;try{c=localStorage.getItem('ga_consent')}catch(e){}i
  b.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;try{localStorage.setItem('ga_consent',x.dataset.c)}catch(e){}
   if(x.dataset.c==='0')gtag('consent','update',{analytics_storage:'denied'});b.remove()});
  document.body.appendChild(b)},1500);
+// SEARCH-BEGIN: site search (client side, built lazily on first open; he + en)
+const SRT={dm:['דמות','Person'],ch:['פרק','Chapter'],doc:['מסמך ארכיון','Archive document'],av:['מסמך · הרב אבדר','Document · Rabbi Avdar'],tl:['ציר הזמן','Timeline'],biz:['עסק','Business'],syn:['בית כנסת','Synagogue'],pg:['עמוד','Page']};
+const SRO=['dm','ch','doc','av','tl','biz','syn','pg'];
+const SRB={dm:8,ch:6,doc:3,av:3,tl:2,biz:4,syn:4,pg:2};
+const SRHUB=/^\/(archive(\/.*)?|chapters|dmuyot|asakim|batei|booklet|timeline|timeline\/tzirim|projects|taarukhot|videos)$/;
+const srFin='ךםןףץ',srFix='כמנפצ';
+const srN=s=>String(s).toLowerCase().replace(/[־–—\-_.,:;!?()\[\]{}\/\\|·•…«»]/g,' ').replace(/[֑-ׇ]/g,'').replace(/[״"׳'`’‘”“]/g,'').replace(/[ךםןףץ]/g,c=>srFix[srFin.indexOf(c)]).replace(/וו/g,'ו').replace(/יי/g,'י').replace(/\s+/g,' ').trim();
+const srRx=t=>{const sk='[\\u0591-\\u05C7״"׳\'`’‘”“]*';return new RegExp([...t].map(c=>{const i=srFix.indexOf(c);let x=i>=0?'['+c+srFin[i]+']':c==='ו'||c==='י'?c+'{1,2}':c==='ת'||/[א-ת]/.test(c)?c:c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return x}).join(sk),'i')};
+let SRI=null,SRK='all',SRQ='',SRS=0,SRL=[];
+const srType=p=>/^\/(dmuyot\/|avdar$|adina$)/.test(p)?'dm':p.startsWith('/ch/')?'ch':p.startsWith('/doc/')?'doc':/^\/avdar\/./.test(p)?'av':p.startsWith('/asakim/')?'biz':p.startsWith('/batei/')?'syn':'pg';
+function srRoutes(){const R=new Set();
+ document.querySelectorAll('header.top a[data-go]').forEach(a=>R.add(a.dataset.go));
+ CH.forEach(c=>R.add('/ch/'+c.slug));DMORD.forEach(d=>R.add(dmHref(d[0])));Object.keys(DMP).forEach(k=>R.add(dmHref(k)));KDOCS.forEach(d=>R.add('/doc/'+d.id));KCATS.forEach(c=>R.add(bdHref(c.id)));
+ AVD.forEach(d=>R.add('/avdar/'+d.id));Object.keys(BZ).forEach(k=>R.add('/asakim/'+k));SYN.forEach(x=>R.add('/batei/'+x.n));Object.keys(LEGAL).forEach(k=>R.add('/legal/'+k));
+ R.delete('/');return [...R].filter(p=>!/^\/(booklet\/|en\/|map)/.test(p))}
+function srView(p){const s=p.split('/').filter(Boolean),f={ch:()=>V.ch(s[1]),chapters:()=>V.chapters(),about:()=>V.about(s[1]),ilan:()=>V.ilan(),eretz:()=>s[1]==='zramim'?V.zramim():V.eretz(),booklet:()=>V.booklet(),archive:()=>V.archive(s[1]),doc:()=>V.doc(s[1]),avdar:()=>V.avdar(s[1]),adina:()=>V.adina(),'beit-dani':()=>V.bdani(),dmuyot:()=>V.dmuyot(s[1]),asakim:()=>V.asakim(s[1]),visit:()=>V.visit(),kirot:()=>V.kirot(),sofrim:()=>V.sofrim(),videos:()=>V.videos(),taarukhot:()=>V.taarukhot(),batei:()=>V.batei(s[1]),projects:()=>V.projects(),legal:()=>V.legal(s[1]),mandat:()=>V.mandat(),timeline:()=>s[1]==='tzirim'?V.tzirim():s[1]==='eretz'?V.eretz():s[1]==='anashim'?V.anashim():s[1]==='bnei-yehuda'?V.bytl():V.timeline()}[s[0]];
+ return f?f():''}
+function srBuild(){const dp=new DOMParser(),out=[],seen=new Set(),bp0=bp,z0=ZRT;
+ srRoutes().forEach(p=>{let h;try{h=srView(p)}catch(e){return}if(!h)return;const doc=dp.parseFromString('<div>'+h+'</div>','text/html');
+  doc.querySelectorAll('style,script,iframe,.crumb,.pn,.kchips,nav,.fnback').forEach(x=>x.remove());
+  const h1=doc.querySelector('h1')||doc.querySelector('h2');let t=h1?h1.textContent.replace(/\s+/g,' ').trim():'';if(!t)return;
+  if(seen.has(p))return;seen.add(p);
+  const segs=[];if(!SRHUB.test(p)){const w=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const v=n.nodeValue.replace(/\s+/g,' ').trim();if(v.length>1)segs.push(v)}}
+  const d=p.startsWith('/doc/')?KD(p.slice(5)):null;
+  out.push({p,k:srType(p),t,m:d?d.kind+' · '+d.date:'',segs})});
+ bp=bp0;ZRT=z0;
+ (D.tl||[]).forEach(r=>{if(r[2])out.push({p:'/ch/'+r[2],k:'tl',t:r[1],m:r[0],segs:[]})});
+ (typeof SOF!=='undefined'?SOF:[]).forEach(x=>out.push({p:'/sofrim#sf-'+x.id,k:'dm',t:x.name[0],m:x.yrs[0],segs:(x.p||[]).map(a=>a[0]),en:{t:x.name[1],m:x.yrs[1],segs:(x.p||[]).map(a=>a[1])}}));
+ BDTL.forEach(r=>out.push({p:'/beit-dani',k:'tl',t:String(r[1]).split('. ')[0].slice(0,90),m:r[0],segs:[r[1]]}));
+ SRI={he:out.map(e=>srPrep(e)),en:null}}
+function srPrep(e,tr){if(tr&&e.en)return srPrep(Object.assign({},e,e.en,{en:null}));const T=tr||(x=>x),segs=e.segs.map(T),t=T(e.t),m=e.m?(tr?String(e.m).split(' · ').map(T).join(' · '):e.m):'';return Object.assign({},e,{t,m,segs,nt:srN(t+' '+m),nx:srN(segs.join(' '))})}
+function srIdx(he){if(!SRI)srBuild();const en=LANG==='en'&&EN&&!he;let base=SRI.he;
+ if(en){if(!SRI.en){const T=x=>EN[nk(x)]||x;SRI.en=SRI.he.map(e=>srPrep(e,T))}base=SRI.en}
+ const tz=tzL().map(e=>srPrep({p:'/timeline/tzirim',zr:tzK(e),k:'tl',t:e.t||e.s,m:String(e.dt||e.y),segs:[e.s||'',e.b||'',e.src||''].filter(Boolean)}));
+ return base.concat(tz)}
+function srFind(q){const toks=srN(q).split(' ').filter(Boolean);if(!toks.length)return [];const full=srN(q),R=[];
+ srIdx(/[א-ת]/.test(full)).forEach(e=>{let sc=0;for(const tk of toks){const a=e.nt.includes(tk),b=!a&&e.nx.includes(tk);if(!a&&!b)return;sc+=a?10:1+Math.min(4,e.nx.split(tk).length-2)*.5}
+  if(e.nt.includes(full))sc+=12;if(e.nt.startsWith(full))sc+=6;sc+=SRB[e.k]||0;R.push([sc,e])});
+ R.sort((a,b)=>b[0]-a[0]);const u=new Set();return R.filter(([,e])=>{const k=e.p+'|'+e.t+'|'+(e.zr||'');if(u.has(k))return false;u.add(k);return true}).map(x=>x[1])}
+function srHi(s,toks){let o=esc(s);toks.forEach(t=>{if(t.length<1)return;try{const r=new RegExp(srRx(t).source,'gi');o=o.replace(r,m=>'\u0001'+m+'\u0002')}catch(e){}});return o.replace(/\u0001/g,'<mark>').replace(/\u0002/g,'</mark>')}
+function srSnip(e,toks){if(!e.segs.length)return '';let best=null;const tn=srN(e.t),mn=srN(e.m||''),sg=e.segs.filter(s=>{const n=srN(s);return n!==tn&&n!==mn&&!mn.includes(n)});for(const s of sg.filter(s=>s.length>24).concat(sg)){const n=srN(s);if(toks.some(t=>n.includes(t))){best=s;break}}if(!best)best=sg.find(s=>s.length>40)||'';if(!best)return '';
+ let i=0;for(const t of toks){const m=best.match(srRx(t));if(m){i=m.index;break}}const a=Math.max(0,i-70),txt=(a?'…':'')+best.slice(a,a+220)+(best.length>a+220?'…':'');return srHi(txt,toks)}
+const srCSS=`<style id="srcss">.burger{gap:10px;align-items:center}.burger button.srb{display:inline-flex;align-items:center;gap:7px;height:34px;background:#fff;border:1.5px solid var(--navy);border-radius:18px;padding:0 15px 0 13px;color:var(--navy);font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}.srb:hover,.srb:focus-visible{background:var(--navy);color:#fff}.srb svg{width:17px;height:17px;flex:none}.burger button.srb{width:auto;display:inline-flex;background:#fff}.burger .srb span{line-height:1}.burger .srb:hover,.burger .srb:focus-visible{background:var(--navy)}.burger .srb span{display:inline;width:auto;height:auto;background:none;position:static}.burger .srb span:before,.burger .srb span:after{content:none}html[lang=en] .burger .srb .h,html[lang=he] .burger .srb .e{display:none}
+#sr{position:fixed;inset:0;z-index:300;background:rgba(0,24,69,.55);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px}#sr.on{display:flex}
+.srp{background:#fff;width:min(820px,100%);max-height:92vh;display:flex;flex-direction:column;border-radius:12px;box-shadow:0 18px 60px rgba(0,0,0,.35);overflow:hidden}
+.srh{display:flex;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}.srh svg{width:22px;height:22px;color:var(--navy);flex:none}
+.srh input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:21px;color:var(--txt);background:none}.srx{background:var(--soft);border:0;border-radius:6px;padding:6px 10px;font:inherit;font-size:14px;color:var(--navy);cursor:pointer}
+.srf{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line)}.srf button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:3px 11px;font:inherit;font-size:14px;cursor:pointer;color:var(--txt)}.srf button.on{background:var(--navy);border-color:var(--navy);color:#fff}.srf button i{font-style:normal;opacity:.7;margin-inline-start:4px}
+.srr{overflow-y:auto;padding:6px 8px 12px;margin:0;list-style:none}.srr li{margin:0}.srr a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--txt)}.srr a.on,.srr a:hover{background:var(--soft)}
+.srr .k{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--navy);border-radius:10px;padding:1px 8px;margin-inline-end:8px;vertical-align:2px}.srr .k.dm{background:#8a3b2b}.srr .k.ch{background:#2f5d3a}.srr .k.doc,.srr .k.av{background:#8a6420}.srr .k.tl{background:#3b5b8a}
+.srr b{font-size:18px;line-height:1.4;color:var(--navy)}.srr a{line-height:1.4}.srr small{color:#6b7280;margin-inline-start:8px;font-size:13.5px}.srr span.s{display:block;font-size:15px;line-height:1.6;color:#374151;margin-top:3px}.srr mark{background:#fde68a;color:inherit;border-radius:2px;padding:0 1px}
+.srm{padding:18px 20px;color:#555;font-size:16px;line-height:1.7}.srm b{color:var(--navy)}.srm a{color:var(--navy);font-weight:700;cursor:pointer}.srn{padding:8px 20px 0;font-size:13.5px;color:#6b7280}
+@media(max-width:860px){.srf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.srf button{flex:0 0 auto}#sr{padding:0}.srp{max-height:100vh;height:100%;border-radius:0}.srh input{font-size:19px}}</style>`;
+const SRSUG=[['עפרה חזה','Ofra Haza'],['הרב שלום אבדר','Rabbi Shalom Avdar'],['עדינה נדיב','Adina Nadiv'],['בני יהודה','Bnei Yehuda'],['שוק התקווה','Hatikva Market'],['בית דני','Beit Dani'],['ליכטר','Lichter'],['1948','1948'],['בתי הכנסת','synagogues'],['מוזיקה','music']];
+function srInit(){const hd=document.querySelector('header.top .burger');if(!hd||document.getElementById('srb'))return;
+ document.head.insertAdjacentHTML('beforeend',srCSS);
+ const ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg>';
+ const b=document.createElement('button');b.type='button';b.id='srb';b.className='srb';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label','חיפוש באתר / Site search');b.innerHTML=ic+'<span class="h">חיפוש</span><span class="e">Search</span>';
+ hd.appendChild(b);
+ const o=document.createElement('div');o.id='sr';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.innerHTML=`<div class="srp" role="search"><div class="srh">${ic}<input id="srq" type="search" autocomplete="off" enterkeyhint="search"><button type="button" class="srx" id="srx"></button></div><div class="srf" id="srf"></div><div id="srw"></div></div>`;document.body.appendChild(o);
+ b.addEventListener('click',srOpen);document.getElementById('srx').addEventListener('click',srClose);o.addEventListener('mousedown',e=>{if(e.target===o)srClose()});
+ const q=document.getElementById('srq');let tm=0;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{SRQ=q.value;SRS=0;srDraw()},110)});
+ q.addEventListener('keydown',e=>{const n=SRL.length;if(e.key==='ArrowDown'&&n){e.preventDefault();SRS=(SRS+1)%n;srMark()}else if(e.key==='ArrowUp'&&n){e.preventDefault();SRS=(SRS-1+n)%n;srMark()}else if(e.key==='Enter'){e.preventDefault();const a=document.querySelector('#srw a.on');if(a)a.click()}});
+ document.getElementById('srf').addEventListener('click',e=>{const x=e.target.closest('button[data-k]');if(x){SRK=x.dataset.k;SRS=0;srDraw();q.focus()}});
+ document.getElementById('srw').addEventListener('click',e=>{const s=e.target.closest('[data-sq]');if(s){q.value=SRQ=s.dataset.sq;srDraw();q.focus();return}const a=e.target.closest('a[data-go]');if(a){if(a.dataset.zr)ZRT=a.dataset.zr;srClose(true)}});
+ document.addEventListener('keydown',e=>{const t=e.target,typing=t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable);
+  if((e.key==='k'||e.key==='K')&&(e.ctrlKey||e.metaKey)){e.preventDefault();srOpen()}else if(e.key==='/'&&!typing){e.preventDefault();srOpen()}else if(e.key==='Escape'&&o.classList.contains('on'))srClose()})}
+function srOpen(){const o=document.getElementById('sr'),q=document.getElementById('srq');q.placeholder=zT('חיפוש לפי נושא, שם, שנה או מקום…','Search by topic, name, year or place…');q.setAttribute('aria-label',q.placeholder);document.getElementById('srx').textContent=zT('סגירה','Close');
+ o.dir=LANG==='en'?'ltr':'rtl';o.classList.add('on');document.body.style.overflow='hidden';q.focus();q.select();
+ const go2=()=>{try{srIdx()}catch(e){console.error(e)}srDraw()};if(LANG==='en'&&!EN)loadEN().then(go2);else if(!SRI){document.getElementById('srw').innerHTML=`<p class="srm">${zT('טוען…','Loading…')}</p>`;setTimeout(go2,20)}else go2()}
+function srClose(nav){const o=document.getElementById('sr');o.classList.remove('on');document.body.style.overflow='';if(!nav)document.getElementById('srb').focus()}
+function srMark(){const as=document.querySelectorAll('#srw a[data-go]');as.forEach((a,i)=>a.classList.toggle('on',i===SRS));const a=as[SRS];if(a)a.scrollIntoView({block:'nearest'})}
+function srDraw(){const w=document.getElementById('srw'),f=document.getElementById('srf');if(!w)return;const q=SRQ.trim();
+ if(!q){f.innerHTML='';SRL=[];w.innerHTML=`<div class="srm">${zT('אפשר לחפש דמויות, פרקים, מסמכי ארכיון, אירועים בציר הזמן ועמודים. נסו למשל: ','Search people, chapters, archive documents, timeline events and pages. Try for example: ')}${SRSUG.map(s=>`<a data-sq="${esc(zT(s[0],s[1]))}">${esc(zT(s[0],s[1]))}</a>`).join(' · ')}</div>`;return}
+ const all=srFind(q),cnt={};all.forEach(e=>cnt[e.k]=(cnt[e.k]||0)+1);if(SRK!=='all'&&!cnt[SRK])SRK='all';
+ f.innerHTML=all.length?`<button type="button" data-k="all" class="${SRK==='all'?'on':''}">${zT('הכול','All')}<i>${all.length}</i></button>`+SRO.filter(k=>cnt[k]).map(k=>`<button type="button" data-k="${k}" class="${SRK===k?'on':''}">${zT(...SRT[k])}<i>${cnt[k]}</i></button>`).join(''):'';
+ const toks=srN(q).split(' ').filter(Boolean),L0=(SRK==='all'?all:all.filter(e=>e.k===SRK)).slice(0,60);SRL=L0;const pre=LANG==='en'?'/en':'';
+ w.innerHTML=L0.length?`<p class="srn">${zT(`נמצאו ${all.length} תוצאות`,`${all.length} results`)}</p><ul class="srr">${L0.map((e,i)=>`<li><a href="${pre}${e.p}" data-go="${e.p}"${e.zr?` data-zr="${esc(e.zr)}"`:''} class="${i===SRS?'on':''}"><span class="k ${e.k}">${zT(...SRT[e.k])}</span><b>${srHi(e.t,toks)}</b>${e.m?`<small>${esc(e.m)}</small>`:''}<span class="s">${srSnip(e,toks)}</span></a></li>`).join('')}</ul>`
+  :`<p class="srm"><b>${zT('לא נמצאו תוצאות','No results')}</b><br>${zT('נסו מילה אחרת, שם משפחה בלבד או שנה. כתיב חסר ומלא (תקוה/תקווה) נמצאים שניהם.','Try another word, a surname only or a year.')}</p>`}
+srInit();
+// SEARCH-END
 const curLoc=()=>location.hash.startsWith('#/')?location.hash.slice(1):(location.pathname.replace(/\/index\.html$/,'/').replace(/(.)\/$/,'$1')||'/');
 window.addEventListener('popstate',()=>{const lb=document.getElementById('lb');if(window.LBSKIP){window.LBSKIP=0;return}if(lb.classList.contains('on')){lb.classList.remove('on');return}go(curLoc(),false)});
 go(curLoc(),false);
