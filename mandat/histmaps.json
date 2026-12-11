@@ -7,11 +7,23 @@
       "from": 1870, "to": 1917,
       "src": "/histmap/img/pef-1880.webp",
       "bounds": [34.715, 31.92804, 34.94577, 32.115],
-      "title": "Map of Western Palestine (PEF), Sheet XIII",
+      "title": "Palestine Exploration Fund Map, Sheet XIII",
       "year": "נמדד 1872–1877, פורסם 1880",
-      "library": "הספרייה הלאומית של אוסטרליה",
-      "call": "MAP RM 1949",
-      "url": "https://nla.gov.au/nla.obj-231670267"
+      "library": "הספרייה הלאומית, אוסף המפות ע\"ש ערן לאור",
+      "call": "Map 414",
+      "url": ""
+    },
+    {
+      "id": "pal40k1918",
+      "from": 1918, "to": 1935,
+      "src": "/histmap/img/palestine40k-c3-1918.webp",
+      "bounds": [34.715, 31.92804, 34.94577, 32.115],
+      "title": "Fejja (C.3), Palestine 1:40,000, 3rd edition",
+      "year": "7th Field Survey Coy R.E., יולי 1918",
+      "library": "הספרייה הלאומית, אוסף המפות ע\"ש ערן לאור",
+      "call": "Pal 1156",
+      "url": "",
+      "note": "הגיליון המערבי (C.2 Jaffa) עוד לא נוסף"
     }
   ]
 }
