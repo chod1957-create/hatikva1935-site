@@ -49,6 +49,7 @@
   <div>
     <div class="views"><button id="vTA" class="on">יפו–תל אביב</button><button id="vAll">כל הרצועה עד לוד</button></div>
     <div class="mapbox"><svg id="map" viewBox="0 0 900 860" role="img" aria-label="מפת הרצועה יפו–לוד לפי שנים"></svg></div>
+    <div id="hmcredit" class="hm-credit"></div>
     <div class="ctrl">
       <button id="play">▶ הפעלה</button>
       <input id="slider" type="range" min="1870" max="1948" step="1" value="1937" aria-label="שנה">
@@ -174,6 +175,7 @@ groups.forEach(([t,title])=>{const sec=document.createElement('div');sec.classNa
   gloss.append(sec);});
 const slider=document.getElementById('slider');
 function draw(y){
+  if(window.HistMap)HistMap.setYear(y);
   document.getElementById('yr').textContent=y;
   nodes.forEach(({p,g,l,ln})=>{const on=y>=p.from&&(!p.to||y<p.to||(p.t!=='a'&&y===p.to));l.style.visibility=on?'visible':'hidden';ln.style.visibility=on?'visible':'hidden';g.style.opacity=on?1:(y>=p.from?0.25:0);g.style.pointerEvents=y>=p.from?'auto':'none'});
   nodes.forEach(({p,g,m,l,ln})=>{if(p.t!=='a')return;const gone=y>=p.to;
@@ -193,6 +195,11 @@ btn.addEventListener('click',()=>{
   timer=setInterval(()=>{let v=+slider.value+1;if(v>1948){clearInterval(timer);timer=null;btn.textContent='▶ הפעלה';return}slider.value=v;draw(v)},180);
 });
 draw(1937);
+</script>
+<script src="/histmap/histmap.js"></script>
+<script>
+HistMap.init({svg,project:(lon,lat)=>[X(lon),Y(lat)],insertAfter:svg.querySelector('path'),config:'/mandat/histmaps.json',
+  controls:document.querySelector('.ctrl').parentNode.appendChild(document.createElement('div')),credit:document.getElementById('hmcredit'),year:+slider.value,lang:'he'});
 </script>
 <script>
 if(window.self!==window.top){var st=document.createElement('style');st.textContent='header{display:none}.wrap{padding-top:10px}';document.head.appendChild(st)}
