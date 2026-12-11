@@ -4,9 +4,15 @@
   "layers": [
     {
       "id": "pef1880",
-      "from": 1870, "to": 1917,
+      "from": 1870,
+      "to": 1917,
       "src": "/histmap/img/pef-1880.webp",
-      "bounds": [34.715, 31.92804, 34.94577, 32.115],
+      "bounds": [
+        34.715,
+        31.92804,
+        34.94577,
+        32.115
+      ],
       "title": "Palestine Exploration Fund Map, Sheet XIII",
       "year": "נמדד 1872–1877, פורסם 1880",
       "library": "הספרייה הלאומית, אוסף המפות ע\"ש ערן לאור",
@@ -15,15 +21,38 @@
     },
     {
       "id": "pal40k1918",
-      "from": 1918, "to": 1935,
-      "src": "/histmap/img/palestine40k-c3-1918.webp",
-      "bounds": [34.715, 31.92804, 34.94577, 32.115],
-      "title": "Fejja (C.3), Palestine 1:40,000, 3rd edition",
-      "year": "7th Field Survey Coy R.E., יולי 1918",
+      "from": 1918,
+      "to": 1935,
+      "src": "/histmap/img/palestine40k-1918.webp",
+      "bounds": [
+        34.715,
+        31.92804,
+        34.94577,
+        32.115
+      ],
+      "title": "Palestine 1:40,000, גיליונות C.2 Jaffa ו־C.3 Fejja",
+      "year": "7th Field Survey Coy R.E., Survey of Egypt, 1918",
       "library": "הספרייה הלאומית, אוסף המפות ע\"ש ערן לאור",
       "call": "Pal 1156",
-      "url": "",
-      "note": "הגיליון המערבי (C.2 Jaffa) עוד לא נוסף"
+      "url": "https://www.nli.org.il/en/maps/NNL_ALEPH990023676150205171/NLI"
+    },
+    {
+      "id": "pal100k1945",
+      "from": 1936,
+      "to": 1948,
+      "src": "/histmap/img/palestine100k-6-1945.webp",
+      "bounds": [
+        34.715,
+        31.92804,
+        34.94577,
+        32.115
+      ],
+      "title": "Palestine 1:100,000, Sheet 6 Jaffa Tel Aviv",
+      "year": "Survey of Palestine; עודכנה 1941–42, הודפסה 1942, עודכנה חלקית והודפסה מחדש באוגוסט 1945",
+      "library": "הספרייה הלאומית, אוסף המפות ע\"ש ערן לאור",
+      "call": "Pal 1154",
+      "url": "https://www.nli.org.il/en/maps/NNL_ALEPH990038085680205171/NLI",
+      "note": "הגיליון מסתיים בדרום ביפו ובבת ים"
     }
   ]
 }
