@@ -373,3 +373,10 @@ footer p{margin:0;font-size:17px;line-height:1.6}
 .bdtl small{font-size:15px;color:#6b7280}
 .bdtl small a{color:var(--navy)}
 .dmw{font-size:15px;color:#8b1e1e;border:1px dashed #8b1e1e;border-radius:6px;padding:6px 12px;background:#fff8}
+
+.sgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:12px 0}
+.sgc{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 14px}
+.sgc>b{color:var(--navy);font-size:20px;min-width:22px}
+.sgc h4{margin:0 0 4px;border:0;padding:0}
+.sgc a{font-size:15px}
+.sgc blockquote{margin:6px 0 2px;font-size:16px}
