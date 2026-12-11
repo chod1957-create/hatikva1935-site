@@ -1,0 +1,17 @@
+{
+  "fade": 1,
+  "alpha": 0.75,
+  "layers": [
+    {
+      "id": "pef1880",
+      "from": 1870, "to": 1917,
+      "src": "/histmap/img/pef-1880.webp",
+      "bounds": [34.715, 31.92804, 34.94577, 32.115],
+      "title": "Map of Western Palestine (PEF), Sheet XIII",
+      "year": "נמדד 1872–1877, פורסם 1880",
+      "library": "הספרייה הלאומית של אוסטרליה",
+      "call": "MAP RM 1949",
+      "url": "https://nla.gov.au/nla.obj-231670267"
+    }
+  ]
+}
