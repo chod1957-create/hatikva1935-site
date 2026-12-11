@@ -40,19 +40,19 @@
       "id": "pal100k1945",
       "from": 1936,
       "to": 1948,
-      "src": "/histmap/img/palestine100k-6-1945.webp",
+      "src": "/histmap/img/palestine100k-1945.webp",
       "bounds": [
         34.715,
         31.92804,
         34.94577,
         32.115
       ],
-      "title": "Palestine 1:100,000, Sheet 6 Jaffa Tel Aviv",
-      "year": "Survey of Palestine; עודכנה 1941–42, הודפסה 1942, עודכנה חלקית והודפסה מחדש באוגוסט 1945",
+      "title": "Palestine 1:100,000, גיליונות 6 Jaffa Tel Aviv ו־9 Ramle",
+      "year": "Survey of Palestine; עודכנו 1941–42, עודכנו חלקית והודפסו מחדש ב־1945",
       "library": "הספרייה הלאומית, אוסף המפות ע\"ש ערן לאור",
       "call": "Pal 1154",
       "url": "https://www.nli.org.il/en/maps/NNL_ALEPH990038085680205171/NLI",
-      "note": "הגיליון מסתיים בדרום ביפו ובבת ים"
+      "note": "רצועת החוף של בת ים נמצאת בגיליון 8 (יבנה) ועוד לא נוספה"
     }
   ]
 }
