@@ -25,6 +25,28 @@ const VK={
  E02:['ההתקנה בלובי: הלוח עולה לקיר','Installing in the lobby: the panel goes up','22.2.2023'],
  E03:['ההתקנה בלובי, מההתחלה ועד הסוף','Installing in the lobby, start to finish','22.2.2023'],
  P03:['הקיר המוגמר בכניסה לבית דני','The finished wall at the Beit Dani entrance','22.2.2023'],
+ P11:['טיוטה ראשונה של הקיר על המסך','First draft of the wall on screen','4.8.2023'],
+ P12:['הדמיה של הקיר במקום, במסעדה','A mock-up of the wall in place, at the restaurant','8.8.2023'],
+ P13:['צילום המנות לקיר','Photographing the dishes for the wall','10.8.2023'],
+ P14:['העיצוב מתפתח: המנות נכנסות לקיר','The design develops: the dishes go into the wall','10.8.2023'],
+ P15:['העיצוב הסופי על המסך','The final design on screen','11.8.2023'],
+ H01:['עבודות הכנה במקום','Preparation work on site','15.8.2023'],
+ H02:['עבודות הכנה במקום, ליד הקיר','Preparation work on site, next to the wall','15.8.2023'],
+ P16:['השלט בבית הדפוס','The sign at the print shop','17.8.2023'],
+ P17:['השלט בכניסה למסעדה','The sign at the restaurant entrance','18.8.2023'],
+ P18:['הקירות במסעדה, עם הסועדים','The walls in the restaurant, with diners','22.8.2023'],
+ P21:['ניסוח הטקסט על המסך','Writing the text on screen','28.8.2023'],
+ P23:['עיצוב לוח הסיפור','Designing the story panel','29.8.2023'],
+ P22:['העיצוב המלא על המסך','The full design on screen','29.8.2023'],
+ N01:['תחילת ההתקנה: התריס הסגור והלוחות','Installation begins: the closed shutter and the panels','30.8.2023'],
+ N02:['לוח בית הקלייה לקפה עולה לתריס','The coffee-roastery panel goes up on the shutter','30.8.2023'],
+ N03:['לוח הסיפור של נעמה במקומו','The Naama story panel in place','30.8.2023'],
+ N04:['לוח התבלינים מצטרף','The spice panel joins','30.8.2023'],
+ N05:['החזית מתמלאת','The front fills up','30.8.2023'],
+ N06:['מקרוב: הטקסטים והתמונות שעל הלוחות','Close up: the texts and photos on the panels','30.8.2023'],
+ N07:['לוח הכניסה עם סמל נעמה','The entrance panel with the Naama emblem','30.8.2023'],
+ N08:['לוח הכניסה מקרוב','The entrance panel close up','30.8.2023'],
+ N09:['החזית המוגמרת','The finished front','30.8.2023'],
  BP1:['שלב 1, עיצוב: קיר התארים על המסך','Stage 1, design: the titles wall on screen','21.3.2023'],
  BP2:['שלב 1, עיצוב: קיר ההיסטוריה עם צילום האוויר','Stage 1, design: the history wall with the aerial photo','24.3.2023'],
  B01:['שלב 2, הגהות: הדפסות ניסיון על שולחן החיתוך','Stage 2, proofs: test prints on the cutting table','25.3.2023'],
@@ -44,6 +66,8 @@ const VKW={
  ofra:{t:['מאחורי הקלעים: הלוח של עפרה חזה','Behind the scenes: the Ofra Haza panel'],p:['הלוח של עפרה חזה בקיר השמאלי באולם הגלגיליות, בבית הדפוס, ינואר 2023.','The Ofra Haza panel of the left wall in the roller-skating hall, at the print shop, January 2023.'],v:['L02','L03']},
  'bnei-yehuda':{t:['מאחורי הקלעים: הלוח של בני יהודה','Behind the scenes: the Bnei Yehuda panel'],p:['לוח המגרש של בני יהודה בקיר השמאלי באולם הגלגיליות, בבית הדפוס, ינואר 2023.','The Bnei Yehuda pitch panel of the left wall in the roller-skating hall, at the print shop, January 2023.'],v:['L06','L07','L08']},
  reuveni:{t:['מאחורי הקלעים: הלוח של האחים ראובני','Behind the scenes: the Reuveni Brothers panel'],p:['הלוח של האחים ראובני בקיר השמאלי באולם הגלגיליות, בבית הדפוס, ינואר 2023.','The Reuveni Brothers panel of the left wall in the roller-skating hall, at the print shop, January 2023.'],v:['L11','L12']},
+ 'bz-naama':{t:['מאחורי הקלעים: הקירות של תבליני נעמה','Behind the scenes: the Naama Spices walls'],p:['מניסוח הטקסט ועיצוב הלוחות על המסך ועד ההתקנה על התריס והחזית של החנות, 28–30 באוגוסט 2023.','From writing the text and designing the panels on screen to installing them on the shutter and the shop front, 28–30 August 2023.'],v:['P21','P23','P22','N01','N02','N03','N04','N05','N06','N07','N08','N09']},
+ 'bz-habib':{t:['מאחורי הקלעים: קירות המורשת במסעדת חביב','Behind the scenes: the heritage walls at Habib restaurant'],p:['מהטיוטה הראשונה על המסך, דרך צילום המנות וההדפסה, ועד השלט בכניסה והקירות במסעדה, 4–22 באוגוסט 2023.','From the first draft on screen, through photographing the dishes and printing, to the sign at the entrance and the walls in the restaurant, 4–22 August 2023.'],v:['P11','P12','P13','P14','P15','H01','H02','P16','P17','P18']},
  'by-kirot':{t:['איך נבנו קירות בני יהודה, מרץ–מאי 2023','How the Bnei Yehuda walls were made, March–May 2023'],p:['חמישה שלבים: עיצוב על המסך, הגהות והדפסה, התקנת קיר התארים וקיר ההיסטוריה במועדון ב־10 באפריל 2023, עיצוב קיר הכניסה לאצטדיון, והתקנתו בחוץ ב־10 במאי 2023.','Five stages: design on screen, proofs and printing, installing the titles wall and the history wall at the club on 10 April 2023, designing the stadium entrance wall, and installing it outside on 10 May 2023.'],c:['תיעוד מתהליך העבודה. צילום: טלפון נייד, ללא קול.','Documentation of the work process. Shot on a phone, without sound.'],
   v:['BP1','BP2','B01','B02','B03','B04','B05','B06','B07','BP4','B08','B09']},
  'beit-dani':{t:['מאחורי הקלעים: קיר הכניסה לבית דני','Behind the scenes: the Beit Dani entrance wall'],p:['מהעיצוב על המסך, דרך ההדפסה ועד ההתקנה בלובי, 13–22 בפברואר 2023.','From the design on screen, through printing, to installation in the lobby, 13–22 February 2023.'],v:['P01','P02','E01','E02','E03','P03']}};
@@ -1990,7 +2014,7 @@ const KW=[
  ['בני יהודה','',[['by_stadium','קיר הכניסה לאצטדיון',''],['by_trophies','הקיר הפנימי: התארים','אליפות, גביעים, "Since 1936"'],['by_inner','הקיר הפנימי האחרון',''],['dohal_by','קיר הכניסה למועדון בני יהודה','']]],
  ['תיאטרון יורם לוינשטיין, רחוב חנוך 19','שלטי ענק של הצגות הסטודיו למשחק על הקיר החיצוני של אולם התיאטרון. הראשון, "צ׳פלין", הוצב במרץ 2025; שבעה שלטים במידות 190×135 ס"מ באפריל 2025; ושלט נוסף, "חלום ליל קיץ", ב־2026',[['lev_building','הקיר החיצוני עם השלטים','רחוב חנוך 19'],['lev_before','המבנה לפני הפרויקט',''],['lev_chaplin','"צ׳פלין המחזמר"','אוקטובר 2016'],['lev_horses','"הם יורים גם בסוסים"','יולי 2024'],['lev_shake','"לשקשק את העיר"','נובמבר 2019'],['lev_rocky','"מופע האימים של רוקי"','אוקטובר 2013'],['lev_witness','"עד ראייה"','אוגוסט 2013'],['lev_chicago','"שיקגו"','פברואר 2011'],['lev_sanremo','"פסטיבל שירי סן רמו"','מרץ 2015'],['lev_dream','"חלום ליל קיץ"','השלט שנוסף ב־2026, 130×89 ס"מ']]],
  ['בתי הכנסת והרב אבדר','',[['syn_opening','עבודת הפתיחה','תערוכת בתי הכנסת'],['syn_avdar','בית הכנסת "אור שלום"','של הרב שלום אבדר'],['avdar_house','הקיר החיצוני בבית הרב אבדר','רחוב האצ"ל 13'],['avdar_writings','כתבי הרב אבדר',''],['syn_shamai_wall','בית הכנסת שמאי','הקיר החיצוני בשוק'],['syn_shamai','בית הכנסת שמאי','מבפנים'],['syn_tiferet','תפארת ישראל',''],['syn_magen','מגן דוד',''],['syn_turkey','בית הכנסת של עולי טורקיה',''],['syn_ashkenazi','בית הכנסת האשכנזי',''],['syn_levi','בית לוי','רחוב התקווה'],['syn_gila','בית הכנסת גילה','']]],
- ['השוק, העסקים והמוזיקה','',[['habib_right','קיר מורשת משפחת חביב','צד ימין'],['habib_left','קיר מורשת משפחת חביב','המשך, צד שמאל'],['habib_guest','מסעדת חביב','קיר חדר האירוח'],['habib_sign','מסעדת חביב','שלט הכניסה מעל הרחוב'],['salouf_sign','הסאלוף','שלט הכניסה'],['cafe_mizrahi','קפה מזרחי','הקיר החיצוני'],['reuveni','חנות האחים ראובני','דרך ההגנה'],['reuveni_left','חנות האחים ראובני','המשך, קיר שמאלי'],['ofra_graffiti','עפרה חזה','גרפיטי ברחוב בועז']]]
+ ['השוק, העסקים והמוזיקה','',[['habib_right','קיר מורשת משפחת חביב','צד ימין'],['habib_left','קיר מורשת משפחת חביב','המשך, צד שמאל'],['habib_guest','מסעדת חביב','קיר חדר האירוח'],['habib_sign','מסעדת חביב','שלט הכניסה מעל הרחוב'],['salouf_sign','הסאלוף','שלט הכניסה'],['cafe_mizrahi','קפה מזרחי','הקיר החיצוני'],['naama_story','תבליני נעמה','לוח הסיפור על התריס'],['naama_front','תבליני נעמה','החזית והכניסה'],['reuveni','חנות האחים ראובני','דרך ההגנה'],['reuveni_left','חנות האחים ראובני','המשך, קיר שמאלי'],['ofra_graffiti','עפרה חזה','גרפיטי ברחוב בועז']]]
 ];
 const kwSrc=k=>k==='hero_wall'?'img/hero_wall.jpg':'img/w/'+k+'.jpg';
 const kwT=k=>k==='hero_wall'?'img/hero_wall.jpg':'img/w/'+k+'_t.jpg';
@@ -2008,7 +2032,7 @@ V.kirot=()=>`<div class="wrap page">${crumb('קירות המורשת')}<h1>קי�
  <p class="sub">כ־1,200 מ"ר של קירות ויצירות בשיטת Wholeness Photography · האמן אמיר חודורוב</p>
  <figure class="strip" style="margin:14px 0 18px"><img src="img/ex/s_open_gold_t.jpg" data-full="img/ex/s_open_gold.jpg" alt="שימור ההיכל" data-zoom="full" style="width:100%;border-radius:10px;cursor:zoom-in"><figcaption class="cap">"שימור ההיכל": היצירה הראשונה, שמספרת על הפרויקט בשכונת התקווה · ${L('/taarukhot','לתערוכת בתי הכנסת ←')}</figcaption></figure>
  <p>מאז דצמבר 2022 נבנים בשכונה קירות מורשת: בבית דני, במועדון בני יהודה, בתיאטרון יורם לוינשטיין, בבתי הכנסת, בשוק וברחובות. כל קיר בנוי מאלפי צילומים ומסמכים שמחוברים לתמונה אחת. לחצו על קיר כדי להגדיל אותו.</p>
- ${KW.map((g,gi)=>`<h2 class="ksec" style="margin-top:26px">${esc(g[0])}</h2>${g[1]?`<p class="cap" style="text-align:start">${esc(g[1])}</p>`:''}<div class="kgal">${g[2].map(w=>`<figure><img src="${kwT(w[0])}" data-full="${kwSrc(w[0])}" alt="${esc(w[1])}" loading="lazy" data-zoom="full"><figcaption><b>${esc(w[1])}</b>${esc(w[2])}</figcaption></figure>`).join('')}</div>${gi===0?`<p style="margin:10px 0 0">${L('/about/founding',zT('מאחורי הקלעים: סרטוני הדפסת הקיר השמאלי, ינואר 2023 ←','Behind the scenes: printing the left wall, January 2023 ←'),'more')}</p>`:g[0]==='בני יהודה'?`<p style="margin:10px 0 0">${L('/ch/bnei-yehuda',zT('איך נבנו הקירות: עיצוב, הדפסה והתקנה, מרץ–מאי 2023 ←','How the walls were made: design, printing and installation, March–May 2023 ←'),'more')}</p>`:gi===1?`<p style="margin:10px 0 0">${L('/ch/beit-dani',zT('מאחורי הקלעים: עיצוב, הדפסה והתקנה של קיר הכניסה, פברואר 2023 ←','Behind the scenes: designing, printing and installing the entrance wall, February 2023 ←'),'more')}</p>`:''}`).join('')}
+ ${KW.map((g,gi)=>`<h2 class="ksec" style="margin-top:26px">${esc(g[0])}</h2>${g[1]?`<p class="cap" style="text-align:start">${esc(g[1])}</p>`:''}<div class="kgal">${g[2].map(w=>`<figure><img src="${kwT(w[0])}" data-full="${kwSrc(w[0])}" alt="${esc(w[1])}" loading="lazy" data-zoom="full"><figcaption><b>${esc(w[1])}</b>${esc(w[2])}</figcaption></figure>`).join('')}</div>${gi===0?`<p style="margin:10px 0 0">${L('/about/founding',zT('מאחורי הקלעים: סרטוני הדפסת הקיר השמאלי, ינואר 2023 ←','Behind the scenes: printing the left wall, January 2023 ←'),'more')}</p>`:g[2].some(w=>w[0]==='habib_right')?`<p style="margin:10px 0 0">${L('/asakim/habib',zT('מאחורי הקלעים: עיצוב, צילום, הדפסה והתקנה של קירות מסעדת חביב, אוגוסט 2023 ←','Behind the scenes: designing, shooting, printing and installing the Habib restaurant walls, August 2023 ←'),'more')}<br>${L('/asakim/naama',zT('מאחורי הקלעים: עיצוב והתקנה של הקירות בתבליני נעמה, אוגוסט 2023 ←','Behind the scenes: designing and installing the Naama Spices walls, August 2023 ←'),'more')}</p>`:g[0]==='בני יהודה'?`<p style="margin:10px 0 0">${L('/ch/bnei-yehuda',zT('איך נבנו הקירות: עיצוב, הדפסה והתקנה, מרץ–מאי 2023 ←','How the walls were made: design, printing and installation, March–May 2023 ←'),'more')}</p>`:gi===1?`<p style="margin:10px 0 0">${L('/ch/beit-dani',zT('מאחורי הקלעים: עיצוב, הדפסה והתקנה של קיר הכניסה, פברואר 2023 ←','Behind the scenes: designing, printing and installing the entrance wall, February 2023 ←'),'more')}</p>`:''}`).join('')}
  <p class="cap" style="text-align:start">צילום ועיצוב: אמיר חודורוב. החומרים ההיסטוריים באדיבות המשפחות והאוספים.</p></div>`;
 
 /* ===== תערוכות ===== */
@@ -2152,6 +2176,7 @@ V.asakim=id=>{
   <section class="wrap avsec"><h2 class="ksec">הדרך</h2><ol class="avpath">${P.path.map(p=>`<li><b>${esc(p[0])}</b><span>${esc(p[1])}</span></li>`).join('')}</ol></section>
   ${P.feat?`<section class="avfeat"><div class="wrap"><div class="avfg"><figure><img src="${P.feat.img}" alt="${esc(P.feat.h)}" data-zoom="full"><figcaption class="cap">לחצו להגדלה</figcaption></figure>
    <div><span class="avk">${esc(P.feat.k)}</span><h2>${esc(P.feat.h)}</h2>${P.feat.p.map(t=>`<p>${esc(t)}</p>`).join('')}</div></div></div></section>`:''}
+  ${VKW['bz-'+id]?`<section class="wrap avsec">${vcBox('bz-'+id)}</section>`:''}
   <section class="wrap avsec"><h2 class="ksec">שאלות לחשוב עליהן</h2><div class="adq">${P.think.map(t=>`<div><b>${esc(t[0])}</b><p>${esc(t[1])}</p></div>`).join('')}</div>
    <h2 class="ksec" style="margin-top:30px">מקורות</h2><ul class="bzsrc">${P.src.map(x=>`<li>${x[0]==='DRIVE'?`<b>${esc(x[1])}</b>`:`<a href="${x[0]}" target="_blank" rel="noopener">${esc(x[1])} ↗</a>`}${x[2]?` <span>· ${esc(x[2])}</span>`:''}</li>`).join('')}</ul>
    <p style="margin:18px 0">${P.links.map(l=>L(l[0],esc(l[1])+' ←','more')).join('<br>')}</p>
