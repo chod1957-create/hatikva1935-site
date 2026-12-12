@@ -47,7 +47,7 @@ const VKW={
  'by-kirot':{t:['איך נבנו קירות בני יהודה, מרץ–מאי 2023','How the Bnei Yehuda walls were made, March–May 2023'],p:['חמישה שלבים: עיצוב על המסך, הגהות והדפסה, התקנת קיר התארים וקיר ההיסטוריה במועדון ב־10 באפריל 2023, עיצוב קיר הכניסה לאצטדיון, והתקנתו בחוץ ב־10 במאי 2023.','Five stages: design on screen, proofs and printing, installing the titles wall and the history wall at the club on 10 April 2023, designing the stadium entrance wall, and installing it outside on 10 May 2023.'],c:['תיעוד מתהליך העבודה. צילום: טלפון נייד, ללא קול.','Documentation of the work process. Shot on a phone, without sound.'],
   v:['BP1','BP2','B01','B02','B03','B04','B05','B06','B07','BP4','B08','B09']},
  'beit-dani':{t:['מאחורי הקלעים: קיר הכניסה לבית דני','Behind the scenes: the Beit Dani entrance wall'],p:['מהעיצוב על המסך, דרך ההדפסה ועד ההתקנה בלובי, 13–22 בפברואר 2023.','From the design on screen, through printing, to installation in the lobby, 13–22 February 2023.'],v:['P01','P02','E01','E02','E03','P03']}};
-const vcBox=k=>{const b=VKW[k];if(!b)return '';return `<div class="vcbox" id="vc-${k}"><span class="vcprep">${zT('חומרי הכנה','Making-of material')}</span><b>${esc(zT(...b.t))}</b><p>${esc(zT(...b.p))}</p><div class="vcgrid">${b.v.map(id=>{const c=VK[id],cap=esc(zT(c[0],c[1]))+' · '+c[2];return /^B?P/.test(id)?`<figure><img src="vid/kirot/${id}_t.jpg" data-full="vid/kirot/${id}.jpg" data-zoom="full" alt="${esc(zT(c[0],c[1]))}" loading="lazy"><figcaption class="cap">${cap}</figcaption></figure>`:`<figure><video src="vid/kirot/${id}.mp4" poster="vid/kirot/${id}.jpg" controls muted playsinline preload="none"></video><figcaption class="cap">${cap}</figcaption></figure>`}).join('')}</div><p class="cap" style="text-align:start">${b.c?esc(zT(...b.c)):zT('הדפסה ולמינציה בבית הדפוס של אמיר חודורוב, עם השותפים הקבועים יונה ואיציק ביניונסקי. צילום: טלפון נייד, ללא קול.','Printed and laminated at Amir Chodorov\'s print shop, with his regular partners Yona and Itzik Biniunski. Shot on a phone, without sound.')}</p></div>`};
+const vcBox=k=>{const b=VKW[k];if(!b)return '';return `<div class="vcbox" id="vc-${k}"><span class="vcprep">${zT('חומרי הכנה','Making-of material')}</span><b>${esc(zT(...b.t))}</b><p>${esc(zT(...b.p))}</p><div class="vcgrid">${b.v.map(id=>{const c=VK[id],cap=esc(zT(c[0],c[1]))+' · '+c[2];return /^B?P/.test(id)?`<figure><img src="vid/kirot/${id}_t.jpg" data-full="vid/kirot/${id}.jpg" data-zoom="full" alt="${esc(zT(c[0],c[1]))}" loading="lazy"><figcaption class="cap">${cap}</figcaption></figure>`:`<figure><video src="vid/kirot/${id}.mp4" poster="vid/kirot/${id}.jpg" controls muted playsinline preload="none"></video><figcaption class="cap">${cap}</figcaption></figure>`}).join('')}</div><p class="cap" style="text-align:start">${b.c?esc(zT(...b.c)):zT('הדפסה ולמינציה בבית הדפוס של אמיר חודורוב, עם השותפים הקבועים יונה שלי ואיציק ביניונסקי. צילום: טלפון נייד, ללא קול.','Printed and laminated at Amir Chodorov\'s print shop, with his regular partners Yona Sheli and Itzik Biniunski. Shot on a phone, without sound.')}</p></div>`};
 const CH=D.ch, app=document.getElementById('app'), menu=document.getElementById('menu');
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const L=(to,txt,cls)=>`<a href="${to}" data-go="${to}"${cls?` class="${cls}"`:''}>${txt}</a>`;
@@ -58,7 +58,7 @@ const fig=(src,cap)=>`<figure><img src="img/${src}" alt="${esc(cap)}" data-zoom 
 const PH='<div class="ph">כאן ישובצו צילומי הקירות והיצירות של הפרק</div>';
 
 menu.innerHTML=`<div class="mcols">
- <div><h4>אודות</h4>${L('/about/founding','סיפור ההקמה')}${L('/about/guy','דברי פתיחה – גיא זוזות')}${L('/about/artist','האמן – אמיר חודורוב')}${L('/about/wholeness','Wholeness Photography')}${L('/ilan','לזכרו של אילן משה יעקב ז״ל')}</div>
+ <div><h4>אודות</h4>${L('/about/founding','סיפור ההקמה')}${L('/about/guy','דברי פתיחה – גיא זוזות')}${L('/about/artist','האמן – אמיר חודורוב')}${L('/ilan','לזכרו של אילן משה יעקב ז״ל')}</div>
  <div class="two"><h4>סיפור השכונה</h4>${CH.map(c=>L('/ch/'+c.slug,esc(c.title))).join('')}</div>
  <div><h4>עוד באתר</h4>${L('/avdar','הרב שלום אבדר')}${L('/dmuyot','דמויות מפתח')}${L('/asakim','עסקים')}${L('/archive','ארכיון השכונה')}${L('/timeline','ציר הזמן')}${L('/booklet','חוברת התקווה')}${L('/kirot','קירות המורשת')}${L('/videos','סרטונים')}${L('/taarukhot','תערוכות')}${L('/batei','בתי הכנסת')}${L('/projects','פרויקטים נוספים של האמן')}${L('/visit','מדריכים ומבקרים')}<a href="${MAP}" target="_blank" rel="noopener">מפת הניווט בשכונה ↗</a><a href="${WALLS}" target="_blank" rel="noopener">קירות המורשת בזום עמוק ↗</a>${L('/chapters','כל הפרקים')}</div>
 </div>`;
@@ -219,13 +219,14 @@ V.about=k=>{
 <h3>מהמחשבה אל החומר</h3>
 <p>כשהחל חודורוב לתכנן את אתר ההנצחה בחניון רעים, הוא חזר אל תפיסת ההכנה של אמני הרנסנס. הוא למד לעומק את הסיפורים שמאחורי השמות – את האנשים, חייהם, אהבותיהם וחלומותיהם – ומתוכם החל לגבש את המרחב שראה בעיני רוחו.</p>
 <p>לאורך התהליך ליוותה אותו תפיסתו של מיכלאנג׳לו, שלפיה היצירה נולדת תחילה במחשבה, ואילו המימוש בחומר הוא הדרך להביא אותה לידי ביטוי. כך ראה גם חודורוב את חניון רעים – כיצירה רחבת ממדים על אדמת הנגב, שבה יופי ועצב מתקיימים זה לצד זה. ניסיון ליצור שלמות (Wholeness) במקום שבו הלב נשבר לרסיסים.</p>
-<h3 id="wholeness">השיטה לעומק</h3>
+<h3 id="wholeness">על צילום השלם: מאמר</h3>
 <p>את התפיסה שמאחורי צילום השלם פרש מ. אלחנתי במאמר שלהלן.</p>
 <div class="whl">${WHOLE.slice(0,2).map(wholeP).join('')}<details class="whd"><summary>להמשך המאמר</summary>${WHOLE.slice(2).map(wholeP).join('')}<p class="sig">מ. אלחנתי</p></details></div>
+<p>${L('/kirot','קירות המורשת בשכונת התקווה, בשיטת Wholeness Photography ←','more')}</p>
 <h3>תערוכות, פרסים ופרויקטים נבחרים</h3>
 <p>לאורך השנים זכה חודורוב להכרה בינלאומית, ויצירותיו הוצגו במוזיאונים, בגלריות ובאוספים פרטיים וארגוניים בישראל וברחבי העולם.</p>
 <p>בין ההכרות והפרסים שקיבל: הפרס הראשון בביאנלה לאמנות בלונדון (London Art Biennale 2019), הכללה ברשימת Top 60 Masters בניו יורק (2022), והכרה כ־Maestro על ידי האקדמיה לאמנות באיטליה (Art Academy Italy). יצירותיו הוצגו בין היתר במוזיאון הוותיקן, במוזיאון לאונרדו דה וינצ׳י במילאנו ובמוזיאון חולון.</p>
-<p>בין הפרויקטים רחבי ההיקף שיצר נמנים: ״קירות המורשת״ בשכונת התקווה בתל אביב, המשתרעים על פני כ־1,200 מ״ר; יצירה המתארת את ירושלים העתיקה בבנייני האומה בירושלים; ומיצג קבע באורך 6.5 מטרים במטה הכללי של צה״ל בקריה בתל אביב.</p>
+<p>בין הפרויקטים רחבי ההיקף שיצר נמנים: ״קירות המורשת״ בשכונת התקווה בתל אביב, המשתרעים על פני כ־1,200 מ״ר; יצירה המתארת את ירושלים העתיקה בבנייני האומה בירושלים; ומיצג קבע באורך 7.5 מטרים במטה הכללי של צה״ל בקריה בתל אביב.</p>
 <h3>פרויקטים נוספים של האמן</h3>${projTiles()}</div></div></div>`;
  return `<div class="wrap page">${crumb('אודות','סיפור ההקמה')}<h1>סיפור ההקמה</h1><p class="sub">אמיר חודורוב · אמן יוצר</p>
   <div class="cols"><div class="body">
