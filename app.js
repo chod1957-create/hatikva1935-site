@@ -4,6 +4,36 @@ const MAP='map/';
 const WALLS='https://claude.ai/artifact/QzyhvqC3cVLyJ1cj56hAYL';
 const ZW={'bnei-yehuda':[['w4','קיר האלופים – מועדון בני יהודה'],['w5','Since 1936 – מועדון בני יהודה']],'beit-dani':[['w3','קיר התערוכה – 45 שנה לבית דני'],['w1','קירות מספרים – הקיר הימני'],['w2','קירות מספרים – הקיר השמאלי']]};
 const zbox=list=>`<div class="zbox"><b>הקירות בזום עמוק</b><p>פתחו את הקיר במסך מלא והתקרבו עד הפרט הקטן ביותר.</p>${list.map(w=>`<a href="${WALLS}#${w[0]}" target="_blank" rel="noopener">${esc(w[1])} ↗</a>`).join('')}</div>`;
+
+/* ===== מאחורי הקלעים: סרטוני הכנת הקירות ===== */
+const VK={
+ L01:['הפלוטר מדפיס את רצועות הקיר','The plotter prints the wall strips','23.1.2023'],
+ L02:['עפרה חזה, רחוב בועז 39','Ofra Haza, 39 Boaz St.','24.1.2023'],
+ L03:['עפרה חזה: הפורטרט על קיר הלבנים','Ofra Haza: the portrait on the brick wall','24.1.2023'],
+ L04:['המרפסת עם הבובות, דרך ההגנה','The balcony with the dolls, Derech HaHagana','24.1.2023'],
+ L05:['חיבור לוח המגרש ללוח המרפסת','Joining the pitch panel to the balcony panel','24.1.2023'],
+ L06:['מגרש בני יהודה: היציע והדשא','Bnei Yehuda pitch: the stands and the grass','24.1.2023'],
+ L07:['בני יהודה, Since 1936','Bnei Yehuda, Since 1936','24.1.2023'],
+ L08:['לוחות המגרש על שולחן הלמינציה','The pitch panels on the laminating table','24.1.2023'],
+ L09:['החלון הירוק והפסל','The green window and the statue','24.1.2023'],
+ L10:['החלון הירוק ובית חנה רובינא','The green window and Hanna Rovina House','24.1.2023'],
+ L11:['בית חנה רובינא והטייפ','Hanna Rovina House and the reel-to-reel recorder','24.1.2023'],
+ L12:['מדפי "אחים ראובני הפקות"','The "Reuveni Brothers Productions" shelves','24.1.2023'],
+ P01:['עיצוב הקיר על המסך','Designing the wall on screen','13.2.2023'],
+ P02:['הקיר יוצא מההדפסה','The wall comes off the printer','21.2.2023'],
+ E01:['ההתקנה בלובי: מדידה ותלייה','Installing in the lobby: measuring and hanging','22.2.2023'],
+ E02:['ההתקנה בלובי: הלוח עולה לקיר','Installing in the lobby: the panel goes up','22.2.2023'],
+ E03:['ההתקנה בלובי, מההתחלה ועד הסוף','Installing in the lobby, start to finish','22.2.2023'],
+ P03:['הקיר המוגמר בכניסה לבית דני','The finished wall at the Beit Dani entrance','22.2.2023']};
+const VKW={
+ left:{t:['מאחורי הקלעים: הדפסת הקיר השמאלי','Behind the scenes: printing the left wall'],
+  p:['סרטונים קצרים מבית הדפוס, 23–24 בינואר 2023: הלוחות של הקיר השמאלי באולם הגלגיליות, מעפרה חזה ועד האחים ראובני, יוצאים מההדפסה ועוברים למינציה. הסדר הוא סדר הלוחות בקיר, מימין לשמאל.','Short clips from the print shop, 23–24 January 2023: the panels of the left wall in the roller-skating hall, from Ofra Haza to the Reuveni Brothers, come off the printer and are laminated. They follow the order of the panels on the wall, right to left.'],
+  v:['L01','L02','L03','L04','L05','L06','L07','L08','L09','L10','L11','L12']},
+ ofra:{t:['מאחורי הקלעים: הלוח של עפרה חזה','Behind the scenes: the Ofra Haza panel'],p:['הלוח של עפרה חזה בקיר השמאלי באולם הגלגיליות, בבית הדפוס, ינואר 2023.','The Ofra Haza panel of the left wall in the roller-skating hall, at the print shop, January 2023.'],v:['L02','L03']},
+ 'bnei-yehuda':{t:['מאחורי הקלעים: הלוח של בני יהודה','Behind the scenes: the Bnei Yehuda panel'],p:['לוח המגרש של בני יהודה בקיר השמאלי באולם הגלגיליות, בבית הדפוס, ינואר 2023.','The Bnei Yehuda pitch panel of the left wall in the roller-skating hall, at the print shop, January 2023.'],v:['L06','L07','L08']},
+ reuveni:{t:['מאחורי הקלעים: הלוח של האחים ראובני','Behind the scenes: the Reuveni Brothers panel'],p:['הלוח של האחים ראובני בקיר השמאלי באולם הגלגיליות, בבית הדפוס, ינואר 2023.','The Reuveni Brothers panel of the left wall in the roller-skating hall, at the print shop, January 2023.'],v:['L11','L12']},
+ 'beit-dani':{t:['מאחורי הקלעים: קיר הכניסה לבית דני','Behind the scenes: the Beit Dani entrance wall'],p:['מהעיצוב על המסך, דרך ההדפסה ועד ההתקנה בלובי, 13–22 בפברואר 2023.','From the design on screen, through printing, to installation in the lobby, 13–22 February 2023.'],v:['P01','P02','E01','E02','E03','P03']}};
+const vcBox=k=>{const b=VKW[k];if(!b)return '';return `<div class="vcbox" id="vc-${k}"><span class="vcprep">${zT('חומרי הכנה','Making-of material')}</span><b>${esc(zT(...b.t))}</b><p>${esc(zT(...b.p))}</p><div class="vcgrid">${b.v.map(id=>{const c=VK[id],cap=esc(zT(c[0],c[1]))+' · '+c[2];return id[0]==='P'?`<figure><img src="vid/kirot/${id}_t.jpg" data-full="vid/kirot/${id}.jpg" data-zoom="full" alt="${esc(zT(c[0],c[1]))}" loading="lazy"><figcaption class="cap">${cap}</figcaption></figure>`:`<figure><video src="vid/kirot/${id}.mp4" poster="vid/kirot/${id}.jpg" controls muted playsinline preload="none"></video><figcaption class="cap">${cap}</figcaption></figure>`}).join('')}</div><p class="cap" style="text-align:start">${zT('הדפסה ולמינציה בבית הדפוס של אמיר חודורוב, עם השותפים הקבועים יונה ואיציק ביניונסקי. צילום: טלפון נייד, ללא קול.','Printed and laminated at Amir Chodorov\'s print shop, with his regular partners Yona and Itzik Biniunski. Shot on a phone, without sound.')}</p></div>`};
 const CH=D.ch, app=document.getElementById('app'), menu=document.getElementById('menu');
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const L=(to,txt,cls)=>`<a href="${to}" data-go="${to}"${cls?` class="${cls}"`:''}>${txt}</a>`;
@@ -148,7 +178,7 @@ ${AKR.map(g=>`<h2>${esc(zT(g[0],g[1]))}</h2><ul>${g[2].map(x=>`<li>${esc(x)}</li
 V.ch=slug=>{const i=CH.findIndex(c=>c.slug===slug);if(i<0)return V.home();const c=CH[i],pv=CH[i-1],nx=CH[i+1];
  return `<div class="wrap page">${crumb(L('/chapters','סיפור השכונה'),esc(c.title))}<h1>${esc(c.title)}</h1>${c.sub?`<p class="sub">${esc(c.sub)}</p>`:''}
  <div class="cols"><div class="body">${c.quote?`<div class="q">${esc(c.quote)}</div>`:''}${paras(c.p)}
-  ${c.imgs.length?`<div class="gal">${c.imgs.map(m=>fig(m[0],m[1])).join('')}</div>`:''}${ZW[c.slug]?zbox(ZW[c.slug]):''}${c.slug==='manhigut'?adNote()+zadaNote():''}${c.slug==='shem'?shemBox():''}${c.slug==='bnei-yehuda'?byBox():''}${({ofra:'ofra','bnei-yehuda':'bentovim','beit-dani':'moshevitz'})[c.slug]?`<p style="margin:22px 0">${L('/dmuyot/'+({ofra:'ofra','bnei-yehuda':'bentovim','beit-dani':'moshevitz'})[c.slug],'בדמויות המפתח: '+({ofra:'עפרה חזה','bnei-yehuda':'אהוד בן טובים','beit-dani':'מרק מושביץ'})[c.slug]+' ←','more')}</p>`:''}${c.slug==='shuk'?`<p style="margin:22px 0">${L('/asakim','עסקי השכונה: האחים בועז, תבליני נעמה, מסעדת חביב, הסאלוף ←','more')}</p>`:''}${c.slug==='reuveni'?`<p style="margin:22px 0">${L('/archive/muzika','בארכיון השכונה: הקסטות, הזיופים והפשרה עם עפרה חזה ←','more')}</p>`:''}${c.slug==='navon'?`<p style="margin:22px 0">${L('/archive/shikum','בארכיון השכונה: תוכנית הסיור, הסקר, המכתבים מהשכונה ותוכניות השיקום ←','more')}</p>`:''}${c.slug==='duhl'?`<p style="margin:22px 0">${L('/archive/duhl','בארכיון השכונה: הכרזה, התוכנייה וביקור הנשיא ←','more')}</p>`:''}${c.slug==='ofra'?`<p style="margin:22px 0">${L('/archive/sadna','בארכיון השכונה: מסמכי היסוד של הסדנה והתקליט הראשון ←','more')}</p>`:''}${c.slug==='al-kuwaiti'?`${akBox()}<p style="margin:22px 0">${L('/asakim/noah','בעסקים: קפה נח, הבמה של האחים אל־כוויתי ←','more')}</p>`:''}${c.slug==='manhigut'?`<p style="margin:22px 0">${L('/adina','לעמוד המורחב: עדינה נדיב, מדמשק לוועד השכונה ←','more')}</p>`:''}${PH}</div>
+  ${c.imgs.length?`<div class="gal">${c.imgs.map(m=>fig(m[0],m[1])).join('')}</div>`:''}${ZW[c.slug]?zbox(ZW[c.slug]):''}${vcBox(c.slug)}${c.slug==='manhigut'?adNote()+zadaNote():''}${c.slug==='shem'?shemBox():''}${c.slug==='bnei-yehuda'?byBox():''}${({ofra:'ofra','bnei-yehuda':'bentovim','beit-dani':'moshevitz'})[c.slug]?`<p style="margin:22px 0">${L('/dmuyot/'+({ofra:'ofra','bnei-yehuda':'bentovim','beit-dani':'moshevitz'})[c.slug],'בדמויות המפתח: '+({ofra:'עפרה חזה','bnei-yehuda':'אהוד בן טובים','beit-dani':'מרק מושביץ'})[c.slug]+' ←','more')}</p>`:''}${c.slug==='shuk'?`<p style="margin:22px 0">${L('/asakim','עסקי השכונה: האחים בועז, תבליני נעמה, מסעדת חביב, הסאלוף ←','more')}</p>`:''}${c.slug==='reuveni'?`<p style="margin:22px 0">${L('/archive/muzika','בארכיון השכונה: הקסטות, הזיופים והפשרה עם עפרה חזה ←','more')}</p>`:''}${c.slug==='navon'?`<p style="margin:22px 0">${L('/archive/shikum','בארכיון השכונה: תוכנית הסיור, הסקר, המכתבים מהשכונה ותוכניות השיקום ←','more')}</p>`:''}${c.slug==='duhl'?`<p style="margin:22px 0">${L('/archive/duhl','בארכיון השכונה: הכרזה, התוכנייה וביקור הנשיא ←','more')}</p>`:''}${c.slug==='ofra'?`<p style="margin:22px 0">${L('/archive/sadna','בארכיון השכונה: מסמכי היסוד של הסדנה והתקליט הראשון ←','more')}</p>`:''}${c.slug==='al-kuwaiti'?`${akBox()}<p style="margin:22px 0">${L('/asakim/noah','בעסקים: קפה נח, הבמה של האחים אל־כוויתי ←','more')}</p>`:''}${c.slug==='manhigut'?`<p style="margin:22px 0">${L('/adina','לעמוד המורחב: עדינה נדיב, מדמשק לוועד השכונה ←','more')}</p>`:''}${PH}</div>
   ${c.bk?`<aside class="side"><figure class="bkp"><img src="img/bk${String(c.bk).padStart(2,'0')}.jpg" alt="עמוד ${c.bk} בחוברת התקווה" data-zoom><figcaption class="cap">העמוד בחוברת התקווה · ${L('/booklet/'+c.bk,'לדפדוף בחוברת')}</figcaption></figure></aside>`:''}</div>
  <div class="pn">${pv?`<a href="/ch/${pv.slug}" data-go="/ch/${pv.slug}"><small>הפרק הקודם</small>→ ${esc(pv.title)}</a>`:'<span></span>'}${nx?`<a href="/ch/${nx.slug}" data-go="/ch/${nx.slug}" style="text-align:left"><small>הפרק הבא</small>${esc(nx.title)} ←</a>`:'<span></span>'}</div></div>`};
 
@@ -191,6 +221,7 @@ V.about=k=>{
    <div class="chips"><span>קירות מספרים</span><span>בתי הכנסת</span><span>בני יהודה</span><span>דויד חביב</span><span>דויד נעמה</span><span>האחים ראובני</span><span>הרב אבדר</span><span>קירות בית דני</span></div>
    <div class="gal">${fig('t_walls1.jpg','קירות מספרים – הקיר הראשון')}${fig('t_walls2.jpg','קירות מספרים – הקיר השני')}</div>
    ${zbox([['w1','קירות מספרים – הקיר הימני'],['w2','קירות מספרים – הקיר השמאלי']])}
+   ${vcBox('left')}
    <h3>שכונה אחרת</h3>
    ${paras([D.found[2],D.found[1]])}
    <p class="sig">תודה על הזכות להיות שותף בסיפורה.<br>אמיר חודורוב</p>
@@ -1962,7 +1993,7 @@ V.kirot=()=>`<div class="wrap page">${crumb('קירות המורשת')}<h1>קי�
  <p class="sub">כ־1,200 מ"ר של קירות ויצירות בשיטת Wholeness Photography · האמן אמיר חודורוב</p>
  <figure class="strip" style="margin:14px 0 18px"><img src="img/ex/s_open_gold_t.jpg" data-full="img/ex/s_open_gold.jpg" alt="שימור ההיכל" data-zoom="full" style="width:100%;border-radius:10px;cursor:zoom-in"><figcaption class="cap">"שימור ההיכל": היצירה הראשונה, שמספרת על הפרויקט בשכונת התקווה · ${L('/taarukhot','לתערוכת בתי הכנסת ←')}</figcaption></figure>
  <p>מאז דצמבר 2022 נבנים בשכונה קירות מורשת: בבית דני, במועדון בני יהודה, בתיאטרון יורם לוינשטיין, בבתי הכנסת, בשוק וברחובות. כל קיר בנוי מאלפי צילומים ומסמכים שמחוברים לתמונה אחת. לחצו על קיר כדי להגדיל אותו.</p>
- ${KW.map(g=>`<h2 class="ksec" style="margin-top:26px">${esc(g[0])}</h2>${g[1]?`<p class="cap" style="text-align:start">${esc(g[1])}</p>`:''}<div class="kgal">${g[2].map(w=>`<figure><img src="${kwT(w[0])}" data-full="${kwSrc(w[0])}" alt="${esc(w[1])}" loading="lazy" data-zoom="full"><figcaption><b>${esc(w[1])}</b>${esc(w[2])}</figcaption></figure>`).join('')}</div>`).join('')}
+ ${KW.map((g,gi)=>`<h2 class="ksec" style="margin-top:26px">${esc(g[0])}</h2>${g[1]?`<p class="cap" style="text-align:start">${esc(g[1])}</p>`:''}<div class="kgal">${g[2].map(w=>`<figure><img src="${kwT(w[0])}" data-full="${kwSrc(w[0])}" alt="${esc(w[1])}" loading="lazy" data-zoom="full"><figcaption><b>${esc(w[1])}</b>${esc(w[2])}</figcaption></figure>`).join('')}</div>${gi===0?`<p style="margin:10px 0 0">${L('/about/founding',zT('מאחורי הקלעים: סרטוני הדפסת הקיר השמאלי, ינואר 2023 ←','Behind the scenes: printing the left wall, January 2023 ←'),'more')}</p>`:gi===1?`<p style="margin:10px 0 0">${L('/ch/beit-dani',zT('מאחורי הקלעים: עיצוב, הדפסה והתקנה של קיר הכניסה, פברואר 2023 ←','Behind the scenes: designing, printing and installing the entrance wall, February 2023 ←'),'more')}</p>`:''}`).join('')}
  <p class="cap" style="text-align:start">צילום ועיצוב: אמיר חודורוב. החומרים ההיסטוריים באדיבות המשפחות והאוספים.</p></div>`;
 
 /* ===== תערוכות ===== */
