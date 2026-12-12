@@ -383,3 +383,10 @@ footer p{margin:0;font-size:17px;line-height:1.6}
 .whd[open] summary{margin-bottom:4px}
 #wholeness{scroll-margin-top:250px}
 @media(max-width:820px){#wholeness{scroll-margin-top:140px}}
+/* מאחורי הקלעים: סרטוני הכנת הקירות */
+.vcbox{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:22px 0;background:rgba(0,0,0,.015)}
+.vcbox>b{display:block;font-size:17px}.vcbox>p{margin:4px 0 10px}
+.vcprep{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:99px;border:1px dashed currentColor;opacity:.75;margin-bottom:6px}
+.vcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.vcgrid figure{margin:0}.vcgrid video,.vcgrid img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#111;display:block}
+.vcgrid img{cursor:zoom-in}.vcgrid .cap{font-size:12.5px;margin-top:4px}
