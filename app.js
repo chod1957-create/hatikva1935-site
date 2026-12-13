@@ -60,8 +60,8 @@ const VK={
  B08:['שלב 5, בחוץ: סימון הקו על הקיר הכתום','Stage 5, outside: marking the line on the orange wall','10.5.2023'],
  B09:['שלב 5, קיר הכניסה לאצטדיון מותקן','Stage 5, the stadium entrance wall installed','10.5.2023'],
  PA0:['קובץ העיצוב של הקיר: כתבי היד, הדיוקן, בית הכנסת ושלט "אור שלום"','The wall design file: the manuscripts, the portrait, the synagogue and the "Or Shalom" sign','2023'],
- PA1:['יום ההתקנה ברחוב האצ״ל 13: ינון אבדר ז״ל, בנו של הרב, ליד הקיר','Installation day at 13 HaEtzel St.: the late Yinon Avdar, the rabbi\'s son, by the wall','15.8.2023'],
- PA2:['בסיום ההתקנה, מול כתבי היד של הרב','After the installation, in front of the rabbi\'s manuscripts','15.8.2023']};
+ PA1:['יום ההתקנה ברחוב האצ״ל 13: ינון אבדר ז״ל, בנו של הרב (בחולצה הלבנה), ולצידו אמיר חודורוב','Installation day at 13 HaEtzel St.: the late Yinon Avdar, the rabbi\'s son (in the white shirt), with Amir Chodorov','15.8.2023'],
+ PA2:['בסיום ההתקנה: אמיר חודורוב וינון אבדר ז״ל מול כתבי היד של הרב','After the installation: Amir Chodorov and the late Yinon Avdar in front of the rabbi\'s manuscripts','15.8.2023']};
 const VKW={
  left:{t:['מאחורי הקלעים: הדפסת הקיר השמאלי','Behind the scenes: printing the left wall'],
   p:['סרטונים קצרים מבית הדפוס, 23–24 בינואר 2023: הלוחות של הקיר השמאלי באולם הגלגיליות, מעפרה חזה ועד האחים ראובני, יוצאים מההדפסה ועוברים למינציה. הסדר הוא סדר הלוחות בקיר, מימין לשמאל.','Short clips from the print shop, 23–24 January 2023: the panels of the left wall in the roller-skating hall, from Ofra Haza to the Reuveni Brothers, come off the printer and are laminated. They follow the order of the panels on the wall, right to left.'],
