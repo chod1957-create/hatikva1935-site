@@ -393,3 +393,4 @@ footer p{margin:0;font-size:17px;line-height:1.6}
 .erl{list-style:none;margin:6px 0 8px;padding:0}.erl li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--line)}.erl li span{font-size:14px;color:#777}.erl i,.erch i{font-style:normal;font-variant-numeric:tabular-nums;display:inline-block;min-width:4.2em;color:#8a5a2b;font-weight:700}
 .erch{list-style:none;margin:8px 0;padding:0;columns:2 320px;column-gap:28px}.erch li{break-inside:avoid;padding:5px 0;border-bottom:1px solid #eee}.erch li.on{background:#fff6e8}.erch a{text-decoration:none;color:inherit}.erch a:hover{text-decoration:underline}
 .ersoon{display:flex;align-items:center;justify-content:center;color:#ddd}.ersoon p{margin:0;font-size:18px}
+.erfl{margin:18px 0;max-width:720px}.erfl img{width:100%;height:auto;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.15)}.erfl figcaption{font-size:.9em;color:#555;margin-top:6px}
