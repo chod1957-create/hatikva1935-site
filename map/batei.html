@@ -48,7 +48,12 @@ button,.btn{font:inherit;min-height:38px;padding:0 12px;border-radius:999px;bord
 .foot a{color:var(--green)}
 .leg{font-size:13px;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap;align-items:center}.leg .dot{display:inline-grid;width:18px;height:18px;vertical-align:middle;margin-inline-end:4px}
 .emb .back,.emb #h1,.emb #sub{display:none}.emb .wrap{height:calc(100vh - 70px)}
-@media(max-width:860px){.wrap{grid-template-columns:1fr;height:auto}#map{height:62vh}.side{border:0}.top{padding-top:34px}.top p{font-size:14px}.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:0 14px 4px;scrollbar-width:none}.chip{flex:none;min-height:34px;font-size:13px}}
+.leaflet-popup-content{margin:10px 12px;font:14px/1.4 Heebo,Arial,sans-serif;direction:rtl;text-align:right;min-width:200px}
+.leaflet-popup-content h3{margin:0 0 4px;font-size:16px;font-weight:800}
+.leaflet-popup-content .go{margin-top:8px;gap:6px}.leaflet-popup-content .btn{min-height:32px;font-size:13px;padding:0 10px}
+html[dir=ltr] .leaflet-popup-content{direction:ltr;text-align:left}
+@media(max-width:860px){.wrap{grid-template-columns:1fr;height:auto}#map{height:62vh}.side{border:0}.top{padding-top:34px}.top p{font-size:14px}.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:0 14px 4px;scrollbar-width:none}.chip{flex:none;min-height:34px;font-size:13px}.dot{width:19px;height:19px;font-size:8.5px;border-width:1.5px}
+ body.emb{height:100vh;display:flex;flex-direction:column;overflow:hidden}.emb .top{padding:8px 10px;flex:none}.emb .wrap{flex:1;min-height:0;display:block;height:auto}.emb #map{height:100%}.emb .side{display:none}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JZ82B4K4Y7"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
@@ -90,15 +95,17 @@ const nm=p=>p.nm?(T('בית הכנסת ','')+tr(p.nm)+T('',' Synagogue')):T('ב�
 const keys=Object.keys(CAT).filter(c=>P.some(p=>p.c===c));
 let on=null,cur=0;/* on=null: כל העדות */
 const vis=()=>P.map((p,i)=>i).filter(i=>!on||P[i].c===on);
-const map=L.map('map',{zoomControl:true,scrollWheelZoom:true}).setView([32.0508,34.7912],16);
+const map=L.map('map',{zoomControl:true,scrollWheelZoom:true,zoomSnap:0.25}).setView([32.0508,34.7912],16);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
 const dotH=(p,i)=>`<div class="dot${p.nu?' '+p.nu:''}${p.c==='ashkenaz'?' y':''}" data-i="${i}" style="--c:${cc(p.c)};--t:${ct(p.c)}"><span>${p.n}</span></div>`;
-const mk=P.map((p,i)=>L.marker(p.ll,{title:nm(p),icon:L.divIcon({className:'',iconSize:[24,24],iconAnchor:[12,12],html:dotH(p,i)})}).on('click',()=>show(i)));
+const MOB=matchMedia('(max-width:860px)').matches,DS=MOB?19:24;
+const popH=p=>{const ll=p.ll.join(','),c=cc(p.c);return `<h3>${esc(nm(p))}</h3>${p.ad?`<div>${esc(tr(p.ad))}${p.y?' · '+esc(p.y):''}</div>`:''}<div style="margin-top:4px"><span class="tag" style="--c:${c};--t:${ct(p.c)}">${cn(p.c)}</span>${p.c==='teiman'?(p.nu?esc(T(...NU[p.nu])):T('נוסח לא ידוע','Rite unknown')):''}</div>${p.note?`<div class="note">${T('פער בין המקורות: בכרטיס בית הכנסת נכתב „'+esc(p.cm)+'“.','Sources differ: the card says „'+esc(tr(p.cm))+'“.')}</div>`:''}<div class="go"><a class="btn p" href="https://waze.com/ul?ll=${ll}&navigate=yes" target="_blank" rel="noopener">Waze</a>${p.pg||p.ad&&p.n<=20?`<a class="btn" href="${EN?'/en':''}${p.pg||'/batei/'+p.n}" target="_top">${T('לדף בית הכנסת','Synagogue page')}</a>`:''}</div>`};
+const mk=P.map((p,i)=>L.marker(p.ll,{title:nm(p),icon:L.divIcon({className:'',iconSize:[DS,DS],iconAnchor:[DS/2,DS/2],html:dotH(p,i)})}).on('click',()=>{show(i,false);if(MOB)L.popup({offset:[0,-DS/2],autoPanPadding:[20,20],maxWidth:260}).setLatLng(p.ll).setContent(popH(p)).openOn(map)}));
 function draw(){mk.forEach((m,i)=>(!on||P[i].c===on)?m.addTo(map):m.remove());
  $('chips').innerHTML=`<button type="button" class="chip all${on?'':' on'}" data-c="" aria-pressed="${!on}">${T('כל העדות','All communities')} <em>${P.length}</em></button>`+keys.map(c=>`<button type="button" class="chip${on===c?' on':''}" data-c="${c}" aria-pressed="${on===c}" style="--c:${cc(c)}"><i></i>${cn(c)} <em>${P.filter(p=>p.c===c).length}</em></button>`).join('');
  $('list').innerHTML=keys.filter(c=>!on||on===c).map(c=>`<p class="grp" style="--c:${cc(c)}"><i></i>${cn(c)} (${P.filter(p=>p.c===c).length})</p><ul class="list">${P.map((p,i)=>p.c!==c?'':`<li><button type="button" class="stop${i===cur?' on':''}" data-i="${i}" style="--c:${cc(c)}"><span class="num" style="--c:${cc(c)};--t:${ct(c)}">${p.n}</span><span>${p.nm?esc(tr(p.nm)):T('לא מזוהה עדיין','Not yet identified')}</span></button></li>`).join('')}</ul>`).join('');
- const v=vis().map(i=>P[i].ll);map.invalidateSize();if(v.length)map.fitBounds(v,{padding:[45,45],maxZoom:18});}
-addEventListener('load',()=>{map.invalidateSize();const v=vis().map(i=>P[i].ll);if(v.length&&!/^#n\d/.test(location.hash))map.fitBounds(v,{padding:[45,45],maxZoom:18})});
+ const v=vis().map(i=>P[i].ll);map.invalidateSize();if(v.length)map.fitBounds(v,{padding:MOB?[12,12]:[45,45],maxZoom:18});}
+addEventListener('load',()=>{map.invalidateSize();const v=vis().map(i=>P[i].ll);if(v.length&&!/^#n\d/.test(location.hash))map.fitBounds(v,{padding:MOB?[12,12]:[45,45],maxZoom:18})});
 function show(i,pan){cur=i;const p=P[i],c=cc(p.c),ll=p.ll.join(',');
  const meta=[p.ad&&tr(p.ad),p.y].filter(Boolean).map(esc).join(' · ');
  $('card').innerHTML=`${p.im?`<img src="../img/syn/${p.im}_t.jpg" alt="${esc(nm(p))}">`:''}<div class="in"><h2><span class="num" style="--c:${c};--t:${ct(p.c)}">${p.n}</span>${esc(nm(p))}</h2>
@@ -111,8 +118,8 @@ function show(i,pan){cur=i;const p=P[i],c=cc(p.c),ll=p.ll.join(',');
  document.querySelectorAll('.dot[data-i]').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
  document.querySelectorAll('.stop').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
  if(pan!==false)map.panTo(p.ll);try{history.replaceState(null,'','#n'+p.n)}catch(e){}}
-document.addEventListener('click',e=>{const s=e.target.closest('.stop');if(s){show(+s.dataset.i);if(innerWidth<860)$('map').scrollIntoView({behavior:'smooth'});return}
- const ch=e.target.closest('.chip');if(ch){on=ch.dataset.c||null;draw();if(on&&P[cur].c!==on)show(vis()[0],false);else show(cur,false)}});
+document.addEventListener('click',e=>{const s=e.target.closest('.stop');if(s){const i=+s.dataset.i;show(i);if(innerWidth<860){$('map').scrollIntoView({behavior:'smooth'});if(map.getZoom()<17)map.setView(P[i].ll,17);mk[i].fire('click')}return}
+ const ch=e.target.closest('.chip');if(ch){map.closePopup();on=ch.dataset.c||null;draw();if(on&&P[cur].c!==on)show(vis()[0],false);else show(cur,false)}});
 const step=d=>{const v=vis(),k=v.indexOf(cur);show(v[(k+d+v.length)%v.length])};
 $('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
 $('leg').innerHTML=`<b>${T('עולי תימן:','Yemen:')}</b><span><span class="dot s" style="--c:${cc('teiman')}"></span>${T('נוסח שאמי','Shami')}</span><span><span class="dot b" style="--c:${cc('teiman')}"></span>${T('נוסח בלאדי','Baladi')}</span><span><span class="dot" style="--c:${cc('teiman')}"></span>${T('נוסח לא ידוע','Unknown')}</span>`;
