@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שכונת התקווה – מפת בתי הכנסת לפי עדות</title>
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1f4d3c;--or:#ec6a1f;--ink:#1d1a17;--mute:#6b665e;--line:#e4dfd2;--bg:#fbfaf6;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,Arial,sans-serif}
+.top{position:relative;background:var(--green);color:#fff;padding:18px max(3vw,14px) 14px;display:flex;flex-direction:column;gap:10px}
+.top h1{margin:0;font-weight:800;font-size:clamp(22px,3.2vw,36px);line-height:1.1}
+.top p{margin:4px 0 0;opacity:.85}
+.back{position:absolute;top:8px;inset-inline-end:14px;color:#fff;font-weight:700;text-decoration:none;font-size:14px;opacity:.9}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+button,.btn{font:inherit;min-height:38px;padding:0 12px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:600}
+.chip{font-size:14px}.chip i{width:12px;height:12px;border-radius:50%;display:inline-block;background:var(--c);border:1px solid #fff}
+.chip em{font-style:normal;opacity:.75;font-weight:400}
+.chip.on{background:#fff;color:var(--green);border-color:#fff}
+.chip.all{border-style:dashed}
+.wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);height:calc(100vh - 150px);min-height:540px}
+#map{height:100%;width:100%;direction:ltr}
+.side>*{flex:none}.side{overflow:auto;padding:16px;display:flex;flex-direction:column;gap:14px;border-inline-start:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#eee}
+.card .in{padding:14px 16px 16px}
+.card h2{margin:0;font-size:22px;font-weight:800;display:flex;gap:10px;align-items:center;line-height:1.15}
+.num{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:50%;background:var(--c);color:var(--t,#fff);font-weight:800;font-size:13px;flex:none;padding:0 3px}
+.meta{color:var(--mute);margin:6px 0 8px;font-size:15px}
+.tag{display:inline-block;border-radius:999px;padding:1px 10px;font-size:14px;font-weight:600;background:var(--c);color:var(--t,#fff);margin-inline-end:6px}
+.note{font-size:14px;background:#fff7e6;border:1px solid #f1d9a6;border-radius:10px;padding:8px 10px;margin:8px 0}
+.go{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.go .btn{color:var(--ink);font-size:15px}.go .btn.p{background:var(--or);border-color:var(--or);color:#fff}
+.nav{display:flex;gap:8px}.nav button{color:var(--green);flex:1;justify-content:center}
+.grp{font-size:14px;font-weight:700;color:var(--ink);margin:10px 0 4px;display:flex;align-items:center;gap:6px}.grp i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:5px}
+.stop{width:100%;justify-content:flex-start;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:400;min-height:40px;padding:4px 8px;text-align:start;font-size:14px;line-height:1.2}
+.stop.on{border-color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+.dot{width:24px;height:24px;border-radius:50%;background:var(--c);border:2px solid #1b2a44;box-shadow:0 1px 4px rgba(0,0,0,.35);display:grid;place-items:center;color:var(--t,#fff);font:800 10.5px Heebo,sans-serif;position:relative}
+.dot.s{background:linear-gradient(45deg,transparent 43%,rgba(27,42,68,.75) 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,rgba(27,42,68,.75) 43% 57%,transparent 57%),var(--c)}
+.dot.b{box-shadow:inset 0 0 0 3px var(--c),inset 0 0 0 5px #1b2a44,0 1px 4px rgba(0,0,0,.35)}
+.dot span{position:relative;z-index:1;text-shadow:0 0 3px rgba(0,0,0,.6)}
+.dot.y span{text-shadow:none}
+.dot.on{outline:3px solid var(--ink);outline-offset:1px}
+.leaflet-container{font-family:Heebo,Arial,sans-serif}
+.foot{padding:4px 2px 18px;color:var(--mute);font-size:13px}
+.foot a{color:var(--green)}
+.leg{font-size:13px;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap;align-items:center}.leg .dot{display:inline-grid;width:18px;height:18px;vertical-align:middle;margin-inline-end:4px}
+.emb .back,.emb #h1,.emb #sub{display:none}.emb .wrap{height:calc(100vh - 70px)}
+@media(max-width:860px){.wrap{grid-template-columns:1fr;height:auto}#map{height:62vh}.side{border:0}.top{padding-top:34px}.top p{font-size:14px}.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:0 14px 4px;scrollbar-width:none}.chip{flex:none;min-height:34px;font-size:13px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JZ82B4K4Y7"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+var _c;try{_c=localStorage.getItem('ga_consent')}catch(e){}
+gtag('consent','default',{analytics_storage:_c==='0'?'denied':'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+gtag('js',new Date());gtag('config','G-JZ82B4K4Y7',{page_path:'/map/batei'});</script>
+</head>
+<body>
+<header class="top"><a class="back" id="back" href="../batei" target="_top">← לדף בתי הכנסת</a>
+ <div><h1 id="h1">בתי הכנסת של שכונת התקווה לפי עדות</h1><p id="sub">60 בתי כנסת לפי מפות "פריסת בתי הכנסת בהתאם לעדות ישראל". בוחרים עדה כדי לסנן, ולוחצים על נקודה לפרטים.</p></div>
+ <div class="chips" id="chips"></div>
+</header>
+<main class="wrap"><div id="map" role="region" aria-label="מפת בתי הכנסת"></div>
+ <aside class="side"><article class="card" id="card" aria-live="polite"></article>
+  <div class="nav"><button id="prev" type="button">→ הקודם</button><button id="next" type="button">הבא ←</button></div>
+  <div class="leg" id="leg"></div>
+  <div id="list"></div>
+  <div class="foot" id="foot"></div>
+ </aside></main>
+<script src="leaflet/leaflet.js"></script>
+<script>
+{
+const EN=/[?&]lang=en\b/.test(location.search);
+if(EN){document.documentElement.lang='en';document.documentElement.dir='ltr'}
+let D={};if(EN){try{const x=new XMLHttpRequest();x.open('GET','../lang/en.json',false);x.send();D=JSON.parse(x.responseText)}catch(e){}}
+const tr=s=>EN&&s&&D[s]!=null?D[s]:s;
+const T=(he,en)=>EN?en:he;
+/* מקור: 5 מפות "פריסת בתי הכנסת בהתאם לעדות ישראל" (batei/src/*.pdf). מספר = המספור במפות.
+   c = העדה לפי צבע הנקודה במפות; nu = נוסח תימני לפי המקרא (s שאמי, b בלאדי). מיקום: נקודות 1–20 מהכרטיסים באתר; 21–60 נגזרו מהמפה בהתאמה אפינית לנקודות 1–20 (סטייה של עד כ־18 מ'). */
+const P=[{"n":1,"c":"surya","ll":[32.05236,34.79278],"nm":"\"תפארת ישראל\"","ad":"לבלוב 1","y":"1936","cm":"עולי חלב (סוריה) וטורקיה","im":"s01_0"},{"n":2,"c":"ashkenaz","ll":[32.05344,34.79278],"nm":"\"בית יהודה\"","ad":"אחיעזר 2","y":"1935","cm":"עולי ארצות אשכנז","im":"s02_0"},{"n":3,"c":"teiman","ll":[32.05228,34.79307],"nu":"s","nm":"\"אוהל יעקב\"","ad":"יחיעם 23","y":"1935 או 1938","cm":"עולי תימן","im":"s03_0"},{"n":4,"c":"teiman","ll":[32.051,34.79223],"nm":"\"כתר תורה\"","ad":"הונא 18","y":"1940","cm":"עולי תימן","im":"s04_0"},{"n":5,"c":"iraq","ll":[32.04777,34.79321],"nm":"\"אור חיים\" (נוריאל זר)","ad":"יונדב 5","y":"1939–1940","cm":"עולי עיראק","im":"s05_0"},{"n":6,"c":"buchara","ll":[32.04945,34.79153],"nm":"\"חסד ואמת\"","ad":"רוני 22","y":"1940 לערך","cm":"עולי בוכרה","im":"s06_0"},{"n":7,"c":"afgan","ll":[32.05065,34.7931],"nm":"\"אוהל יוסף\"","ad":"שבתאי 30","y":"1941","cm":"עולי אפגניסטאן","im":"s07_0"},{"n":8,"c":"teiman","ll":[32.05071,34.79279],"nu":"s","nm":"\"נצח ישראל\"","ad":"וילון 28","y":"1942","cm":"עולי תימן","im":"s08_0"},{"n":9,"c":"teiman","ll":[32.05324,34.7935],"nu":"s","nm":"\"בית יעקב\"","ad":"ורד 4","y":"1942 לערך","cm":"עולי תימן (עדן)","im":"s09_0"},{"n":10,"c":"paras","ll":[32.04956,34.79293],"nm":"\"עולי משהד\"","ad":"שבתאי 10","y":"1942","cm":"עולי פרס"},{"n":11,"c":"teiman","ll":[32.05228,34.79344],"nu":"b","nm":"\"שבת אחים\"","ad":"ורד 13","y":"ראשית שנות ה 40' של המאה ה 20'","cm":"עולי תימן","im":"s11_0"},{"n":12,"c":"teiman","ll":[32.05269,34.79182],"nu":"s","nm":"\"חבצלת\"","ad":"ותיק 6","y":"שנות ה- 30 המאוחרות","cm":"עולי תימן","im":"s12_0"},{"n":13,"c":"teiman","ll":[32.05289,34.79324],"nu":"s","nm":"\"קרן דוד\"","ad":"יחיעם 11","y":"1943","cm":"עולי תימן","im":"s13_0"},{"n":14,"c":"teiman","ll":[32.04878,34.79348],"nm":"\"רשב\"י שושני\"","ad":"עברי 12","y":"1943","cm":"עולי פרס ובוכרה","im":"s14_0","note":1},{"n":15,"c":"turkia","ll":[32.05298,34.78891],"nm":"\"עולי תורקיה\"","ad":"דורון 9","y":"1944","cm":"במקור עולי טורקיה; כיום כלל עדות המזרח","im":"s15_0"},{"n":16,"c":"teiman","ll":[32.05062,34.79216],"nu":"s","nm":"\"שבת אחים\"","ad":"הונא 8","y":"1944","cm":"עולי תימן","im":"s16_0"},{"n":17,"c":"buchara","ll":[32.05258,34.78706],"nm":"\"שלום הגליל\"","ad":"הברוש 10","y":"שנות ה 40'","cm":"עולי ארצות אשכנז; משנת 1982 עולי בוכרה","im":"s17_0"},{"n":18,"c":"teiman","ll":[32.05056,34.79166],"nm":"\"אגודת אחים\"","ad":"אצ\"ל 46","y":"שנות ה 40' של המאה ה 20'","cm":"עולי תימן","im":"s18_0"},{"n":19,"c":"teiman","ll":[32.05364,34.78696],"nu":"s","nm":"\"נהר שלום\"","ad":"אקליפטוס 7","y":"1945","cm":"עולי תימן","im":"s19_0"},{"n":20,"c":"teiman","ll":[32.05347,34.78882],"nm":"\"חפץ חיים\"","ad":"ברכיה 5","y":"1951","cm":"עולי תימן","im":"s20_0"},{"n":21,"c":"teiman","ll":[32.05161,34.79098],"nu":"s"},{"n":22,"c":"iraq","ll":[32.05286,34.79078],"nm":"שמאי","ad":"המבשר 12","pg":"/ch/batei-knesset"},{"n":23,"c":"teiman","ll":[32.04773,34.79155],"nu":"s"},{"n":24,"c":"surya","ll":[32.04873,34.79324]},{"n":25,"c":"teiman","ll":[32.05037,34.79054]},{"n":26,"c":"teiman","ll":[32.05077,34.78913]},{"n":27,"c":"mitzraim","ll":[32.04744,34.79817]},{"n":28,"c":"teiman","ll":[32.05256,34.79257]},{"n":29,"c":"teiman","ll":[32.05316,34.79149],"nu":"s"},{"n":30,"c":"teiman","ll":[32.05183,34.79281],"nu":"s"},{"n":31,"c":"teiman","ll":[32.05133,34.78772],"nu":"b"},{"n":32,"c":"buchara","ll":[32.05241,34.79201]},{"n":33,"c":"paras","ll":[32.0494,34.78962]},{"n":34,"c":"paras","ll":[32.0499,34.7939]},{"n":35,"c":"surya","ll":[32.05196,34.78859]},{"n":36,"c":"teiman","ll":[32.05192,34.79166]},{"n":37,"c":"teiman","ll":[32.05223,34.79245]},{"n":38,"c":"iraq","ll":[32.05019,34.78959]},{"n":39,"c":"sfaradi","ll":[32.04967,34.79042]},{"n":40,"c":"teiman","ll":[32.05093,34.78907],"nu":"b"},{"n":41,"c":"paras","ll":[32.04785,34.78965]},{"n":42,"c":"paras","ll":[32.05007,34.79711]},{"n":43,"c":"teiman","ll":[32.0537,34.78984]},{"n":44,"c":"teiman","ll":[32.05006,34.79189],"nu":"s"},{"n":45,"c":"teiman","ll":[32.0511,34.79283]},{"n":46,"c":"paras","ll":[32.051,34.79053]},{"n":47,"c":"teiman","ll":[32.04907,34.79469]},{"n":48,"c":"iraq","ll":[32.05325,34.78964]},{"n":49,"c":"teiman","ll":[32.04896,34.78969]},{"n":50,"c":"iraq","ll":[32.04772,34.79624]},{"n":51,"c":"iraq","ll":[32.05202,34.79007]},{"n":52,"c":"iraq","ll":[32.04982,34.79006]},{"n":53,"c":"sfaradi","ll":[32.05163,34.79227]},{"n":54,"c":"paras","ll":[32.05008,34.7898]},{"n":55,"c":"iraq","ll":[32.05362,34.78858]},{"n":56,"c":"teiman","ll":[32.05378,34.78935]},{"n":57,"c":"sfaradi","ll":[32.05095,34.79207]},{"n":58,"c":"sfaradi","ll":[32.05352,34.79301]},{"n":59,"c":"sfaradi","ll":[32.05226,34.79212]},{"n":60,"c":"ashkenaz","ll":[32.05154,34.79137]}];
+const CAT={teiman:['עולי תימן','Yemen','#d1495b'],iraq:['עולי עיראק וכורדיסטאן','Iraq & Kurdistan','#1d5fa8'],paras:['עולי פרס (איראן)','Persia (Iran)','#2e9e5b'],sfaradi:['עדות המזרח / ספרדים','Sephardi / Eastern communities','#5c6b73','#fff','עדות המזרח / ספרדים / ללא שיוך עדתי מוגדר','Sephardi / Eastern / no specific community'],surya:['עולי סוריה','Syria','#e07b00'],turkia:['עולי טורקיה','Turkey','#00a3a3'],buchara:['עולי בוכרה','Bukhara','#7b5cc4'],afgan:['עולי אפגניסטאן','Afghanistan','#a8820a'],mitzraim:['עולי מצרים','Egypt','#a23b72'],ashkenaz:['עולי ארצות אשכנז','Ashkenazi lands','#e6c200','#1d1a17']};
+const SRC={teiman:'map-teiman.pdf',iraq:'map-iraq-kurdistan.pdf',paras:'map-paras.pdf',sfaradi:'map-sfaradim.pdf'};
+const srcOf=c=>'../batei/src/'+(SRC[c]||'map-shear-haedot.pdf');
+const cn=c=>T(CAT[c][0],CAT[c][1]),cnf=c=>CAT[c][4]?T(CAT[c][4],CAT[c][5]):cn(c),cc=c=>CAT[c][2],ct=c=>CAT[c][3]||'#fff';
+const NU={s:['נוסח שאמי','Shami rite'],b:['נוסח בלאדי','Baladi rite']};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nm=p=>p.nm?(T('בית הכנסת ','')+tr(p.nm)+T('',' Synagogue')):T('בית כנסת מס׳ '+p.n,'Synagogue no. '+p.n);
+const keys=Object.keys(CAT).filter(c=>P.some(p=>p.c===c));
+let on=null,cur=0;/* on=null: כל העדות */
+const vis=()=>P.map((p,i)=>i).filter(i=>!on||P[i].c===on);
+const map=L.map('map',{zoomControl:true,scrollWheelZoom:true}).setView([32.0508,34.7912],16);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+const dotH=(p,i)=>`<div class="dot${p.nu?' '+p.nu:''}${p.c==='ashkenaz'?' y':''}" data-i="${i}" style="--c:${cc(p.c)};--t:${ct(p.c)}"><span>${p.n}</span></div>`;
+const mk=P.map((p,i)=>L.marker(p.ll,{title:nm(p),icon:L.divIcon({className:'',iconSize:[24,24],iconAnchor:[12,12],html:dotH(p,i)})}).on('click',()=>show(i)));
+function draw(){mk.forEach((m,i)=>(!on||P[i].c===on)?m.addTo(map):m.remove());
+ $('chips').innerHTML=`<button type="button" class="chip all${on?'':' on'}" data-c="" aria-pressed="${!on}">${T('כל העדות','All communities')} <em>${P.length}</em></button>`+keys.map(c=>`<button type="button" class="chip${on===c?' on':''}" data-c="${c}" aria-pressed="${on===c}" style="--c:${cc(c)}"><i></i>${cn(c)} <em>${P.filter(p=>p.c===c).length}</em></button>`).join('');
+ $('list').innerHTML=keys.filter(c=>!on||on===c).map(c=>`<p class="grp" style="--c:${cc(c)}"><i></i>${cn(c)} (${P.filter(p=>p.c===c).length})</p><ul class="list">${P.map((p,i)=>p.c!==c?'':`<li><button type="button" class="stop${i===cur?' on':''}" data-i="${i}" style="--c:${cc(c)}"><span class="num" style="--c:${cc(c)};--t:${ct(c)}">${p.n}</span><span>${p.nm?esc(tr(p.nm)):T('לא מזוהה עדיין','Not yet identified')}</span></button></li>`).join('')}</ul>`).join('');
+ const v=vis().map(i=>P[i].ll);map.invalidateSize();if(v.length)map.fitBounds(v,{padding:[45,45],maxZoom:18});}
+addEventListener('load',()=>{map.invalidateSize();const v=vis().map(i=>P[i].ll);if(v.length&&!/^#n\d/.test(location.hash))map.fitBounds(v,{padding:[45,45],maxZoom:18})});
+function show(i,pan){cur=i;const p=P[i],c=cc(p.c),ll=p.ll.join(',');
+ const meta=[p.ad&&tr(p.ad),p.y].filter(Boolean).map(esc).join(' · ');
+ $('card').innerHTML=`${p.im?`<img src="../img/syn/${p.im}_t.jpg" alt="${esc(nm(p))}">`:''}<div class="in"><h2><span class="num" style="--c:${c};--t:${ct(p.c)}">${p.n}</span>${esc(nm(p))}</h2>
+ ${meta?`<div class="meta">${meta}</div>`:''}
+ <p><span class="tag" style="--c:${c};--t:${ct(p.c)}">${cnf(p.c)}</span>${p.c==='teiman'?(p.nu?esc(T(...NU[p.nu])):T('נוסח לא ידוע (שאמי/בלאדי)','Rite unknown (Shami/Baladi)')):''}</p>
+ ${p.cm&&!p.note?`<div class="meta">${T('בכרטיס בית הכנסת: ','Synagogue card: ')}${esc(tr(p.cm))}</div>`:''}
+ ${p.note?`<div class="note">${T('פער בין המקורות: במפת העדות בית הכנסת מסומן כבית כנסת של עולי תימן, ובכרטיס בית הכנסת נכתב „'+esc(p.cm)+'“. השאלה בבדיקה.','Sources differ: the community map marks this synagogue as Yemenite, while its card says „'+esc(tr(p.cm))+'“. Under review.')}</div>`:''}
+ ${p.nm?'':`<div class="meta">${T('שם וכתובת עדיין לא תועדו באתר. המיקום והעדה לפי המפה.','Name and address not yet documented on the site. Location and community follow the map.')}</div>`}
+ <div class="go"><a class="btn p" href="https://waze.com/ul?ll=${ll}&navigate=yes" target="_blank" rel="noopener">Waze</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener">Google Maps</a>${p.pg||p.ad&&p.n<=20?`<a class="btn" href="${EN?'/en':''}${p.pg||'/batei/'+p.n}" target="_top">${T('לדף בית הכנסת','Synagogue page')}</a>`:''}<a class="btn" href="${srcOf(p.c)}" target="_blank" rel="noopener">${T('מקור: המפה','Source map')}</a></div></div>`;
+ document.querySelectorAll('.dot[data-i]').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
+ document.querySelectorAll('.stop').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
+ if(pan!==false)map.panTo(p.ll);try{history.replaceState(null,'','#n'+p.n)}catch(e){}}
+document.addEventListener('click',e=>{const s=e.target.closest('.stop');if(s){show(+s.dataset.i);if(innerWidth<860)$('map').scrollIntoView({behavior:'smooth'});return}
+ const ch=e.target.closest('.chip');if(ch){on=ch.dataset.c||null;draw();if(on&&P[cur].c!==on)show(vis()[0],false);else show(cur,false)}});
+const step=d=>{const v=vis(),k=v.indexOf(cur);show(v[(k+d+v.length)%v.length])};
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
+$('leg').innerHTML=`<b>${T('עולי תימן:','Yemen:')}</b><span><span class="dot s" style="--c:${cc('teiman')}"></span>${T('נוסח שאמי','Shami')}</span><span><span class="dot b" style="--c:${cc('teiman')}"></span>${T('נוסח בלאדי','Baladi')}</span><span><span class="dot" style="--c:${cc('teiman')}"></span>${T('נוסח לא ידוע','Unknown')}</span>`;
+$('foot').innerHTML=T(`<b>מקורות.</b> המספור, המיקום והשיוך העדתי לקוחים מחמש מפות „פריסת בתי הכנסת בהתאם לעדות ישראל“, שהכינו במשרד למורשת שחר פוני ומשה שפירא יחד עם אמיר חודורוב: <a href="../batei/src/map-teiman.pdf" target="_blank">עולי תימן</a> · <a href="../batei/src/map-iraq-kurdistan.pdf" target="_blank">עולי עיראק וכורדיסטאן</a> · <a href="../batei/src/map-paras.pdf" target="_blank">עולי פרס</a> · <a href="../batei/src/map-sfaradim.pdf" target="_blank">עדות המזרח/ספרדים</a> · <a href="../batei/src/map-shear-haedot.pdf" target="_blank">שאר העדות</a>. השמות, הכתובות והפרטים של בתי כנסת 1–20 לקוחים מכרטיסי בתי הכנסת באתר: החומרים, המחקר והצילומים של אמיר חודורוב, שהורחבו על ידי המשרד למורשת בהובלת שחר פוני ומשה שפירא. את מיקומי 21–60 העברנו מהמפה לקואורדינטות לפי נקודות 1–20 (דיוק של כעשרים מטר).`,
+ `<b>Sources.</b> Numbering, locations and community follow five maps, “Distribution of synagogues by community”, prepared at the Ministry of Heritage by Shahar Poni and Moshe Shapira together with Amir Chodorov: <a href="../batei/src/map-teiman.pdf" target="_blank">Yemen</a> · <a href="../batei/src/map-iraq-kurdistan.pdf" target="_blank">Iraq & Kurdistan</a> · <a href="../batei/src/map-paras.pdf" target="_blank">Persia</a> · <a href="../batei/src/map-sfaradim.pdf" target="_blank">Sephardi/Eastern</a> · <a href="../batei/src/map-shear-haedot.pdf" target="_blank">other communities</a>. Names, addresses and details of synagogues 1–20 come from the synagogue cards on this site. Locations of 21–60 were transferred from the map using points 1–20 (accuracy about 20 m).`);
+if(window.top!==window){document.body.classList.add('emb')}
+if(EN){$('h1').textContent='Hatikva synagogues by community';$('sub').textContent='60 synagogues, from the maps “Distribution of synagogues by community”. Pick a community to filter, click a point for details.';$('back').textContent='← Synagogues page';$('back').href='../en/batei';$('prev').textContent='← Previous';$('next').textContent='Next →';document.title='Hatikva Neighborhood – Synagogues by Community'}
+const h=location.hash.match(/^#n(\d+)$/),hi=h?P.findIndex(p=>p.n===+h[1]):-1;
+const q=location.search.match(/[?&]c=(\w+)/);if(q&&CAT[q[1]])on=q[1];
+draw();show(hi>=0?hi:vis()[0],hi>=0);if(hi>=0)map.setView(P[hi].ll,18);
+}
+</script>
+</body>
+</html>
