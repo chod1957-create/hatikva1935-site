@@ -13,10 +13,14 @@ body{margin:0;font-family:"Assistant","Segoe UI",Arial,sans-serif;background:var
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;padding:12px 18px 18px}
 @media (max-width:820px){.wrap{grid-template-columns:1fr;padding:8px 10px 14px}}
 .mapbox{background:var(--land);border-radius:10px;border:1px solid var(--line);overflow:hidden}
-svg{display:block;width:100%;height:auto;max-height:calc(100vh - 170px);min-height:240px}
+svg{display:block;width:100%;height:auto;max-height:calc(100vh - 215px);min-height:240px}
 .ctrl{display:flex;align-items:center;gap:10px;padding:10px 2px}
 .year{font-size:30px;font-weight:700;min-width:84px;text-align:center}
 input[type=range]{flex:1;accent-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 2px 6px}
+.chips button{font-size:14px;padding:3px 10px;border-radius:14px}
+.chips button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+button:disabled{opacity:.35;cursor:default}
 button{font:inherit;padding:5px 11px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .panel h2{font-size:19px;margin:4px 0 6px}
 .panel p{font-size:15px;line-height:1.55;margin:0 0 8px}
@@ -35,7 +39,8 @@ text{font-family:inherit;paint-order:stroke;stroke:var(--land);stroke-width:.9px
 <div class="wrap">
  <div>
   <div class="mapbox"><svg id="m" viewBox="40 8 104 114" aria-label="map"></svg></div>
-  <div class="ctrl"><button id="pl">▶</button><input id="r" type="range" min="0" max="0" value="0"><div class="year" id="yr"></div></div>
+  <div class="ctrl"><button id="pv" aria-label="prev">→</button><button id="pl">▶</button><button id="nx" aria-label="next">←</button><input id="r" type="range" min="0" max="0" value="0"><div class="year" id="yr"></div></div>
+  <div class="chips" id="ch"></div>
  </div>
  <div class="panel">
   <span class="tag" id="tg"></span>
@@ -115,15 +120,26 @@ function draw(i){
  if(s.south)lab(62,116,s.south===1?T('חצי דרומי (שחזור סכמטי)','Southern half (schematic)'):T('החצי שלא נבנה','The half never built'),s.south===1?gold:css('--quiet'),3.4);
  if(s.st)lab(108,118,T('התחנה המרכזית החדשה','New Central Bus Station'),red,3.2);
  document.getElementById('yr').textContent=s.y;
+ document.querySelectorAll('#ch button').forEach((b,j)=>b.classList.toggle('on',j===i));
+ document.getElementById('pv').disabled=i===0;document.getElementById('nx').disabled=i===ST.length-1;
  const tg=document.getElementById('tg');const per=s.s.length>0;tg.className='tag '+(per?'p':'s');tg.textContent=per?T('מקור מהתקופה','Period source'):T('מקור משני: מחקר מאוחר, טרם אומת בעיתונות התקופה','Secondary source: later research, not yet checked in period press');
  document.getElementById('h').textContent=s.h;document.getElementById('t').textContent=s.t;
  document.getElementById('s').innerHTML=s.s.map(([p,l])=>`<a href="${NLI(p)}" target="_blank" rel="noopener">${l}</a>`).join(' · ');
 }
 document.getElementById('lg').innerHTML=[['--gold','',T('התכנית','The plan')],['--built','',T('נבנה','Built')],['--quiet','dashed',T('החצי הדרומי שלא נבנה (סכמטי)','Unbuilt southern half (schematic)')],['--lost','',T('התחנה המרכזית החדשה','New Central Bus Station')]].map(([c,d,t])=>`<div><i style="border-top-color:var(${c});border-top-style:${d||'solid'}"></i>${t}</div>`).join('');
 document.getElementById('wn').textContent=T('החצי הדרומי מצויר כתמונת מראה של החצי הצפוני סביב לוינסקי, ולא לפי השרטוט המקורי של טישלר. נעדכן כשתימצא סריקה של התכנית.','The southern half is drawn as a mirror image of the northern half around Levinsky, not from Tischler’s original drawing. It will be updated when a scan of the plan is found.');
-const r=document.getElementById('r');r.max=ST.length-1;r.oninput=()=>draw(+r.value);
+const r=document.getElementById('r');r.max=ST.length-1;
 let tm=null;const pl=document.getElementById('pl');
-pl.onclick=()=>{if(tm){clearInterval(tm);tm=null;pl.textContent='▶';return}pl.textContent='❚❚';if(+r.value>=ST.length-1)r.value=0;draw(+r.value);tm=setInterval(()=>{if(+r.value>=ST.length-1){clearInterval(tm);tm=null;pl.textContent='▶';return}r.value=+r.value+1;draw(+r.value)},2600)};
+const stop=()=>{if(tm){clearInterval(tm);tm=null;pl.textContent='▶'}};
+const go=i=>{i=Math.max(0,Math.min(ST.length-1,i));r.value=i;draw(i)};
+r.oninput=()=>{stop();draw(+r.value)};
+if(LEN){document.getElementById('pv').textContent='←';document.getElementById('nx').textContent='→'}
+document.getElementById('pv').onclick=()=>{stop();go(+r.value-1)};
+document.getElementById('nx').onclick=()=>{stop();go(+r.value+1)};
+document.getElementById('ch').innerHTML=ST.map((x,j)=>`<button data-i="${j}">${x.y}</button>`).join('');
+document.querySelectorAll('#ch button').forEach(b=>b.onclick=()=>{stop();go(+b.dataset.i)});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const f=LEN?'ArrowRight':'ArrowLeft',bk=LEN?'ArrowLeft':'ArrowRight';if(e.key===f){stop();go(+r.value+1)}else if(e.key===bk){stop();go(+r.value-1)}else if(e.key===' '){e.preventDefault();pl.click()}});
+pl.onclick=()=>{if(tm){stop();return}pl.textContent='❚❚';if(+r.value>=ST.length-1)go(0);else draw(+r.value);tm=setInterval(()=>{if(+r.value>=ST.length-1){stop();return}go(+r.value+1)},2600)};
 draw(0);
 </script>
 </body>
