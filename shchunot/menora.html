@@ -6,14 +6,15 @@
 <title>תכנית המנורה של נווה שאנן · מפה לפי שנים</title>
 <meta name="robots" content="noindex">
 <style>
-:root{--bg:#f6f4ef;--ink:#1f2328;--quiet:#5d6470;--land:#efe9dc;--line:#b9b19c;--gold:#b8860b;--built:#2b5c8a;--lost:#b4472e;--ctx:#c9c2b2}
-@media (prefers-color-scheme:dark){:root{--bg:#16181c;--ink:#e8e6e1;--quiet:#a3a8b0;--land:#24262b;--line:#5b5f66;--gold:#e0b44a;--built:#6fa3d6;--lost:#e0745a;--ctx:#454850}}
+:root{--bg:#f6f4ef;--ink:#1f2328;--quiet:#5d6470;--land:#efe9dc;--line:#b9b19c;--gold:#e0a106;--built:#1f5fa0;--lost:#c0392b;--ctx:#9a927f}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--ink:#e8e6e1;--quiet:#a3a8b0;--land:#24262b;--line:#5b5f66;--built:#6fa3d6;--ctx:#7c7f86}}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Assistant","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;padding:12px 18px 18px}
 @media (max-width:820px){.wrap{grid-template-columns:1fr;padding:8px 10px 14px}}
-.mapbox{background:var(--land);border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.mapbox{background:#efe8d0;border-radius:10px;border:1px solid var(--line);overflow:hidden;position:relative}
 svg{display:block;width:100%;height:auto;max-height:calc(100vh - 215px);min-height:240px}
+.tog{position:absolute;top:8px;inset-inline-start:8px;font-size:13px;background:#fffdf6e6;color:#1f2328}
 .ctrl{display:flex;align-items:center;gap:10px;padding:10px 2px}
 .year{font-size:30px;font-weight:700;min-width:84px;text-align:center}
 input[type=range]{flex:1;accent-color:var(--gold)}
@@ -25,20 +26,20 @@ button{font:inherit;padding:5px 11px;border-radius:8px;border:1px solid var(--li
 .panel h2{font-size:19px;margin:4px 0 6px}
 .panel p{font-size:15px;line-height:1.55;margin:0 0 8px}
 .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;margin-bottom:6px}
-.tag.p{background:#2b5c8a22;color:var(--built);border:1px solid var(--built)}
+.tag.p{background:#1f5fa022;color:var(--built);border:1px solid var(--built)}
 .tag.s{background:#88888822;color:var(--quiet);border:1px dashed var(--quiet)}
 .src{font-size:13px;color:var(--quiet)}
 .src a{color:var(--built)}
 .leg{font-size:13px;color:var(--quiet);margin-top:10px;line-height:1.7}
 .leg i{display:inline-block;width:26px;height:0;border-top:3px solid;vertical-align:middle;margin-inline-end:6px}
 .warn{font-size:12.5px;color:var(--quiet);border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
-text{font-family:inherit;paint-order:stroke;stroke:var(--land);stroke-width:.9px;stroke-linejoin:round}
+svg text{font-family:inherit;font-weight:700;paint-order:stroke;stroke:#fffdf6;stroke-width:.55px;stroke-linejoin:round}
 </style>
 </head>
 <body>
 <div class="wrap">
  <div>
-  <div class="mapbox"><svg id="m" viewBox="40 8 104 114" aria-label="map"></svg></div>
+  <div class="mapbox"><svg id="m" viewBox="40 32 84 65" aria-label="map"></svg><button class="tog" id="tg1"></button></div>
   <div class="ctrl"><button id="pv" aria-label="prev">→</button><button id="pl">▶</button><button id="nx" aria-label="next">←</button><input id="r" type="range" min="0" max="0" value="0"><div class="year" id="yr"></div></div>
   <div class="chips" id="ch"></div>
  </div>
@@ -52,82 +53,89 @@ text{font-family:inherit;paint-order:stroke;stroke:var(--land);stroke-width:.9px
  </div>
 </div>
 <script>
-const G={"ctx": {"rp": "M135 52L133 52M122 56L121 57L111 61L105 64L98 67L91 70M132 52L129 53M129 53L128 54M128 54L126 55M126 55L122 56", "hz": "M74 54L70 61L69 62M68 68L70 63L71 61L75 55M76 50L74 54M58 88L61 82L64 75M53 98L55 94L58 88M59 81L63 75M57 87L55 91L53 94L50 101M52 101L53 98M66 68L63 74M75 55L78 50M78 50L79 47M78 46L77 48L76 50M69 63L67 67L66 68M59 81L57 87M53 98L51 101M66 72L67 69L68 68M64 75L66 72", "chl": "M55 45L56 41L57 40M53 52L55 46M51 60L53 52", "tz": "M136 43L133 43L131 42L128 42L127 41L125 41L122 39L121 38L119 37L116 34L115 33", "stz": "M136 43L134 43L132 42L128 41L126 40L125 41L124 40L122 40L121 41L120 42", "msl": "M112 114L111 119L111 121L111 124L111 133L111 138L110 139L110 142L109 145L108 148L107 158L106 167L105 174L105 176L104 179L104 181L103 182L103 184L102 185", "gol": "M135 158L134 157L132 157L130 157L129 156L127 156L126 155L124 151L123 148L121 144L120 139L120 134L120 130L120 119L121 107L122 106", "sal": "M84 43L85 42L87 40M78 50L79 49L80 48L81 47L83 46L84 44M87 40L89 37", "lish": "M91 70L88 72L87 73L86 74L85 75L84 76", "mat": "M63 74L64 75M49 66L62 74M64 75L67 76L69 77L72 78L75 79", "ako": "M57 40L58 41L59 43L60 44L62 45L64 47L66 47L69 48L75 49M75 49L76 50", "shom": "M79 46L78 45L73 42M73 42L68 39M73 42L77 45L78 46M65 37L66 39M67 39L68 40L73 42", "lev2": "M118 94L122 82L123 75L125 68L128 59L128 57M112 114L113 113L114 112L115 111L115 109L116 106L116 104M117 103L118 96M118 95L116 102M116 102L116 104L114 109L114 111L113 112L112 113M116 104L117 103M132 54L134 54M128 56L129 55M129 55L130 54M130 54L132 54M119 95L118 94M118 96L119 95", "shz": "M72 100L80 100L82 100L84 101L85 103M55 94L59 96L67 98L72 100", "kong": "M82 94L79 93L77 93L75 93L73 93L71 93L68 92L64 90L61 89L58 88M58 88L57 87M53 85L44 80L38 77L30 73M57 87L53 85", "bb": "M106 42L111 37M106 42L102 47L97 52L92 58L89 60L87 63", "shar": "M90 13L89 14L85 18L84 19L82 22L80 25L78 31L75 37L73 42", "gra": "M122 56L118 53L106 42L96 32L95 31L94 30", "aked": "M75 148L76 142L78 136L80 130L81 128L82 126L83 124L84 122L84 118L84 116L84 113L84 110"}, "streets": {"ns": "M101 85L101 83L102 80L101 78L101 75L100 73L99 71L98 68L98 66L97 65L95 62L94 61L93 59L92 58L90 56L87 54L86 53L81 50L80 48", "gdud": "M93 82L94 81L94 79L94 77L91 70M55 45L73 54M91 70L90 68L89 66L88 64L87 63L85 62L83 60L82 59L81 58L79 57L76 56L75 55M46 40L55 45", "yesod": "M97 52L100 57L105 64L106 73L107 75L107 77L107 79L107 82L106 84L106 86L105 87M84 43L89 47L94 50L97 52", "eiger": "M112 66L112 73M112 66L111 62L107 54L102 47", "lev": "M117 93L105 87M105 88L113 92M66 68L68 68M68 68L69 69L84 77L93 82L105 88M51 60L63 66L66 67M105 87L101 85L94 81M113 92L118 95"}, "mirror": {"ns": "M101 86L99 87L97 89L95 90L92 92L90 92L88 92L85 93L83 94L82 94L78 94L77 94L75 94L73 94L71 94L67 92L66 92L60 90L58 90", "gdud": "M94 81L93 82L92 84L90 85L83 86M41 71L59 81M83 86L80 87L78 87L76 87L75 87L73 86L70 86L68 85L67 85L65 84L62 82L61 82M32 67L41 71", "yesod": "M71 102L77 101L86 101L94 97L96 96L98 95L99 94L102 92L103 90L104 89L105 88M57 96L63 98L68 100L71 102", "eiger": "M91 106L97 102M91 106L88 107L79 109L70 109"}, "station": "M76 92L80 80L82 79L95 84L101 87L102 89L99 95L96 112L90 111L93 97Z"};
+const G={"ctx": {"rp": "M135 52L133 52M122 56L121 57L111 61L105 64L98 67L91 70M132 52L129 53M129 53L128 54M128 54L126 55M126 55L122 56", "hz": "M74 54L70 61L69 62M68 68L70 63L71 61L75 55M76 50L74 54M58 88L61 82L64 75M53 98L55 94L58 88M59 81L63 75M57 87L55 91L53 94L50 101M52 101L53 98M66 68L63 74M75 55L78 50M78 50L79 47M78 46L77 48L76 50M69 63L67 67L66 68M59 81L57 87M53 98L51 101M66 72L67 69L68 68M64 75L66 72", "chl": "M55 45L56 41L57 40M53 52L55 46M51 60L53 52", "tz": "M136 43L133 43L131 42L128 42L127 41L125 41L122 39L121 38L119 37L116 34L115 33", "stz": "M136 43L134 43L132 42L128 41L126 40L125 41L124 40L122 40L121 41L120 42", "msl": "M112 114L111 119L111 121L111 124L111 133L111 138L110 139L110 142L109 145L108 148L107 158L106 167L105 174L105 176L104 179L104 181L103 182L103 184L102 185", "gol": "M135 158L134 157L132 157L130 157L129 156L127 156L126 155L124 151L123 148L121 144L120 139L120 134L120 130L120 119L121 107L122 106", "sal": "M84 43L85 42L87 40M78 50L79 49L80 48L81 47L83 46L84 44M87 40L89 37", "lish": "M91 70L88 72L87 73L86 74L85 75L84 76", "mat": "M63 74L64 75M49 66L62 74M64 75L67 76L69 77L72 78L75 79", "ako": "M57 40L58 41L59 43L60 44L62 45L64 47L66 47L69 48L75 49M75 49L76 50", "shom": "M79 46L78 45L73 42M73 42L68 39M73 42L77 45L78 46M65 37L66 39M67 39L68 40L73 42", "lev2": "M118 94L122 82L123 75L125 68L128 59L128 57M112 114L113 113L114 112L115 111L115 109L116 106L116 104M117 103L118 96M118 95L116 102M116 102L116 104L114 109L114 111L113 112L112 113M116 104L117 103M132 54L134 54M128 56L129 55M129 55L130 54M130 54L132 54M119 95L118 94M118 96L119 95", "shz": "M72 100L80 100L82 100L84 101L85 103M55 94L59 96L67 98L72 100", "kong": "M82 94L79 93L77 93L75 93L73 93L71 93L68 92L64 90L61 89L58 88M58 88L57 87M53 85L44 80L38 77L30 73M57 87L53 85", "bb": "M106 42L111 37M106 42L102 47L97 52L92 58L89 60L87 63", "shar": "M90 13L89 14L85 18L84 19L82 22L80 25L78 31L75 37L73 42", "gra": "M122 56L118 53L106 42L96 32L95 31L94 30", "aked": "M75 148L76 142L78 136L80 130L81 128L82 126L83 124L84 122L84 118L84 116L84 113L84 110"}, "arms": {"gdud": "M93 82L94 81L94 79L94 77L91 70M55 45L73 54M91 70L90 68L89 66L88 64L87 63L85 62L83 60L82 59L81 58L79 57L76 56L75 55M46 40L55 45", "ns": "M101 85L101 83L102 80L101 78L101 75L100 73L99 71L98 68L98 66L97 65L95 62L94 61L93 59L92 58L90 56L87 54L86 53L81 50L80 48", "yesod": "M97 52L100 57L105 64L106 73L107 75L107 77L107 79L107 82L106 84L106 86L105 87M84 43L89 47L94 50L97 52"}, "eiger": "M112 66L112 73M112 66L111 62L107 54L102 47", "lev": "M117 93L105 87M105 88L113 92M66 68L68 68M68 68L69 69L84 77L93 82L105 88M51 60L63 66L66 67M105 87L101 85L94 81M113 92L118 95", "south": {"C1": "M93.5 80.9L91.5 81.2L88.1 81.8L83.1 82.5L79.1 82.6L74.7 82.1L73.3 81.7L67.7 79.0L61.9 76.1L58.7 74.5", "C2": "M99.8 85.8L97.7 86.5L91.9 87.9L88.5 88.7L83.5 89.5L79.5 89.5L71.7 88.9L70.9 88.2L64.3 84.7L56.7 80.8", "C3": "M104.9 87.1L103.5 88.5L101.7 90.7L99.7 93.5L97.8 95.5L95.0 95.7L88.8 96.3L83.7 96.9L78.7 96.8L71.0 96.1"}, "station": "M76 92L80 80L82 79L95 84L101 87L102 89L99 95L96 112L90 111L93 97Z", "lp": {"gdud": "M46 40L55 45L73 54L79 57L83 60L87 63L89 66L91 70L94 77L93 82", "ns": "M80 48L86 53L90 56L93 59L95 62L98 66L99 71L101 75L102 80L101 85", "yesod": "M84 43L89 47L94 50L97 52L100 57L105 64L106 73L107 79L105 87", "eiger": "M102 47L107 54L111 62L112 73", "lev": "M51 60L66 67L84 77L105 88L118 95"}, "mat": [0.055251, 0.005807, -0.005807, 0.055251, 39.094445, 22.041471]};
 const LEN=new URLSearchParams(location.search).get('lang')==='en';
 if(LEN){document.documentElement.lang='en';document.documentElement.dir='ltr';document.title="Neve Sha'anan menorah plan · map by year"}
 const T=(he,en)=>LEN?en:he;
-const NLI=p=>'https://www.nli.org.il/he/newspapers/'+p;
-const ARMS=['ns','gdud','yesod','eiger'];
-const NAMES={ns:T('נווה שאנן',"Neve Sha'anan"),gdud:T('הגדוד העברי','HaGdud HaIvri'),yesod:T('יסוד המעלה','Yesod HaMa’ala'),eiger:T('אייגר','Eiger'),lev:T('לוינסקי','Levinsky'),hz:T('שד׳ הר ציון','Har Zion Blvd'),sal:T('סלומון','Salomon')};
-// state per stage: plan (0 none,1 full gold), built (northern arms real), south: 'plan'|'unbuilt'|'cut', station: bool
+const NLI=p=>p[0]==='/'?(LEN?'/en':'')+p:'https://www.nli.org.il/he/newspapers/'+p;
+const DOC=['/doc/d198',T('מפת תל־אביב וסביבותיה, 1923','Tel-Aviv and surroundings map, 1923')];
+// m: opacity of the 1923 map; plan: draw the planned menorah in gold; south: 1 planned, 2 unbuilt, 3 lost; built: northern arms as built; st: station 0/1 built/2 planned; names: street names
 const ST=[
- {y:'1921',p:1,plan:0,built:0,south:0,st:0,
+ {y:'1921',m:.55,plan:0,built:0,south:0,st:0,names:0,
   h:T('קניית הקרקע','Buying the land'),
-  t:T('אגודת "נווה שאנן" קונה כ־260 דונם מ־17 מוכרים, ויש לה יותר מ־400 חברים. הרחובות עוד לא קיימים: על המפה רק רשת הרחובות של היום, לשם התמצאות.','The Neve Sha’anan association buys about 260 dunam from 17 sellers and has over 400 members. No streets exist yet: the map shows today’s streets only for orientation.'),
+  t:T('אגודת "נווה שאנן" קונה כ־260 דונם מ־17 מוכרים, ויש לה יותר מ־400 חברים. ברקע: מפת 1923, שבה האדמה כבר מחולקת למגרשים.','The Neve Sha’anan association buys about 260 dunam from 17 sellers and has over 400 members. In the background: the 1923 map, where the land is already divided into plots.'),
   s:[['dhy/1921/12/16/01/article/7',T('"דואר היום", 16.12.1921','Doar Hayom, 16.12.1921')]]},
- {y:'1923',p:0,plan:1,built:0,south:1,st:0,
-  h:T('תכנית המנורה','The menorah plan'),
-  t:T('לפי המסופר, תכנית של יוסף טישלר זכתה בתחרות: הרחובות מתעקלים סביב רחוב מרכזי (לוינסקי של היום) כמו קני מנורה. בזהב: החצי הצפוני כפי שנבנה, והחצי הדרומי כשחזור סכמטי (תמונת מראה), לא לפי שרטוט מקורי.','According to later accounts, a plan by Yosef Tischler won a competition: the streets curve around a central street (today’s Levinsky) like the branches of a menorah. In gold: the northern half as built, and the southern half as a schematic mirror image, not from an original drawing.'),
-  s:[]},
- {y:'1925',p:1,plan:0,built:1,south:1,st:0,
+ {y:'1923',m:1,plan:1,built:0,south:1,st:0,names:0,
+  h:T('תכנית המנורה על מפת 1923','The menorah plan on the 1923 map'),
+  t:T('במפת "תל־אביב וסביבותיה" בקנה מידה 1:5000, שסידר האדריכל י. שינפלד ב־1923, מסומנת נווה שאנן (XXVI). הרחובות שלה מתוכננים בצורת מנורה: רחוב ישר במרכז, לוינסקי של היום, ושלוש קשתות שחוצות אותו ונמשכות משני צדיו. בזהב: התוואי כפי שהוא מופיע במפה. לפי המחקר המאוחר, את התכנית תכנן יוסף טישלר (מקור משני).','On the 1:5,000 map “Tel-Aviv and surroundings”, compiled by architect Y. Schoenfeld in 1923, Neve Sha’anan is marked XXVI. Its streets are planned in the shape of a menorah: a straight central street, today’s Levinsky, and three arcs that cross it and continue on both sides. In gold: the route as it appears on the map. According to later research, the plan was designed by Yosef Tischler (secondary source).'),
+  s:[DOC]},
+ {y:'1925',m:.8,plan:1,built:0,south:1,st:0,names:0,
   h:T('"עיר גנים" סביב תל אביב','A “garden city” around Tel Aviv'),
-  t:T('האדריכל אלכסנדר לוי כותב שתל אביב יכולה ליצור סביבה ערי גנים, ומונה את נווה שאנן ביניהן. כאן רואים את רוח התכנון בתקופה, לא את המנורה עצמה.','Architect Alexander Levy writes that Tel Aviv can create garden cities around it and lists Neve Sha’anan among them. This shows the planning spirit of the time, not the menorah itself.'),
+  t:T('האדריכל אלכסנדר לוי כותב שתל אביב יכולה ליצור סביבה ערי גנים, ומונה את נווה שאנן ביניהן. כאן רואים את רוח התכנון בתקופה.','Architect Alexander Levy writes that Tel Aviv can create garden cities around it and lists Neve Sha’anan among them. This shows the planning spirit of the time.'),
   s:[['misharvetaasiyah/1925/02/15/01/article/17',T('"מסחר ותעשיה", 15.2.1925','Mishar veTaasiya, 15.2.1925')]]},
- {y:'1930',p:0,plan:0,built:1,south:2,st:0,
+ {y:'1930',m:.45,plan:0,built:1,south:2,st:0,names:0,sec:1,
   h:T('רק החצי הצפוני נבנה','Only the northern half is built'),
-  t:T('לפי המחקר המאוחר, המייסדים לא הצליחו לקנות את כל הקרקע: האדמות שמדרום ללוינסקי נשארו פרדסים בתחום יפו, וקני המנורה נבנו רק מצפון לרחוב.','According to later research, the founders could not buy all the land: the land south of Levinsky stayed orchards within Jaffa’s area, and the branches were built only north of the street.'),
+  t:T('לפי המחקר המאוחר, המייסדים לא הצליחו לקנות את כל הקרקע: האדמות שמדרום ללוינסקי נשארו פרדסים בתחום יפו, וקשתות המנורה נבנו רק מצפון לרחוב.','According to later research, the founders could not buy all the land: the land south of Levinsky stayed orchards within Jaffa’s area, and the arcs were built only north of the street.'),
   s:[]},
- {y:'1948',p:1,plan:0,built:1,south:2,st:0,
+ {y:'1948',m:.45,plan:0,built:1,south:2,st:0,names:0,
   h:T('הסיפוח לתל אביב','Annexation to Tel Aviv'),
   t:T('השטח שמדרום לשכונה מסופח לתל אביב: העירייה גדלה מ־19,000 ל־26,600 דונם. החצי הדרומי של המנורה עדיין לא נבנה.','The area south of the neighborhood is annexed to Tel Aviv: the city grows from 19,000 to 26,600 dunam. The southern half of the menorah is still not built.'),
   s:[['dav/1948/12/13/01/article/5',T('"דבר", 13.12.1948','Davar, 13.12.1948')]]},
- {y:'1949',p:0,plan:1,built:1,south:1,st:0,
+ {y:'1949',m:.45,plan:1,built:1,south:1,st:0,names:0,sec:1,
   h:T('המנורה על מפת העירייה','The menorah on the city map'),
   t:T('לפי המחקר, מפת עיריית תל אביב משנת 1949 עוד מציירת את המנורה המלאה, כאילו החצי הדרומי עתיד להיבנות.','According to research, the 1949 Tel Aviv municipal map still draws the full menorah, as if the southern half were still to be built.'),
   s:[]},
- {y:'1963',p:0,plan:0,built:1,south:2,st:2,
+ {y:'1963',m:.35,plan:0,built:1,south:2,st:2,names:0,sec:1,
   h:T('תכנית התחנה המרכזית החדשה','The New Central Bus Station plan'),
   t:T('לפי המחקר, היזם אריה פילץ מציע להקים על האדמות שמדרום ללוינסקי תחנה מרכזית חדשה. בקו מקווקו: מקום התחנה כפי שנבנתה לבסוף.','According to research, developer Arie Piltz proposes a new central bus station on the land south of Levinsky. Dashed: where the station was finally built.'),
   s:[]},
- {y:'1993',p:0,plan:0,built:1,south:3,st:1,
+ {y:'1993',m:.35,plan:0,built:1,south:3,st:1,names:0,sec:1,
   h:T('התחנה נפתחת','The station opens'),
   t:T('התחנה המרכזית החדשה נפתחת ותופסת את לב החצי הדרומי של המנורה. מכאן כבר אי אפשר להשלים את התכנית.','The New Central Bus Station opens and takes the heart of the menorah’s southern half. From now on the plan cannot be completed.'),
   s:[]},
- {y:T('היום','Today'),p:0,plan:0,built:1,south:3,st:1,
+ {y:T('היום','Today'),m:.3,plan:0,built:1,south:3,st:1,names:1,
   h:T('מה נשאר','What remains'),
-  t:T('ארבעה רחובות מעוקלים משמרים את חצי המנורה: נווה שאנן, הגדוד העברי, יסוד המעלה ואייגר, סביב לוינסקי. התוואי על המפה הוא של OpenStreetMap.','Four curved streets keep half of the menorah: Neve Sha’anan, HaGdud HaIvri, Yesod HaMa’ala and Eiger, around Levinsky. The street lines are from OpenStreetMap.'),
-  s:[]}
+  t:T('שלוש קשתות המנורה הצפוניות קיימות עד היום: הגדוד העברי, נווה שאנן ויסוד המעלה, סביב לוינסקי, שהיה השמש, הקנה המרכזי. אייגר היא קשת רביעית, שבמפת 1923 אינה חוצה את לוינסקי. תוואי הרחובות של היום לקוח מ־OpenStreetMap.','The three northern arcs of the menorah still exist: HaGdud HaIvri, Neve Sha’anan and Yesod HaMa’ala, around Levinsky, which was the shamash, the central branch. Eiger is a fourth arc which, on the 1923 map, does not cross Levinsky. Today’s street lines are from OpenStreetMap.'),
+  s:[DOC]}
 ];
+const NM={gdud:T('הגדוד העברי','HaGdud HaIvri'),ns:T('נווה שאנן',"Neve Sha'anan"),yesod:T('יסוד המעלה',"Yesod HaMa'ala"),eiger:T('אייגר','Eiger'),lev:T('לוינסקי · השמש','Levinsky · the shamash')};
 const S='http://www.w3.org/2000/svg',m=document.getElementById('m');
 const el=(n,a,p)=>{const e=document.createElementNS(S,n);for(const k in a)e.setAttribute(k,a[k]);(p||m).appendChild(e);return e};
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let showMap=true;
+const tg1=document.getElementById('tg1');
+const setTog=()=>tg1.textContent=showMap?T('הסתר את מפת 1923','Hide the 1923 map'):T('הצג את מפת 1923','Show the 1923 map');
+tg1.onclick=()=>{showMap=!showMap;setTog();draw(+r.value)};setTog();
 function draw(i){
  const s=ST[i];m.innerHTML='';
- for(const k in G.ctx)el('path',{d:G.ctx[k],fill:'none',stroke:css('--ctx'),'stroke-width':1.6,'stroke-linecap':'round'});
- if(s.st)el('path',{d:G.station,fill:s.st===1?css('--lost')+'33':'none',stroke:css('--lost'),'stroke-width':1,'stroke-dasharray':s.st===2?'2 1.5':''});
+ const defs=el('defs',{});for(const k in G.lp)el('path',{id:'lp-'+k,d:G.lp[k]},defs);
+ if(showMap){const im=el('image',{href:'/img/shchunot/ns1923.webp',x:0,y:0,width:1693,height:1366,transform:'matrix('+G.mat.join(' ')+')',opacity:s.m,preserveAspectRatio:'none'})}
+ else for(const k in G.ctx)el('path',{d:G.ctx[k],fill:'none',stroke:css('--ctx'),'stroke-width':1,'stroke-linecap':'round'});
+ if(!showMap||s.m<.6){for(const k in G.ctx)if(showMap)el('path',{d:G.ctx[k],fill:'none',stroke:'#6d6656','stroke-width':.6,opacity:.55})}
+ if(s.st)el('path',{d:G.station,fill:s.st===1?'#c0392b40':'none',stroke:css('--lost'),'stroke-width':.7,'stroke-dasharray':s.st===2?'1.6 1.2':''});
  const gold=css('--gold'),blue=css('--built'),red=css('--lost');
- // central axis
- el('path',{d:G.streets.lev,fill:'none',stroke:s.plan?gold:(s.built?blue:css('--ctx')),'stroke-width':s.plan||s.built?3:1.6,'stroke-linecap':'round'});
- for(const k of ARMS){
-  if(s.plan||s.built)el('path',{d:G.streets[k],fill:'none',stroke:s.plan?gold:blue,'stroke-width':2.6,'stroke-linecap':'round'});
-  else el('path',{d:G.streets[k],fill:'none',stroke:css('--ctx'),'stroke-width':1.6});
-  if(s.south){const sty=s.south===1?{stroke:gold,'stroke-dasharray':'3 2','stroke-width':2.2}:s.south===2?{stroke:css('--quiet'),'stroke-dasharray':'1.5 2','stroke-width':1.4}:{stroke:red,'stroke-dasharray':'1 2.5','stroke-width':1.2,opacity:.7};
-   el('path',Object.assign({d:G.mirror[k],fill:'none','stroke-linecap':'round'},sty));}
- }
- const lab=(x,y,t,c,sz)=>{const e=el('text',{x,y,'font-size':sz||3.6,fill:c||css('--ink'),'text-anchor':'middle'});e.textContent=t};
- if(s.built||s.plan){lab(66,47,NAMES.ns,blue);lab(119,56,NAMES.eiger,blue,3.2)}
- lab(122,101,NAMES.lev,css('--ink'),3.4);
- if(s.south)lab(62,116,s.south===1?T('חצי דרומי (שחזור סכמטי)','Southern half (schematic)'):T('החצי שלא נבנה','The half never built'),s.south===1?gold:css('--quiet'),3.4);
- if(s.st)lab(108,118,T('התחנה המרכזית החדשה','New Central Bus Station'),red,3.2);
+ const W=.8;
+ // northern arms + stem
+ const nc=s.plan?gold:(s.built?blue:null);
+ if(nc){el('path',{d:G.lev,fill:'none',stroke:nc,'stroke-width':W*1.6,'stroke-linecap':'round',opacity:.88});
+  for(const k in G.arms)el('path',{d:G.arms[k],fill:'none',stroke:nc,'stroke-width':W,'stroke-linecap':'round',opacity:.88})}
+ if(s.built&&!s.plan)el('path',{d:G.eiger,fill:'none',stroke:blue,'stroke-width':W*.7,'stroke-linecap':'round','stroke-dasharray':'.1 1.4',opacity:.9});
+ if(s.south)for(const k in G.south){const sty=s.south===1?{stroke:gold,'stroke-width':W}:s.south===2?{stroke:'#4a4a4a','stroke-dasharray':'1.4 1.2','stroke-width':W*.7}:{stroke:red,'stroke-dasharray':'.6 1.6','stroke-width':W*.7};
+   el('path',Object.assign({d:G.south[k],fill:'none','stroke-linecap':'round',opacity:.95},sty))}
+ const lab=(x,y,t,c,sz)=>{const e=el('text',{x,y,'font-size':sz||2.6,fill:c||css('--ink'),'text-anchor':'middle'});e.textContent=t};
+ const along=(k,t,c,sz,off)=>{const e=el('text',{'font-size':sz||2.1,fill:c,dy:off||-.9});const tp=el('textPath',{href:'#lp-'+k,startOffset:'50%','text-anchor':'middle'},e);tp.textContent=t};
+ if(s.names||s.plan){const c=s.plan?'#7a5200':blue;for(const k of ['gdud','ns','yesod'])along(k,NM[k],c);along('lev',NM.lev,c,2.5,-1.4);if(s.names)along('eiger',NM.eiger,blue,2)}
+ if(s.south)lab(70,93,s.south===1?T('הקשתות הדרומיות כפי שתוכננו','The southern arcs as planned'):T('הקשתות הדרומיות שלא נבנו','The southern arcs never built'),s.south===1?'#7a5200':(s.south===3?red:'#333'),2.4);
+ if(s.st)lab(108,80.5,T('התחנה המרכזית החדשה','New Central Bus Station'),red,2.2);
  document.getElementById('yr').textContent=s.y;
  document.querySelectorAll('#ch button').forEach((b,j)=>b.classList.toggle('on',j===i));
  document.getElementById('pv').disabled=i===0;document.getElementById('nx').disabled=i===ST.length-1;
- const tg=document.getElementById('tg');const per=s.s.length>0;tg.className='tag '+(per?'p':'s');tg.textContent=per?T('מקור מהתקופה','Period source'):T('מקור משני: מחקר מאוחר, טרם אומת בעיתונות התקופה','Secondary source: later research, not yet checked in period press');
+ const tg=document.getElementById('tg');const per=!s.sec;tg.className='tag '+(per?'p':'s');tg.textContent=per?T('מקור מהתקופה','Period source'):T('מקור משני: מחקר מאוחר, טרם אומת בעיתונות התקופה','Secondary source: later research, not yet checked in period press');
  document.getElementById('h').textContent=s.h;document.getElementById('t').textContent=s.t;
- document.getElementById('s').innerHTML=s.s.map(([p,l])=>`<a href="${NLI(p)}" target="_blank" rel="noopener">${l}</a>`).join(' · ');
+ document.getElementById('s').innerHTML=s.s.map(([p,l])=>p[0]==='/'?`<a href="${NLI(p)}" target="_top">${l} ←</a>`:`<a href="${NLI(p)}" target="_blank" rel="noopener">${l} ↗</a>`).join(' · ');
 }
-document.getElementById('lg').innerHTML=[['--gold','',T('התכנית','The plan')],['--built','',T('נבנה','Built')],['--quiet','dashed',T('החצי הדרומי שלא נבנה (סכמטי)','Unbuilt southern half (schematic)')],['--lost','',T('התחנה המרכזית החדשה','New Central Bus Station')]].map(([c,d,t])=>`<div><i style="border-top-color:var(${c});border-top-style:${d||'solid'}"></i>${t}</div>`).join('');
-document.getElementById('wn').textContent=T('החצי הדרומי מצויר כתמונת מראה של החצי הצפוני סביב לוינסקי, ולא לפי השרטוט המקורי של טישלר. נעדכן כשתימצא סריקה של התכנית.','The southern half is drawn as a mirror image of the northern half around Levinsky, not from Tischler’s original drawing. It will be updated when a scan of the plan is found.');
+document.getElementById('lg').innerHTML=[['--gold','',T('התכנית, לפי מפת 1923','The plan, from the 1923 map')],['--built','',T('נבנה','Built')],['--quiet','dashed',T('החצי הדרומי שלא נבנה','The southern half never built')],['--lost','',T('התחנה המרכזית החדשה','New Central Bus Station')]].map(([c,d,t])=>`<div><i style="border-top-color:var(${c});border-top-style:${d||'solid'}"></i>${t}</div>`).join('');
+document.getElementById('wn').textContent=T('ברקע: מפת "תל־אביב וסביבותיה" 1:5000, אדריכל י. שינפלד, 1923. המפה הותאמה לרחובות של היום, בדיוק של כ־10–20 מטר. הקשתות הדרומיות שורטטו לפי המפה.','Background: “Tel-Aviv and surroundings” 1:5,000 map, architect Y. Schoenfeld, 1923. The map was fitted to today’s streets to within about 10–20 metres. The southern arcs were traced from the map.');
 const r=document.getElementById('r');r.max=ST.length-1;
 let tm=null;const pl=document.getElementById('pl');
 const stop=()=>{if(tm){clearInterval(tm);tm=null;pl.textContent='▶'}};
@@ -139,8 +147,8 @@ document.getElementById('nx').onclick=()=>{stop();go(+r.value+1)};
 document.getElementById('ch').innerHTML=ST.map((x,j)=>`<button data-i="${j}">${x.y}</button>`).join('');
 document.querySelectorAll('#ch button').forEach(b=>b.onclick=()=>{stop();go(+b.dataset.i)});
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const f=LEN?'ArrowRight':'ArrowLeft',bk=LEN?'ArrowLeft':'ArrowRight';if(e.key===f){stop();go(+r.value+1)}else if(e.key===bk){stop();go(+r.value-1)}else if(e.key===' '){e.preventDefault();pl.click()}});
-pl.onclick=()=>{if(tm){stop();return}pl.textContent='❚❚';if(+r.value>=ST.length-1)go(0);else draw(+r.value);tm=setInterval(()=>{if(+r.value>=ST.length-1){stop();return}go(+r.value+1)},2600)};
-draw(0);
+pl.onclick=()=>{if(tm){stop();return}pl.textContent='❚❚';if(+r.value>=ST.length-1)go(0);else draw(+r.value);tm=setInterval(()=>{if(+r.value>=ST.length-1){stop();return}go(+r.value+1)},3000)};
+go(1);
 </script>
 </body>
 </html>
