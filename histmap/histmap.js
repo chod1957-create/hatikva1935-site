@@ -35,7 +35,7 @@
       const ww=weight(L,y);if(ww>bw){bw=ww;best=L}});
     if(S.credit){
       if(!S.on||!best){S.credit.innerHTML=S.on?'':S.t('off');return}
-      const L=best;
+      const B=best,L=S.en?new Proxy(B,{get:(o,k)=>o[k+'_en']!=null?o[k+'_en']:o[k]}):B;
       S.credit.innerHTML=`${S.t('bg')}: <b>${L.title}</b>, ${L.year}. ${L.library}${L.call?', '+L.call:''}. `+
         (L.url?`<a href="${L.url}" target="_blank" rel="noopener">${S.t('scan')}</a>`:'')+(L.note?` · ${L.note}`:'');
     }
@@ -44,7 +44,7 @@
             en:{bg:'Background',scan:'Scan at the library',off:'Historical background is off.',show:'Historical map background',op:'Opacity'}};
   async function init(o){
     css();
-    S.t=k=>(TX[o.lang]||TX.he)[k];
+    S.t=k=>(TX[o.lang]||TX.he)[k];S.en=o.lang==='en';
     const cfg=typeof o.config==='string'?await fetch(o.config).then(r=>r.json()):o.config;
     S.fade=cfg.fade??1;S.layers=cfg.layers;S.credit=o.credit;S.year=o.year??null;
     if(cfg.alpha!=null&&localStorage.getItem(LS+'alpha')===null)S.alpha=cfg.alpha;

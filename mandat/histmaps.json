@@ -17,7 +17,9 @@
       "year": "נמדד 1872–1877, פורסם 1880",
       "library": "הספרייה הלאומית, אוסף המפות ע\"ש ערן לאור",
       "call": "Map 414",
-      "url": ""
+      "url": "",
+      "year_en": "surveyed 1872–1877, published 1880",
+      "library_en": "National Library of Israel, Eran Laor Map Collection"
     },
     {
       "id": "pal40k1918",
@@ -34,7 +36,9 @@
       "year": "7th Field Survey Coy R.E., Survey of Egypt, 1918",
       "library": "הספרייה הלאומית, אוסף המפות ע\"ש ערן לאור",
       "call": "Pal 1156",
-      "url": "https://www.nli.org.il/en/maps/NNL_ALEPH990023676150205171/NLI"
+      "url": "https://www.nli.org.il/en/maps/NNL_ALEPH990023676150205171/NLI",
+      "library_en": "National Library of Israel, Eran Laor Map Collection",
+      "title_en": "Palestine 1:40,000, sheets C.2 Jaffa and C.3 Fejja"
     },
     {
       "id": "pal100k1945",
@@ -52,7 +56,11 @@
       "library": "הספרייה הלאומית, אוסף המפות ע\"ש ערן לאור",
       "call": "Pal 1154",
       "url": "https://www.nli.org.il/en/maps/NNL_ALEPH990038085680205171/NLI",
-      "note": "רצועת החוף של בת ים נמצאת בגיליון 8 (יבנה) ועוד לא נוספה"
+      "note": "רצועת החוף של בת ים נמצאת בגיליון 8 (יבנה) ועוד לא נוספה",
+      "library_en": "National Library of Israel, Eran Laor Map Collection",
+      "title_en": "Palestine 1:100,000, sheets 6 Jaffa Tel Aviv and 9 Ramle",
+      "year_en": "Survey of Palestine; revised 1941–42, partially revised and reprinted 1945",
+      "note_en": "The Bat Yam coastal strip is on sheet 8 (Yibna) and has not been added yet"
     }
   ]
 }
