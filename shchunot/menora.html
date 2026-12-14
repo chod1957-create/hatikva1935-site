@@ -57,8 +57,8 @@ const G={"ctx": {"rp": "M135 52L133 52M122 56L121 57L111 61L105 64L98 67L91 70M1
 const LEN=new URLSearchParams(location.search).get('lang')==='en';
 if(LEN){document.documentElement.lang='en';document.documentElement.dir='ltr';document.title="Neve Sha'anan menorah plan · map by year"}
 const T=(he,en)=>LEN?en:he;
-const NLI=p=>p[0]==='/'?(LEN?'/en':'')+p:'https://www.nli.org.il/he/newspapers/'+p;
-const DOC=['/doc/d198',T('מפת תל־אביב וסביבותיה, 1923','Tel-Aviv and surroundings map, 1923')];
+const NLI=p=>p[0]==='/'?(LEN?'/en':'')+p:/^https?:/.test(p)?p:'https://www.nli.org.il/he/newspapers/'+p;
+const DOC=['/doc/d198',T('מפת תל־אביב וסביבותיה, 1923','Tel-Aviv and surroundings map, 1923')],NLIM=['https://www.nli.org.il/he/maps/NNL_ALEPH990023678760205171/NLI',T('המפה בספרייה הלאומית','The map at the National Library of Israel')];
 // m: opacity of the 1923 map; plan: draw the planned menorah in gold; south: 1 planned, 2 unbuilt, 3 lost; built: northern arms as built; st: station 0/1 built/2 planned; names: street names
 const ST=[
  {y:'1921',m:.55,plan:0,built:0,south:0,st:0,names:0,
@@ -68,7 +68,7 @@ const ST=[
  {y:'1923',m:1,plan:1,built:0,south:1,st:0,names:0,
   h:T('תכנית המנורה על מפת 1923','The menorah plan on the 1923 map'),
   t:T('במפת "תל־אביב וסביבותיה" בקנה מידה 1:5000, שסידר האדריכל י. שינפלד ב־1923, מסומנת נווה שאנן (XXVI). הרחובות שלה מתוכננים בצורת מנורה: רחוב ישר במרכז, לוינסקי של היום, ושלוש קשתות שחוצות אותו ונמשכות משני צדיו. בזהב: התוואי כפי שהוא מופיע במפה. לפי המחקר המאוחר, את התכנית תכנן יוסף טישלר (מקור משני).','On the 1:5,000 map “Tel-Aviv and surroundings”, compiled by architect Y. Schoenfeld in 1923, Neve Sha’anan is marked XXVI. Its streets are planned in the shape of a menorah: a straight central street, today’s Levinsky, and three arcs that cross it and continue on both sides. In gold: the route as it appears on the map. According to later research, the plan was designed by Yosef Tischler (secondary source).'),
-  s:[DOC]},
+  s:[DOC,NLIM]},
  {y:'1925',m:.8,plan:1,built:0,south:1,st:0,names:0,
   h:T('"עיר גנים" סביב תל אביב','A “garden city” around Tel Aviv'),
   t:T('האדריכל אלכסנדר לוי כותב שתל אביב יכולה ליצור סביבה ערי גנים, ומונה את נווה שאנן ביניהן. כאן רואים את רוח התכנון בתקופה.','Architect Alexander Levy writes that Tel Aviv can create garden cities around it and lists Neve Sha’anan among them. This shows the planning spirit of the time.'),
@@ -81,10 +81,10 @@ const ST=[
   h:T('הסיפוח לתל אביב','Annexation to Tel Aviv'),
   t:T('השטח שמדרום לשכונה מסופח לתל אביב: העירייה גדלה מ־19,000 ל־26,600 דונם. החצי הדרומי של המנורה עדיין לא נבנה.','The area south of the neighborhood is annexed to Tel Aviv: the city grows from 19,000 to 26,600 dunam. The southern half of the menorah is still not built.'),
   s:[['dav/1948/12/13/01/article/5',T('"דבר", 13.12.1948','Davar, 13.12.1948')]]},
- {y:'1949',m:.45,plan:1,built:1,south:1,st:0,names:0,sec:1,
-  h:T('המנורה על מפת העירייה','The menorah on the city map'),
-  t:T('לפי המחקר, מפת עיריית תל אביב משנת 1949 עוד מציירת את המנורה המלאה, כאילו החצי הדרומי עתיד להיבנות.','According to research, the 1949 Tel Aviv municipal map still draws the full menorah, as if the southern half were still to be built.'),
-  s:[]},
+ {y:'1949',m:.45,plan:1,built:1,south:1,st:0,names:0,
+  h:T('המנורה על מפת 1949','The menorah on the 1949 map'),
+  t:T('במפת "תל־אביב" בקנה מידה 1:10,000 משנת 1949 עדיין מסומנות מדרום ללוינסקי הקשתות הדרומיות, כרחובות לבנים שהמקרא מגדיר "דרך בלתי סלולה". החצי הדרומי עוד לא נבנה, אבל התוואי שלו עדיין קיים על המפה.','On the 1:10,000 \u201cTel-Aviv\u201d map of 1949 the southern arcs are still marked south of Levinsky, as white streets that the legend calls \u201cunpaved road\u201d. The southern half has not been built, but its route is still on the map.'),
+  s:[['https://commons.wikimedia.org/wiki/File:Tel_Aviv-Yafo_1949.jpg',T('מפת תל אביב 1949, ויקישיתוף','Tel Aviv map 1949, Wikimedia Commons')]]},
  {y:'1963',m:.35,plan:0,built:1,south:2,st:2,names:0,sec:1,
   h:T('תכנית התחנה המרכזית החדשה','The New Central Bus Station plan'),
   t:T('לפי המחקר, היזם אריה פילץ מציע להקים על האדמות שמדרום ללוינסקי תחנה מרכזית חדשה. בקו מקווקו: מקום התחנה כפי שנבנתה לבסוף.','According to research, developer Arie Piltz proposes a new central bus station on the land south of Levinsky. Dashed: where the station was finally built.'),
