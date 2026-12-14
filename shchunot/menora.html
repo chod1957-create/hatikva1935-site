@@ -17,7 +17,8 @@ svg{display:block;width:100%;height:auto;max-height:calc(100vh - 215px);min-heig
 .tog{position:absolute;top:8px;inset-inline-start:8px;font-size:13px;background:#fffdf6e6;color:#1f2328}
 .ctrl{display:flex;align-items:center;gap:10px;padding:10px 2px}
 .year{font-size:30px;font-weight:700;min-width:84px;text-align:center}
-input[type=range]{flex:1;accent-color:var(--gold)}
+input[type=range]{flex:1;accent-color:var(--gold);height:28px;touch-action:none;cursor:pointer}
+@media (max-width:600px){.ctrl{flex-wrap:wrap}.ctrl input[type=range]{order:5;flex:1 1 100%}.year{margin-inline-start:auto}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 2px 6px}
 .chips button{font-size:14px;padding:3px 10px;border-radius:14px}
 .chips button.on{background:var(--gold);border-color:var(--gold);color:#fff}
@@ -100,17 +101,21 @@ const ST=[
 ];
 const NM={gdud:T('הגדוד העברי','HaGdud HaIvri'),ns:T('נווה שאנן',"Neve Sha'anan"),yesod:T('יסוד המעלה',"Yesod HaMa'ala"),eiger:T('אייגר','Eiger'),lev:T('לוינסקי · השמש','Levinsky · the shamash')};
 const S='http://www.w3.org/2000/svg',m=document.getElementById('m');
-const el=(n,a,p)=>{const e=document.createElementNS(S,n);for(const k in a)e.setAttribute(k,a[k]);(p||m).appendChild(e);return e};
+const el=(n,a,p)=>{const e=document.createElementNS(S,n);for(const k in a)e.setAttribute(k,a[k]);(p||PAR||m).appendChild(e);return e};let PAR=null;
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 let showMap=true;
 const tg1=document.getElementById('tg1');
 const setTog=()=>tg1.textContent=showMap?T('הסתר את מפת 1923','Hide the 1923 map'):T('הצג את מפת 1923','Show the 1923 map');
-tg1.onclick=()=>{showMap=!showMap;setTog();draw(+r.value)};setTog();
-function draw(i){
- const s=ST[i];m.innerHTML='';
- const defs=el('defs',{});for(const k in G.lp)el('path',{id:'lp-'+k,d:G.lp[k]},defs);
- if(showMap){const im=el('image',{href:'/img/shchunot/ns1923.webp',x:0,y:0,width:1693,height:1366,transform:'matrix('+G.mat.join(' ')+')',opacity:s.m,preserveAspectRatio:'none'})}
- else for(const k in G.ctx)el('path',{d:G.ctx[k],fill:'none',stroke:css('--ctx'),'stroke-width':1,'stroke-linecap':'round'});
+tg1.onclick=()=>{showMap=!showMap;setTog();draw(+r.value,1)};setTog();
+const defs=el('defs',{});for(const k in G.lp)el('path',{id:'lp-'+k,d:G.lp[k]},defs);
+const IMG=el('image',{href:'/img/shchunot/ns1923.webp',x:0,y:0,width:1693,height:1366,transform:'matrix('+G.mat.join(' ')+')',preserveAspectRatio:'none'});
+const OV=el('g',{});PAR=OV;
+let cur=-1;
+function draw(i,force){
+ if(i===cur&&!force)return;cur=i;
+ const s=ST[i];OV.innerHTML='';
+ IMG.style.display=showMap?'':'none';IMG.setAttribute('opacity',s.m);
+ if(!showMap)for(const k in G.ctx)el('path',{d:G.ctx[k],fill:'none',stroke:css('--ctx'),'stroke-width':1,'stroke-linecap':'round'});
  if(!showMap||s.m<.6){for(const k in G.ctx)if(showMap)el('path',{d:G.ctx[k],fill:'none',stroke:'#6d6656','stroke-width':.6,opacity:.55})}
  if(s.st)el('path',{d:G.station,fill:s.st===1?'#c0392b40':'none',stroke:css('--lost'),'stroke-width':.7,'stroke-dasharray':s.st===2?'1.6 1.2':''});
  const gold=css('--gold'),blue=css('--built'),red=css('--lost');
@@ -140,7 +145,7 @@ const r=document.getElementById('r');r.max=ST.length-1;
 let tm=null;const pl=document.getElementById('pl');
 const stop=()=>{if(tm){clearInterval(tm);tm=null;pl.textContent='▶'}};
 const go=i=>{i=Math.max(0,Math.min(ST.length-1,i));r.value=i;draw(i)};
-r.oninput=()=>{stop();draw(+r.value)};
+let raf=0;r.oninput=()=>{stop();if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw(+r.value)})};r.onchange=()=>{stop();draw(+r.value)};
 if(LEN){document.getElementById('pv').textContent='←';document.getElementById('nx').textContent='→'}
 document.getElementById('pv').onclick=()=>{stop();go(+r.value-1)};
 document.getElementById('nx').onclick=()=>{stop();go(+r.value+1)};
