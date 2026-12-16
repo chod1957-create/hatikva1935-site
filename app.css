@@ -395,3 +395,8 @@ footer p{margin:0;font-size:17px;line-height:1.6}
 .ersoon{display:flex;align-items:center;justify-content:center;color:#ddd}.ersoon p{margin:0;font-size:18px}
 .erfl{margin:18px 0;max-width:720px}.erfl img{width:100%;height:auto;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.15)}.erfl figcaption{font-size:.9em;color:#555;margin-top:6px}
 @media(max-width:860px){.vmap{height:72vh;height:72svh}}
+/* שוק התקווה ועסקים */
+.shk .avpath li span{display:block}
+.shks{display:block;font-style:normal;font-size:.82em;color:#6b5b4b;margin-top:4px}
+.shks a{color:inherit;text-decoration:underline}
+.bzback{margin:18px 0 6px;line-height:2}
