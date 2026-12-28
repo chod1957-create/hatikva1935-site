@@ -400,3 +400,5 @@ footer p{margin:0;font-size:17px;line-height:1.6}
 .shks{display:block;font-style:normal;font-size:.82em;color:#6b5b4b;margin-top:4px}
 .shks a{color:inherit;text-decoration:underline}
 .bzback{margin:18px 0 6px;line-height:2}
+
+.gal figure:has(img[src$="t_kuti_book.jpg"]){max-width:300px}
